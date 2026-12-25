@@ -1,0 +1,39 @@
+{
+  "key": "garment_productivity",
+  "title": "Productivity Prediction of Garment Employees",
+  "domain": "project_delay_and_productivity_regression",
+  "source_name": "UCI Machine Learning Repository (#597)",
+  "source_url": "https://archive.ics.uci.edu/dataset/597/productivity+prediction+of+garment+employees",
+  "license_name": "CC BY 4.0",
+  "download_url": "https://archive.ics.uci.edu/static/public/597/productivity+prediction+of+garment+employees.zip",
+  "archive_member": "garments_worker_productivity.csv",
+  "local_filename": "garment_productivity.csv",
+  "sep": ",",
+  "limitations": "Manufacturing team delivery records from Bangladesh (2015, 1,197 rows). Used as an openly licensed operational proxy for team productivity regression and target-miss / schedule-delay classification (actual_productivity < targeted_productivity).",
+  "version": "v1-763ffcdd39b7",
+  "sha256": "763ffcdd39b7f7f360243c2af8f89ed733e8b5f9e511efeb0c886b83e1b76866",
+  "local_path": "data_engineering/datasets/raw/garment_productivity.csv",
+  "row_count": 1197,
+  "column_count": 15,
+  "columns": [
+    "date",
+    "quarter",
+    "department",
+    "day",
+    "team",
+    "targeted_productivity",
+    "smv",
+    "wip",
+    "over_time",
+    "incentive",
+    "idle_time",
+    "idle_men",
+    "no_of_style_change",
+    "no_of_workers",
+    "actual_productivity"
+  ],
+  "missing_values": {
+    "wip": 506
+  },
+  "downloaded_at": "2026-12-25T05:31:12.011516+00:00"
+}

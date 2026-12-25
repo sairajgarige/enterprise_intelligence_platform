@@ -1,0 +1,24 @@
+{
+  "key": "us_retail_sales",
+  "title": "U.S. Advance Retail Sales (Monthly, U.S. Census Bureau)",
+  "domain": "sales_forecasting",
+  "source_name": "U.S. Census Bureau (published in Prophet open benchmark examples)",
+  "source_url": "https://github.com/facebook/prophet/blob/main/examples/example_retail_sales.csv",
+  "license_name": "Public Domain (U.S. Government Census Series; MIT repo packaging)",
+  "download_url": "https://raw.githubusercontent.com/facebook/prophet/main/examples/example_retail_sales.csv",
+  "archive_member": null,
+  "local_filename": "us_retail_sales.csv",
+  "sep": ",",
+  "limitations": "Aggregated U.S. macroeconomic monthly retail sales (1992-2016, millions USD). Reflects macro seasonality and recessions rather than SKU-level or individual company revenue.",
+  "version": "v1-6556f0683b78",
+  "sha256": "6556f0683b78362c4bc4390b8feb66870beecd7189cc052e650ccac9b21cd65c",
+  "local_path": "data_engineering/datasets/raw/us_retail_sales.csv",
+  "row_count": 293,
+  "column_count": 2,
+  "columns": [
+    "ds",
+    "y"
+  ],
+  "missing_values": {},
+  "downloaded_at": "2026-12-25T05:34:29.611271+00:00"
+}

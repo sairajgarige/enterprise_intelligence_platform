@@ -1,0 +1,59 @@
+{
+  "dataset_name": "EIP Enterprise Policy RAG Benchmark",
+  "version": "1.0.0",
+  "license": "MIT (original test corpus created for repository RAG evaluation)",
+  "description": "Ground-truth enterprise policy documents and labeled question-answer pairs used exclusively to measure retrieval and citation accuracy (Recall@K, Precision@K, MRR, relevance, faithfulness, citation correctness).",
+  "documents": [
+    {
+      "doc_key": "incident_sla",
+      "title": "Incident Response & SLA Policy",
+      "filename": "incident_sla_policy.txt",
+      "content": "Severity 1 (P1) production outages require initial engineering acknowledgment within 15 minutes and executive status updates every 30 minutes until resolution. Severity 2 (P2) degraded-performance incidents require acknowledgment within 1 hour and updates every 2 hours. Post-incident root cause analysis (RCA) reports must be published within 5 business days of closing any P1 or P2 incident."
+    },
+    {
+      "doc_key": "data_retention",
+      "title": "Enterprise Data Retention Standard",
+      "filename": "data_retention_standard.txt",
+      "content": "Security audit logs must be retained in immutable storage for 7 years to satisfy enterprise compliance obligations. Raw customer support transcripts are retained for 24 months and anonymized after expiration. Temporary ML experiment scratch artifacts may be purged after 90 days unless promoted to the production model registry."
+    },
+    {
+      "doc_key": "ml_governance",
+      "title": "ML Model Governance Checklist",
+      "filename": "ml_model_governance.txt",
+      "content": "Before promoting any machine learning model to the production stage, engineers must document dataset provenance and license, record reproducible evaluation metrics in MLflow, and attach SHAP explainability summaries for regulated decision workflows. Production models require weekly drift monitoring against reference feature distributions."
+    },
+    {
+      "doc_key": "remote_work",
+      "title": "Remote Work & Equipment Policy",
+      "filename": "remote_work_policy.txt",
+      "content": "Full-time employees are eligible for a one-time home office equipment stipend of $1,200 upon completing onboarding. Company-issued laptops must enforce full-disk encryption and automatic screen lock after 5 minutes of inactivity. Core collaboration hours run from 10:00 AM to 3:00 PM local headquarters time."
+    }
+  ],
+  "queries": [
+    {
+      "question": "What is the acknowledgment SLA for a Severity 1 (P1) outage?",
+      "relevant_doc_keys": ["incident_sla"],
+      "expected_answer_keywords": ["15 minutes", "P1"]
+    },
+    {
+      "question": "How long must security audit logs be retained?",
+      "relevant_doc_keys": ["data_retention"],
+      "expected_answer_keywords": ["7 years", "audit logs"]
+    },
+    {
+      "question": "What is required before promoting an ML model to production?",
+      "relevant_doc_keys": ["ml_governance"],
+      "expected_answer_keywords": ["provenance", "MLflow", "SHAP"]
+    },
+    {
+      "question": "How much is the home office equipment stipend?",
+      "relevant_doc_keys": ["remote_work"],
+      "expected_answer_keywords": ["1,200", "stipend"]
+    },
+    {
+      "question": "When must post-incident root cause analysis reports be published?",
+      "relevant_doc_keys": ["incident_sla"],
+      "expected_answer_keywords": ["5 business days", "RCA"]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "key": "nyc_311_workload",
+  "title": "NYC 311 Daily Service Request Volume",
+  "domain": "customer_support_workload_forecasting",
+  "source_name": "NYC Open Data (Socrata API - 311 Service Requests)",
+  "source_url": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9",
+  "license_name": "Public Domain (NYC Open Data Terms of Use)",
+  "download_url": "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?$select=date_trunc_ymd(created_date)+as+ds,count(*)+as+ticket_count&$where=created_date+>=+'2023-01-01T00:00:00'+AND+created_date+<+'2025-01-01T00:00:00'&$group=ds&$order=ds&$limit=1000",
+  "archive_member": null,
+  "local_filename": "nyc_311_daily_workload.csv",
+  "sep": ",",
+  "limitations": "Real public municipal service-desk ticket volume (2023-2024 daily counts). Serves as a genuine public customer-support workload proxy with weekday/holiday seasonality; does not contain private enterprise ticket text or SLA tiers.",
+  "version": "v1-7259e92b744f",
+  "sha256": "7259e92b744fb0dfc909377a8b23d5bc4e580e94f4d124dce16e0bf6879f7eb4",
+  "local_path": "data_engineering/datasets/raw/nyc_311_daily_workload.csv",
+  "row_count": 731,
+  "column_count": 2,
+  "columns": [
+    "ds",
+    "ticket_count"
+  ],
+  "missing_values": {},
+  "downloaded_at": "2026-12-25T05:34:33.013510+00:00"
+}

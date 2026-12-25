@@ -1,0 +1,21 @@
+{
+  "key": "amazon_reviews_en_sentiment",
+  "title": "Amazon Multi-EN Customer Reviews (Validation Split for Sentiment Benchmark)",
+  "source_name": "Hugging Face: SetFit/amazon_reviews_multi_en",
+  "source_url": "https://huggingface.co/datasets/SetFit/amazon_reviews_multi_en",
+  "license_name": "Apache 2.0",
+  "download_url": "https://huggingface.co/datasets/SetFit/amazon_reviews_multi_en/resolve/main/validation.jsonl",
+  "local_filename": "amazon_reviews_en_val.jsonl",
+  "limitations": "5,000 real English product reviews mapped from star rating: 0-1 stars -> negative, 2 stars -> neutral, 3-4 stars -> positive (0-indexed 5-star labels).",
+  "version": "v1-5b0bf7d26452",
+  "sha256": "5b0bf7d2645291d06e0046c09d62a57d59949a48810bc128749f08e80cfd46a4",
+  "row_count": 5000,
+  "column_count": 4,
+  "columns": [
+    "id",
+    "text",
+    "label",
+    "label_text"
+  ],
+  "downloaded_at": "2026-12-25T05:50:49.453418+00:00"
+}

@@ -1,0 +1,688 @@
+{
+  "generated_at": "2026-12-25T05:37:28.449398+00:00",
+  "mlflow_tracking_uri": "sqlite:///C:/Users/deepi/Desktop/myproject/enterprise-intelligence-platform/ml_engine/mlruns/mlflow.db",
+  "random_seed": 42,
+  "models": {
+    "business_classification": {
+      "task_key": "business_classification",
+      "task_type": "classification",
+      "display_name": "Term Deposit Conversion Classifier",
+      "champion_model": "xgboost",
+      "selection_metric": "roc_auc",
+      "champion_score": 0.761,
+      "mlflow_run_id": "4e157e1f4eb74147a69993222431c9de",
+      "artifact_path": "ml_engine/artifacts/business_classification.joblib",
+      "dataset": {
+        "key": "bank_marketing",
+        "title": "Bank Marketing Direct Campaign Classification",
+        "version": "v1-dc8d576e9bda",
+        "source_name": "UCI Machine Learning Repository (#222)",
+        "source_url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+        "license": "CC BY 4.0",
+        "row_count": 4521,
+        "limitations": "Historical Portuguese banking telemarketing campaign (2008-2010). Note: 'duration' is excluded from training to prevent target leakage, since call duration is unknown before placing the call."
+      },
+      "data_quality": {
+        "row_count": 4521,
+        "column_count": 17,
+        "duplicate_rows": 0,
+        "missing_by_column": {},
+        "outlier_counts_iqr": {
+          "age": 38,
+          "balance": 506,
+          "duration": 330,
+          "campaign": 318
+        },
+        "warnings": []
+      },
+      "numeric_features": [
+        "age",
+        "balance",
+        "day",
+        "campaign",
+        "pdays",
+        "previous"
+      ],
+      "categorical_features": [
+        "job",
+        "marital",
+        "education",
+        "default",
+        "housing",
+        "loan",
+        "contact",
+        "month",
+        "poutcome"
+      ],
+      "labels": {
+        "positive": "subscribed",
+        "negative": "not_subscribed"
+      },
+      "sample_input": {
+        "age": 59,
+        "balance": 1727,
+        "day": 25,
+        "campaign": 4,
+        "pdays": 358,
+        "previous": 2,
+        "job": "management",
+        "marital": "married",
+        "education": "primary",
+        "default": "no",
+        "housing": "no",
+        "loan": "no",
+        "contact": "telephone",
+        "month": "may",
+        "poutcome": "failure"
+      },
+      "comparisons": [
+        {
+          "model_name": "logistic_regression",
+          "metrics": {
+            "accuracy": 0.705,
+            "precision": 0.2237,
+            "recall": 0.6346,
+            "f1_score": 0.3308,
+            "roc_auc": 0.735,
+            "pr_auc": 0.3252
+          },
+          "mlflow_run_id": "d0d7e6baa77f47ab91c6c9a7cf8632fd"
+        },
+        {
+          "model_name": "decision_tree",
+          "metrics": {
+            "accuracy": 0.7845,
+            "precision": 0.2567,
+            "recall": 0.4615,
+            "f1_score": 0.3299,
+            "roc_auc": 0.6954,
+            "pr_auc": 0.257
+          },
+          "mlflow_run_id": "c02005be1f8b43c2a5037f24a7fe3bfe"
+        },
+        {
+          "model_name": "random_forest",
+          "metrics": {
+            "accuracy": 0.874,
+            "precision": 0.4038,
+            "recall": 0.2019,
+            "f1_score": 0.2692,
+            "roc_auc": 0.7409,
+            "pr_auc": 0.3219
+          },
+          "mlflow_run_id": "fa149038d3e94a1eb00a6833813ac0b5"
+        },
+        {
+          "model_name": "xgboost",
+          "metrics": {
+            "accuracy": 0.8122,
+            "precision": 0.3059,
+            "recall": 0.5,
+            "f1_score": 0.3796,
+            "roc_auc": 0.761,
+            "pr_auc": 0.3307
+          },
+          "mlflow_run_id": "4e157e1f4eb74147a69993222431c9de"
+        }
+      ],
+      "feature_importance": [
+        {
+          "feature": "balance",
+          "importance": 0.26308,
+          "method": "shap"
+        },
+        {
+          "feature": "contact_unknown",
+          "importance": 0.24705,
+          "method": "shap"
+        },
+        {
+          "feature": "age",
+          "importance": 0.17926,
+          "method": "shap"
+        },
+        {
+          "feature": "day",
+          "importance": 0.17655,
+          "method": "shap"
+        },
+        {
+          "feature": "campaign",
+          "importance": 0.17445,
+          "method": "shap"
+        },
+        {
+          "feature": "marital_married",
+          "importance": 0.17051,
+          "method": "shap"
+        },
+        {
+          "feature": "poutcome_success",
+          "importance": 0.15755,
+          "method": "shap"
+        },
+        {
+          "feature": "month_may",
+          "importance": 0.13624,
+          "method": "shap"
+        },
+        {
+          "feature": "loan_no",
+          "importance": 0.11021,
+          "method": "shap"
+        },
+        {
+          "feature": "previous",
+          "importance": 0.10765,
+          "method": "shap"
+        },
+        {
+          "feature": "pdays",
+          "importance": 0.10035,
+          "method": "shap"
+        },
+        {
+          "feature": "month_oct",
+          "importance": 0.07534,
+          "method": "shap"
+        }
+      ],
+      "trained_at": "2026-12-25T05:37:18.074971+00:00"
+    },
+    "project_delay_prediction": {
+      "task_key": "project_delay_prediction",
+      "task_type": "classification",
+      "display_name": "Project Delivery Delay Risk Classifier",
+      "champion_model": "random_forest",
+      "selection_metric": "roc_auc",
+      "champion_score": 0.7819,
+      "mlflow_run_id": "466dc6f7adb94134a1b74f01b89f803a",
+      "artifact_path": "ml_engine/artifacts/project_delay_prediction.joblib",
+      "dataset": {
+        "key": "garment_productivity",
+        "title": "Productivity Prediction of Garment Employees",
+        "version": "v1-763ffcdd39b7",
+        "source_name": "UCI Machine Learning Repository (#597)",
+        "source_url": "https://archive.ics.uci.edu/dataset/597/productivity+prediction+of+garment+employees",
+        "license": "CC BY 4.0",
+        "row_count": 1197,
+        "limitations": "Manufacturing team delivery records from Bangladesh (2015, 1,197 rows). Used as an openly licensed operational proxy for team productivity regression and target-miss / schedule-delay classification (actual_productivity < targeted_productivity)."
+      },
+      "data_quality": {
+        "row_count": 1197,
+        "column_count": 20,
+        "duplicate_rows": 0,
+        "missing_by_column": {
+          "wip": 506
+        },
+        "outlier_counts_iqr": {
+          "targeted_productivity": 79,
+          "wip": 22,
+          "over_time": 1,
+          "incentive": 11,
+          "actual_productivity": 54,
+          "overtime_per_worker": 112,
+          "wip_per_worker": 9,
+          "incentive_per_worker": 11
+        },
+        "warnings": []
+      },
+      "numeric_features": [
+        "team",
+        "targeted_productivity",
+        "smv",
+        "wip",
+        "over_time",
+        "incentive",
+        "idle_time",
+        "idle_men",
+        "no_of_style_change",
+        "no_of_workers",
+        "month",
+        "day_of_month",
+        "overtime_per_worker",
+        "wip_per_worker",
+        "incentive_per_worker"
+      ],
+      "categorical_features": [
+        "quarter",
+        "department",
+        "day"
+      ],
+      "labels": {
+        "positive": "delayed_or_below_target",
+        "negative": "on_target"
+      },
+      "sample_input": {
+        "team": 1,
+        "targeted_productivity": 0.5,
+        "smv": 3.94,
+        "wip": 0.0,
+        "over_time": 3360,
+        "incentive": 0,
+        "idle_time": 0.0,
+        "idle_men": 0,
+        "no_of_style_change": 0,
+        "no_of_workers": 8.0,
+        "month": 2,
+        "day_of_month": 26,
+        "overtime_per_worker": 420.0,
+        "wip_per_worker": 0.0,
+        "incentive_per_worker": 0.0,
+        "quarter": "Quarter4",
+        "department": "finishing",
+        "day": "Thursday"
+      },
+      "comparisons": [
+        {
+          "model_name": "logistic_regression",
+          "metrics": {
+            "accuracy": 0.6375,
+            "precision": 0.3985,
+            "recall": 0.8833,
+            "f1_score": 0.5492,
+            "roc_auc": 0.7779,
+            "pr_auc": 0.54
+          },
+          "mlflow_run_id": "330d21a196d54e06ab1de5e48e9c5598"
+        },
+        {
+          "model_name": "decision_tree",
+          "metrics": {
+            "accuracy": 0.6917,
+            "precision": 0.4314,
+            "recall": 0.7333,
+            "f1_score": 0.5432,
+            "roc_auc": 0.7674,
+            "pr_auc": 0.5166
+          },
+          "mlflow_run_id": "695cb3429aaa4bb1b2039c2735fa8871"
+        },
+        {
+          "model_name": "random_forest",
+          "metrics": {
+            "accuracy": 0.7917,
+            "precision": 0.5893,
+            "recall": 0.55,
+            "f1_score": 0.569,
+            "roc_auc": 0.7819,
+            "pr_auc": 0.6162
+          },
+          "mlflow_run_id": "466dc6f7adb94134a1b74f01b89f803a"
+        },
+        {
+          "model_name": "xgboost",
+          "metrics": {
+            "accuracy": 0.7833,
+            "precision": 0.5909,
+            "recall": 0.4333,
+            "f1_score": 0.5,
+            "roc_auc": 0.7467,
+            "pr_auc": 0.4644
+          },
+          "mlflow_run_id": "6128fa46a31a48df99e703ced1a429a8"
+        }
+      ],
+      "feature_importance": [
+        {
+          "feature": "incentive_per_worker",
+          "importance": 0.07274,
+          "method": "shap"
+        },
+        {
+          "feature": "incentive",
+          "importance": 0.07014,
+          "method": "shap"
+        },
+        {
+          "feature": "no_of_workers",
+          "importance": 0.04559,
+          "method": "shap"
+        },
+        {
+          "feature": "smv",
+          "importance": 0.03033,
+          "method": "shap"
+        },
+        {
+          "feature": "team",
+          "importance": 0.02874,
+          "method": "shap"
+        },
+        {
+          "feature": "wip_per_worker",
+          "importance": 0.02533,
+          "method": "shap"
+        },
+        {
+          "feature": "day_of_month",
+          "importance": 0.02466,
+          "method": "shap"
+        },
+        {
+          "feature": "over_time",
+          "importance": 0.02223,
+          "method": "shap"
+        },
+        {
+          "feature": "overtime_per_worker",
+          "importance": 0.01788,
+          "method": "shap"
+        },
+        {
+          "feature": "targeted_productivity",
+          "importance": 0.01715,
+          "method": "shap"
+        },
+        {
+          "feature": "month",
+          "importance": 0.01484,
+          "method": "shap"
+        },
+        {
+          "feature": "wip",
+          "importance": 0.01464,
+          "method": "shap"
+        }
+      ],
+      "trained_at": "2026-12-25T05:37:21.537258+00:00"
+    },
+    "project_productivity_regression": {
+      "task_key": "project_productivity_regression",
+      "task_type": "regression",
+      "display_name": "Team Productivity Regressor",
+      "champion_model": "random_forest_regressor",
+      "selection_metric": "rmse",
+      "champion_score": 0.1197,
+      "mlflow_run_id": "88ebbf8f08dc403db407510f7636454d",
+      "artifact_path": "ml_engine/artifacts/project_productivity_regression.joblib",
+      "dataset": {
+        "key": "garment_productivity",
+        "title": "Productivity Prediction of Garment Employees",
+        "version": "v1-763ffcdd39b7",
+        "source_name": "UCI Machine Learning Repository (#597)",
+        "source_url": "https://archive.ics.uci.edu/dataset/597/productivity+prediction+of+garment+employees",
+        "license": "CC BY 4.0",
+        "row_count": 1197,
+        "limitations": "Manufacturing team delivery records from Bangladesh (2015, 1,197 rows). Used as an openly licensed operational proxy for team productivity regression and target-miss / schedule-delay classification (actual_productivity < targeted_productivity)."
+      },
+      "data_quality": {
+        "row_count": 1197,
+        "column_count": 20,
+        "duplicate_rows": 0,
+        "missing_by_column": {
+          "wip": 506
+        },
+        "outlier_counts_iqr": {
+          "targeted_productivity": 79,
+          "wip": 22,
+          "over_time": 1,
+          "incentive": 11,
+          "actual_productivity": 54,
+          "overtime_per_worker": 112,
+          "wip_per_worker": 9,
+          "incentive_per_worker": 11
+        },
+        "warnings": []
+      },
+      "numeric_features": [
+        "team",
+        "targeted_productivity",
+        "smv",
+        "wip",
+        "over_time",
+        "incentive",
+        "idle_time",
+        "idle_men",
+        "no_of_style_change",
+        "no_of_workers",
+        "month",
+        "day_of_month",
+        "overtime_per_worker",
+        "wip_per_worker",
+        "incentive_per_worker"
+      ],
+      "categorical_features": [
+        "quarter",
+        "department",
+        "day"
+      ],
+      "sample_input": {
+        "team": 1,
+        "targeted_productivity": 0.5,
+        "smv": 3.94,
+        "wip": 0.0,
+        "over_time": 3360,
+        "incentive": 0,
+        "idle_time": 0.0,
+        "idle_men": 0,
+        "no_of_style_change": 0,
+        "no_of_workers": 8.0,
+        "month": 2,
+        "day_of_month": 26,
+        "overtime_per_worker": 420.0,
+        "wip_per_worker": 0.0,
+        "incentive_per_worker": 0.0,
+        "quarter": "Quarter4",
+        "department": "finishing",
+        "day": "Thursday"
+      },
+      "comparisons": [
+        {
+          "model_name": "linear_regression",
+          "metrics": {
+            "mae": 1.3832,
+            "rmse": 6.657,
+            "r2": -1803.8924
+          },
+          "mlflow_run_id": "d0c3556d6f83433292733f2ce568c35e"
+        },
+        {
+          "model_name": "random_forest_regressor",
+          "metrics": {
+            "mae": 0.0814,
+            "rmse": 0.1197,
+            "r2": 0.416
+          },
+          "mlflow_run_id": "88ebbf8f08dc403db407510f7636454d"
+        },
+        {
+          "model_name": "gradient_boosting_regressor",
+          "metrics": {
+            "mae": 0.0868,
+            "rmse": 0.1258,
+            "r2": 0.3557
+          },
+          "mlflow_run_id": "c97a1a1781d340ddb9b810c7192baf22"
+        }
+      ],
+      "feature_importance": [
+        {
+          "feature": "targeted_productivity",
+          "importance": 0.06669,
+          "method": "shap"
+        },
+        {
+          "feature": "incentive",
+          "importance": 0.02936,
+          "method": "shap"
+        },
+        {
+          "feature": "smv",
+          "importance": 0.02655,
+          "method": "shap"
+        },
+        {
+          "feature": "no_of_workers",
+          "importance": 0.02009,
+          "method": "shap"
+        },
+        {
+          "feature": "team",
+          "importance": 0.00937,
+          "method": "shap"
+        },
+        {
+          "feature": "day_of_month",
+          "importance": 0.00788,
+          "method": "shap"
+        },
+        {
+          "feature": "incentive_per_worker",
+          "importance": 0.00759,
+          "method": "shap"
+        },
+        {
+          "feature": "over_time",
+          "importance": 0.00596,
+          "method": "shap"
+        },
+        {
+          "feature": "wip",
+          "importance": 0.00583,
+          "method": "shap"
+        },
+        {
+          "feature": "overtime_per_worker",
+          "importance": 0.00414,
+          "method": "shap"
+        },
+        {
+          "feature": "month",
+          "importance": 0.00365,
+          "method": "shap"
+        },
+        {
+          "feature": "quarter_Quarter4",
+          "importance": 0.00314,
+          "method": "shap"
+        }
+      ],
+      "trained_at": "2026-12-25T05:37:27.396482+00:00"
+    },
+    "sales_forecasting": {
+      "task_key": "sales_forecasting",
+      "task_type": "forecasting",
+      "display_name": "Monthly Retail Sales Forecaster",
+      "champion_model": "exponential_smoothing",
+      "selection_metric": "rmse",
+      "champion_score": 6797.81,
+      "mlflow_run_id": "2663d47cec9e4491a059bacd8dbaa004",
+      "artifact_path": "ml_engine/artifacts/sales_forecasting.joblib",
+      "freq": "MS",
+      "horizon": 12,
+      "dataset": {
+        "key": "us_retail_sales",
+        "title": "U.S. Advance Retail Sales (Monthly, U.S. Census Bureau)",
+        "version": "v1-6556f0683b78",
+        "source_name": "U.S. Census Bureau (published in Prophet open benchmark examples)",
+        "source_url": "https://github.com/facebook/prophet/blob/main/examples/example_retail_sales.csv",
+        "license": "Public Domain (U.S. Government Census Series; MIT repo packaging)",
+        "row_count": 293,
+        "limitations": "Aggregated U.S. macroeconomic monthly retail sales (1992-2016, millions USD). Reflects macro seasonality and recessions rather than SKU-level or individual company revenue."
+      },
+      "data_quality": {
+        "row_count": 293,
+        "column_count": 2,
+        "duplicate_rows": 0,
+        "missing_by_column": {},
+        "outlier_counts_iqr": {},
+        "warnings": []
+      },
+      "comparisons": [
+        {
+          "model_name": "seasonal_naive",
+          "metrics": {
+            "mae": 11994.33,
+            "rmse": 13468.05,
+            "mape": 2.67
+          },
+          "mlflow_run_id": "986a88c44a084d2ea5d60f0e833d0081"
+        },
+        {
+          "model_name": "exponential_smoothing",
+          "metrics": {
+            "mae": 4980.47,
+            "rmse": 6797.81,
+            "mape": 1.1
+          },
+          "mlflow_run_id": "2663d47cec9e4491a059bacd8dbaa004"
+        },
+        {
+          "model_name": "arima",
+          "metrics": {
+            "mae": 25944.7,
+            "rmse": 32654.25,
+            "mape": 5.63
+          },
+          "mlflow_run_id": "bdcecebb60a54d0183fe8606bdc33379"
+        }
+      ],
+      "feature_importance": [],
+      "trained_at": "2026-12-25T05:37:27.791454+00:00"
+    },
+    "support_workload_forecasting": {
+      "task_key": "support_workload_forecasting",
+      "task_type": "forecasting",
+      "display_name": "Daily Support Workload Forecaster",
+      "champion_model": "exponential_smoothing",
+      "selection_metric": "rmse",
+      "champion_score": 1637.64,
+      "mlflow_run_id": "ce083220a18144819bb53ad7fe41e21a",
+      "artifact_path": "ml_engine/artifacts/support_workload_forecasting.joblib",
+      "freq": "D",
+      "horizon": 28,
+      "dataset": {
+        "key": "nyc_311_workload",
+        "title": "NYC 311 Daily Service Request Volume",
+        "version": "v1-7259e92b744f",
+        "source_name": "NYC Open Data (Socrata API - 311 Service Requests)",
+        "source_url": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9",
+        "license": "Public Domain (NYC Open Data Terms of Use)",
+        "row_count": 731,
+        "limitations": "Real public municipal service-desk ticket volume (2023-2024 daily counts). Serves as a genuine public customer-support workload proxy with weekday/holiday seasonality; does not contain private enterprise ticket text or SLA tiers."
+      },
+      "data_quality": {
+        "row_count": 731,
+        "column_count": 2,
+        "duplicate_rows": 0,
+        "missing_by_column": {},
+        "outlier_counts_iqr": {
+          "ticket_count": 19
+        },
+        "warnings": []
+      },
+      "comparisons": [
+        {
+          "model_name": "seasonal_naive",
+          "metrics": {
+            "mae": 1634.68,
+            "rmse": 2015.73,
+            "mape": 16.4
+          },
+          "mlflow_run_id": "42db953e4d164c978cfddc13a2c9e2ed"
+        },
+        {
+          "model_name": "exponential_smoothing",
+          "metrics": {
+            "mae": 1374.27,
+            "rmse": 1637.64,
+            "mape": 14.31
+          },
+          "mlflow_run_id": "ce083220a18144819bb53ad7fe41e21a"
+        },
+        {
+          "model_name": "arima",
+          "metrics": {
+            "mae": 1522.4,
+            "rmse": 1806.29,
+            "mape": 15.25
+          },
+          "mlflow_run_id": "9fac954575234021a9c684f4e2bcb5b3"
+        }
+      ],
+      "feature_importance": [],
+      "trained_at": "2026-12-25T05:37:28.444412+00:00"
+    }
+  }
+}

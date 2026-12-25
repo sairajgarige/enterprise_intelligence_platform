@@ -1,0 +1,27 @@
+{
+  "key": "nab_ec2_cpu",
+  "title": "NAB AWS EC2 CPU Utilization (24ae8d)",
+  "nab_path": "realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv",
+  "metric_name": "ec2_cpu_utilization_pct",
+  "url": "https://raw.githubusercontent.com/numenta/NAB/master/data/realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv",
+  "local_filename": "nab_ec2_cpu_24ae8d.csv",
+  "source_name": "Numenta Anomaly Benchmark (NAB)",
+  "source_url": "https://github.com/numenta/NAB",
+  "license_name": "AGPL-3.0 (public research benchmark)",
+  "version": "v1-ab446fbd8b9f",
+  "sha256": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9",
+  "row_count": 4032,
+  "anomaly_windows": [
+    [
+      "2014-02-26 13:45:00.000000",
+      "2014-02-27 06:25:00.000000"
+    ],
+    [
+      "2014-02-27 08:55:00.000000",
+      "2014-02-28 01:35:00.000000"
+    ]
+  ],
+  "anomaly_window_count": 2,
+  "downloaded_at": "2026-12-25T06:04:47.685095+00:00",
+  "note": "Anomalies indicate statistically unusual operational patterns, not confirmed fraud or security incidents."
+}

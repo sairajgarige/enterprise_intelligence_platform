@@ -1,0 +1,27 @@
+{
+  "key": "nab_rds_cpu",
+  "title": "NAB AWS RDS CPU Utilization (e47b3b)",
+  "nab_path": "realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv",
+  "metric_name": "rds_cpu_utilization_pct",
+  "url": "https://raw.githubusercontent.com/numenta/NAB/master/data/realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv",
+  "local_filename": "nab_rds_cpu_e47b3b.csv",
+  "source_name": "Numenta Anomaly Benchmark (NAB)",
+  "source_url": "https://github.com/numenta/NAB",
+  "license_name": "AGPL-3.0 (public research benchmark)",
+  "version": "v1-6b712b922ab3",
+  "sha256": "6b712b922ab3b3404c5a629d64a570c390c99471ee8b9b0ff7665f553fda92c1",
+  "row_count": 4032,
+  "anomaly_windows": [
+    [
+      "2014-04-12 22:32:00.000000",
+      "2014-04-13 15:12:00.000000"
+    ],
+    [
+      "2014-04-18 15:07:00.000000",
+      "2014-04-19 07:47:00.000000"
+    ]
+  ],
+  "anomaly_window_count": 2,
+  "downloaded_at": "2026-12-25T06:05:09.155671+00:00",
+  "note": "Anomalies indicate statistically unusual operational patterns, not confirmed fraud or security incidents."
+}

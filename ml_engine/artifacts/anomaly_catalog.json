@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-12-25T06:06:18.614476+00:00",
+  "mlflow_tracking_uri": "sqlite:///C:/Users/deepi/Desktop/myproject/enterprise-intelligence-platform/ml_engine/mlruns/mlflow.db",
+  "datasets": {
+    "nab_ec2_cpu": {
+      "dataset_key": "nab_ec2_cpu",
+      "title": "NAB AWS EC2 CPU Utilization (24ae8d)",
+      "metric_name": "ec2_cpu_utilization_pct",
+      "source_name": "Numenta Anomaly Benchmark (NAB)",
+      "source_url": "https://github.com/numenta/NAB",
+      "license": "AGPL-3.0 (public research benchmark)",
+      "version": "v1-ab446fbd8b9f",
+      "row_count": 4032,
+      "anomaly_window_count": 2,
+      "champion_algorithm": "isolation_forest",
+      "threshold": 0.2,
+      "comparisons": [
+        {
+          "algorithm": "statistical_zscore",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.0962,
+            "recall": 0.2313,
+            "f1_score": 0.1359,
+            "fpr": 0.2408,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 0.0,
+            "tp": 93,
+            "fp": 874
+          },
+          "mlflow_run_id": "8538a39412404a00a563379be929277f"
+        },
+        {
+          "algorithm": "isolation_forest",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.1046,
+            "recall": 0.4204,
+            "f1_score": 0.1676,
+            "fpr": 0.3983,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 0.0,
+            "tp": 169,
+            "fp": 1446
+          },
+          "mlflow_run_id": "848fb686f86e4217a4355747050c482a"
+        },
+        {
+          "algorithm": "local_outlier_factor",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.1765,
+            "recall": 0.0299,
+            "f1_score": 0.0511,
+            "fpr": 0.0154,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 220.0,
+            "tp": 12,
+            "fp": 56
+          },
+          "mlflow_run_id": "891e8a25730b46499535392ef24ba1da"
+        },
+        {
+          "algorithm": "one_class_svm",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.1596,
+            "recall": 0.0373,
+            "f1_score": 0.0605,
+            "fpr": 0.0218,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 217.5,
+            "tp": 15,
+            "fp": 79
+          },
+          "mlflow_run_id": "dbe147e4d27a46ed867dd8bab932e212"
+        },
+        {
+          "algorithm": "pytorch_autoencoder",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.1818,
+            "recall": 0.0149,
+            "f1_score": 0.0276,
+            "fpr": 0.0074,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 500.0,
+            "tp": 6,
+            "fp": 27
+          },
+          "mlflow_run_id": "393db90100d14a309c61dfe3e13213e0"
+        }
+      ],
+      "disclaimer": "Anomalies indicate statistically unusual operational patterns, not confirmed fraud or security incidents."
+    },
+    "nab_rds_cpu": {
+      "dataset_key": "nab_rds_cpu",
+      "title": "NAB AWS RDS CPU Utilization (e47b3b)",
+      "metric_name": "rds_cpu_utilization_pct",
+      "source_name": "Numenta Anomaly Benchmark (NAB)",
+      "source_url": "https://github.com/numenta/NAB",
+      "license": "AGPL-3.0 (public research benchmark)",
+      "version": "v1-6b712b922ab3",
+      "row_count": 4032,
+      "anomaly_window_count": 2,
+      "champion_algorithm": "local_outlier_factor",
+      "threshold": 0.22,
+      "comparisons": [
+        {
+          "algorithm": "statistical_zscore",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.0991,
+            "recall": 0.4154,
+            "f1_score": 0.16,
+            "fpr": 0.4185,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 5.0,
+            "tp": 167,
+            "fp": 1519
+          },
+          "mlflow_run_id": "9ce822c2d8e94571acaf031742a3828e"
+        },
+        {
+          "algorithm": "isolation_forest",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.0964,
+            "recall": 0.7886,
+            "f1_score": 0.1718,
+            "fpr": 0.8185,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 0.0,
+            "tp": 317,
+            "fp": 2971
+          },
+          "mlflow_run_id": "26dce4bece324d5497e72dbb8192788f"
+        },
+        {
+          "algorithm": "local_outlier_factor",
+          "metrics": {
+            "threshold": 0.22,
+            "precision": 0.1133,
+            "recall": 0.4726,
+            "f1_score": 0.1828,
+            "fpr": 0.4096,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 252.5,
+            "tp": 190,
+            "fp": 1487
+          },
+          "mlflow_run_id": "dfad9b25ef7b4b318706c5b5bcf75574"
+        },
+        {
+          "algorithm": "one_class_svm",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.1112,
+            "recall": 0.3781,
+            "f1_score": 0.1718,
+            "fpr": 0.3347,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 255.0,
+            "tp": 152,
+            "fp": 1215
+          },
+          "mlflow_run_id": "a23e0c204b4a426d8940f2d22bdd6b14"
+        },
+        {
+          "algorithm": "pytorch_autoencoder",
+          "metrics": {
+            "threshold": 0.2,
+            "precision": 0.1036,
+            "recall": 0.2612,
+            "f1_score": 0.1483,
+            "fpr": 0.2504,
+            "detected_windows": 2,
+            "total_windows": 2,
+            "avg_detection_delay_min": 500.0,
+            "tp": 105,
+            "fp": 909
+          },
+          "mlflow_run_id": "7c74f0c1559443a59b058c144ad94664"
+        }
+      ],
+      "disclaimer": "Anomalies indicate statistically unusual operational patterns, not confirmed fraud or security incidents."
+    }
+  }
+}

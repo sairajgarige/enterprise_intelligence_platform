@@ -1,0 +1,32 @@
+{
+  "key": "customer_support_tickets",
+  "title": "Multilingual Customer Support Tickets (English subset)",
+  "source_name": "Hugging Face: Tobi-Bueck/customer-support-tickets",
+  "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+  "license_name": "CC BY-NC 4.0",
+  "download_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets/resolve/main/dataset-tickets-multi-lang-4-20k.csv",
+  "local_filename": "customer_support_tickets_raw.csv",
+  "limitations": "Filtered to English rows with non-empty text, queue, and priority. Priority labels represent historical support queue triage annotations.",
+  "version": "v1-9be3bf810584",
+  "sha256": "9be3bf810584fe01e8e83383e83dfd33f4c3910938ecad03ef151da79d8f0635",
+  "row_count": 20000,
+  "column_count": 15,
+  "columns": [
+    "subject",
+    "body",
+    "answer",
+    "type",
+    "queue",
+    "priority",
+    "language",
+    "tag_1",
+    "tag_2",
+    "tag_3",
+    "tag_4",
+    "tag_5",
+    "tag_6",
+    "tag_7",
+    "tag_8"
+  ],
+  "downloaded_at": "2026-12-25T05:50:39.481341+00:00"
+}

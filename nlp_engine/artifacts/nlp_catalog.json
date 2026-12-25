@@ -1,0 +1,622 @@
+{
+  "generated_at": "2026-12-25T05:59:27.945646+00:00",
+  "random_seed": 42,
+  "sentiment": {
+    "champion_model": "tfidf_logistic_regression",
+    "mlflow_run_id": "4a6bfbd31fe34f409f24d73edac0735d",
+    "artifact_path": "nlp_engine/artifacts/sentiment_classifier.joblib",
+    "dataset": {
+      "key": "amazon_reviews_en_sentiment",
+      "title": "Amazon Multi-EN Customer Reviews (Validation Split for Sentiment Benchmark)",
+      "version": "v1-5b0bf7d26452",
+      "license": "Apache 2.0",
+      "source_url": "https://huggingface.co/datasets/SetFit/amazon_reviews_multi_en",
+      "row_count": 5000
+    },
+    "three_class_comparisons": [
+      {
+        "model_name": "tfidf_logistic_regression",
+        "metrics": {
+          "accuracy": 0.645,
+          "macro_f1": 0.6043,
+          "weighted_f1": 0.654,
+          "labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.741,
+              "recall": 0.6725,
+              "f1": 0.7051,
+              "support": 400
+            },
+            "neutral": {
+              "precision": 0.32,
+              "recall": 0.4,
+              "f1": 0.3556,
+              "support": 200
+            },
+            "positive": {
+              "precision": 0.7649,
+              "recall": 0.74,
+              "f1": 0.7522,
+              "support": 400
+            }
+          },
+          "confusion_matrix": [
+            [
+              269,
+              96,
+              35
+            ],
+            [
+              64,
+              80,
+              56
+            ],
+            [
+              30,
+              74,
+              296
+            ]
+          ]
+        },
+        "mlflow_run_id": "4a6bfbd31fe34f409f24d73edac0735d"
+      },
+      {
+        "model_name": "tfidf_multinomial_nb",
+        "metrics": {
+          "accuracy": 0.674,
+          "macro_f1": 0.5787,
+          "weighted_f1": 0.6465,
+          "labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.705,
+              "recall": 0.7825,
+              "f1": 0.7417,
+              "support": 400
+            },
+            "neutral": {
+              "precision": 0.3804,
+              "recall": 0.175,
+              "f1": 0.2397,
+              "support": 200
+            },
+            "positive": {
+              "precision": 0.7026,
+              "recall": 0.815,
+              "f1": 0.7546,
+              "support": 400
+            }
+          },
+          "confusion_matrix": [
+            [
+              313,
+              29,
+              58
+            ],
+            [
+              85,
+              35,
+              80
+            ],
+            [
+              46,
+              28,
+              326
+            ]
+          ]
+        },
+        "mlflow_run_id": "004b62be1e804915b088666e112c8bfc"
+      }
+    ],
+    "binary_comparisons": [
+      {
+        "model_name": "tfidf_logistic_regression",
+        "metrics": {
+          "accuracy": 0.8387,
+          "macro_f1": 0.8387,
+          "weighted_f1": 0.8387,
+          "labels": [
+            "negative",
+            "positive"
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8346,
+              "recall": 0.845,
+              "f1": 0.8398,
+              "support": 400
+            },
+            "positive": {
+              "precision": 0.843,
+              "recall": 0.8325,
+              "f1": 0.8377,
+              "support": 400
+            }
+          },
+          "confusion_matrix": [
+            [
+              338,
+              62
+            ],
+            [
+              67,
+              333
+            ]
+          ]
+        },
+        "mlflow_run_id": "984d6b7cb0ef46b9b0e3e09b6a645983"
+      },
+      {
+        "model_name": "tfidf_multinomial_nb",
+        "metrics": {
+          "accuracy": 0.8512,
+          "macro_f1": 0.8512,
+          "weighted_f1": 0.8512,
+          "labels": [
+            "negative",
+            "positive"
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8504,
+              "recall": 0.8525,
+              "f1": 0.8514,
+              "support": 400
+            },
+            "positive": {
+              "precision": 0.8521,
+              "recall": 0.85,
+              "f1": 0.8511,
+              "support": 400
+            }
+          },
+          "confusion_matrix": [
+            [
+              341,
+              59
+            ],
+            [
+              60,
+              340
+            ]
+          ]
+        },
+        "mlflow_run_id": "f01dde903efd469eb799a4a3001f6f61"
+      },
+      {
+        "model_name": "distilbert_sst2",
+        "metrics": {
+          "accuracy": 0.85,
+          "macro_f1": 0.8497,
+          "weighted_f1": 0.8497,
+          "labels": [
+            "negative",
+            "positive"
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8171,
+              "recall": 0.8993,
+              "f1": 0.8562,
+              "support": 149
+            },
+            "positive": {
+              "precision": 0.8897,
+              "recall": 0.8013,
+              "f1": 0.8432,
+              "support": 151
+            }
+          },
+          "confusion_matrix": [
+            [
+              134,
+              15
+            ],
+            [
+              30,
+              121
+            ]
+          ]
+        },
+        "mlflow_run_id": "6ff745bc4e30417496754a4f89bce9cb",
+        "note": "Zero-shot pretrained SST-2 evaluated on 300 held-out Amazon EN binary reviews."
+      }
+    ]
+  },
+  "ticket_category": {
+    "champion_model": "tfidf_logistic_regression",
+    "mlflow_run_id": "8e23fd0289944ffbaf6b2e1d4425483f",
+    "artifact_path": "nlp_engine/artifacts/ticket_category_classifier.joblib",
+    "labels": [
+      "Account Issues",
+      "Delivery Problems",
+      "General Inquiries",
+      "Payment Problems",
+      "Product Complaints",
+      "Technical Issues"
+    ],
+    "dataset": {
+      "primary_key": "customer_support_tickets",
+      "primary_version": "v1-9be3bf810584",
+      "account_supplement_key": "bitext_support_intents",
+      "account_supplement_version": "v1-6f81102b0100",
+      "row_count": 13122
+    },
+    "comparisons": [
+      {
+        "model_name": "tfidf_logistic_regression",
+        "metrics": {
+          "accuracy": 0.5996,
+          "macro_f1": 0.602,
+          "weighted_f1": 0.6051,
+          "labels": [
+            "Account Issues",
+            "Delivery Problems",
+            "General Inquiries",
+            "Payment Problems",
+            "Product Complaints",
+            "Technical Issues"
+          ],
+          "per_class": {
+            "Account Issues": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 240
+            },
+            "Delivery Problems": {
+              "precision": 0.2865,
+              "recall": 0.4569,
+              "f1": 0.3522,
+              "support": 116
+            },
+            "General Inquiries": {
+              "precision": 0.4334,
+              "recall": 0.4756,
+              "f1": 0.4535,
+              "support": 513
+            },
+            "Payment Problems": {
+              "precision": 0.7256,
+              "recall": 0.7423,
+              "f1": 0.7338,
+              "support": 260
+            },
+            "Product Complaints": {
+              "precision": 0.4065,
+              "recall": 0.3937,
+              "f1": 0.4,
+              "support": 447
+            },
+            "Technical Issues": {
+              "precision": 0.7122,
+              "recall": 0.6368,
+              "f1": 0.6724,
+              "support": 1049
+            }
+          },
+          "confusion_matrix": [
+            [
+              240,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              53,
+              22,
+              7,
+              21,
+              13
+            ],
+            [
+              0,
+              48,
+              244,
+              25,
+              82,
+              114
+            ],
+            [
+              0,
+              7,
+              38,
+              193,
+              9,
+              13
+            ],
+            [
+              0,
+              32,
+              98,
+              11,
+              176,
+              130
+            ],
+            [
+              0,
+              45,
+              161,
+              30,
+              145,
+              668
+            ]
+          ]
+        },
+        "mlflow_run_id": "8e23fd0289944ffbaf6b2e1d4425483f"
+      },
+      {
+        "model_name": "tfidf_complement_nb",
+        "metrics": {
+          "accuracy": 0.5924,
+          "macro_f1": 0.5443,
+          "weighted_f1": 0.5726,
+          "labels": [
+            "Account Issues",
+            "Delivery Problems",
+            "General Inquiries",
+            "Payment Problems",
+            "Product Complaints",
+            "Technical Issues"
+          ],
+          "per_class": {
+            "Account Issues": {
+              "precision": 0.9836,
+              "recall": 1.0,
+              "f1": 0.9917,
+              "support": 240
+            },
+            "Delivery Problems": {
+              "precision": 0.625,
+              "recall": 0.0862,
+              "f1": 0.1515,
+              "support": 116
+            },
+            "General Inquiries": {
+              "precision": 0.3653,
+              "recall": 0.5205,
+              "f1": 0.4293,
+              "support": 513
+            },
+            "Payment Problems": {
+              "precision": 0.8301,
+              "recall": 0.6577,
+              "f1": 0.7339,
+              "support": 260
+            },
+            "Product Complaints": {
+              "precision": 0.5,
+              "recall": 0.1969,
+              "f1": 0.2825,
+              "support": 447
+            },
+            "Technical Issues": {
+              "precision": 0.6222,
+              "recall": 0.7426,
+              "f1": 0.6771,
+              "support": 1049
+            }
+          },
+          "confusion_matrix": [
+            [
+              240,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              44,
+              10,
+              8,
+              44
+            ],
+            [
+              0,
+              2,
+              267,
+              12,
+              51,
+              181
+            ],
+            [
+              2,
+              1,
+              66,
+              171,
+              0,
+              20
+            ],
+            [
+              1,
+              1,
+              123,
+              6,
+              88,
+              228
+            ],
+            [
+              1,
+              2,
+              231,
+              7,
+              29,
+              779
+            ]
+          ]
+        },
+        "mlflow_run_id": "1a3e6f92dbb742679eae946ddfab6ea2"
+      }
+    ]
+  },
+  "ticket_priority": {
+    "champion_model": "multimodal_tfidf_logreg",
+    "mlflow_run_id": "f75d191b912b413c8618bf0f1980f96a",
+    "artifact_path": "nlp_engine/artifacts/ticket_priority_classifier.joblib",
+    "labels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "dataset": {
+      "key": "customer_support_tickets",
+      "version": "v1-9be3bf810584",
+      "row_count": 11922
+    },
+    "metrics": {
+      "accuracy": 0.5769,
+      "macro_f1": 0.5634,
+      "weighted_f1": 0.5763,
+      "labels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "per_class": {
+        "low": {
+          "precision": 0.4537,
+          "recall": 0.5312,
+          "f1": 0.4894,
+          "support": 480
+        },
+        "medium": {
+          "precision": 0.5959,
+          "recall": 0.5045,
+          "f1": 0.5464,
+          "support": 991
+        },
+        "high": {
+          "precision": 0.6311,
+          "recall": 0.6794,
+          "f1": 0.6544,
+          "support": 914
+        }
+      },
+      "confusion_matrix": [
+        [
+          255,
+          145,
+          80
+        ],
+        [
+          208,
+          500,
+          283
+        ],
+        [
+          99,
+          194,
+          621
+        ]
+      ]
+    },
+    "note": "Predicted priority is an ML estimate derived from historical queue triage and must be distinguished from confirmed business priority."
+  },
+  "intent_detection": {
+    "champion_model": "tfidf_logistic_regression",
+    "mlflow_run_id": "ba74d84f82fb46b6a7a1603dc7ca9c5a",
+    "artifact_path": "nlp_engine/artifacts/intent_classifier.joblib",
+    "num_intents": 27,
+    "accuracy": 0.9939,
+    "macro_f1": 0.9939,
+    "weighted_f1": 0.9939,
+    "dataset": {
+      "key": "bitext_support_intents",
+      "version": "v1-6f81102b0100",
+      "license": "CDLA-Sharing-1.0",
+      "row_count": 26872
+    }
+  },
+  "topics": {
+    "num_topics": 6,
+    "topics": [
+      {
+        "topic_id": 0,
+        "label": "Issue / Problem",
+        "keywords": [
+          "issue",
+          "problem",
+          "software",
+          "restarting",
+          "updates",
+          "resolve"
+        ]
+      },
+      {
+        "topic_id": 1,
+        "label": "Medical / Security",
+        "keywords": [
+          "medical",
+          "security",
+          "data",
+          "access",
+          "breach",
+          "hospital"
+        ]
+      },
+      {
+        "topic_id": 2,
+        "label": "Digital / Brand",
+        "keywords": [
+          "digital",
+          "brand",
+          "strategies",
+          "growth",
+          "marketing",
+          "engagement"
+        ]
+      },
+      {
+        "topic_id": 3,
+        "label": "Investment / Analytics",
+        "keywords": [
+          "investment",
+          "analytics",
+          "data",
+          "tools",
+          "optimization",
+          "decisions"
+        ]
+      },
+      {
+        "topic_id": 4,
+        "label": "Project / Management",
+        "keywords": [
+          "project",
+          "management",
+          "saas",
+          "integration",
+          "integrating",
+          "information"
+        ]
+      },
+      {
+        "topic_id": 5,
+        "label": "Br / Breach",
+        "keywords": [
+          "br",
+          "breach",
+          "support",
+          "customer",
+          "issue",
+          "report"
+        ]
+      }
+    ]
+  }
+}
