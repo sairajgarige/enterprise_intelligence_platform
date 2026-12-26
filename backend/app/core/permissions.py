@@ -11,8 +11,10 @@ class Role(str, Enum):
     SUPER_ADMIN = "super_admin"
     ORG_ADMIN = "org_admin"
     BUSINESS_MANAGER = "business_manager"
+    HR_MANAGER = "hr_manager"
     DATA_ANALYST = "data_analyst"
     SUPPORT_MANAGER = "support_manager"
+    IT_OPS_MANAGER = "it_ops_manager"
     EMPLOYEE = "employee"
 
 
@@ -20,8 +22,10 @@ ROLE_LABELS: dict[Role, str] = {
     Role.SUPER_ADMIN: "Super Administrator",
     Role.ORG_ADMIN: "Organization Administrator",
     Role.BUSINESS_MANAGER: "Business Manager",
+    Role.HR_MANAGER: "HR Manager",
     Role.DATA_ANALYST: "Data Analyst",
     Role.SUPPORT_MANAGER: "Customer Support Manager",
+    Role.IT_OPS_MANAGER: "IT Operations Manager",
     Role.EMPLOYEE: "Employee",
 }
 
@@ -126,6 +130,32 @@ ROLE_PERMISSIONS: dict[Role, frozenset[Permission]] = {
             Permission.CONVERSATIONS_WRITE,
             Permission.PREDICTIONS_READ,
             Permission.WORKFLOWS_READ,
+            Permission.ANALYTICS_READ,
+        }
+    ),
+    Role.HR_MANAGER: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.USERS_READ,
+            Permission.DOCUMENTS_READ,
+            Permission.DOCUMENTS_WRITE,
+            Permission.CONVERSATIONS_READ,
+            Permission.CONVERSATIONS_WRITE,
+            Permission.WORKFLOWS_READ,
+            Permission.ANALYTICS_READ,
+        }
+    ),
+    Role.IT_OPS_MANAGER: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.DOCUMENTS_READ,
+            Permission.DOCUMENTS_WRITE,
+            Permission.CONVERSATIONS_READ,
+            Permission.CONVERSATIONS_WRITE,
+            Permission.MODELS_READ,
+            Permission.PREDICTIONS_READ,
+            Permission.WORKFLOWS_READ,
+            Permission.WORKFLOWS_EXECUTE,
             Permission.ANALYTICS_READ,
         }
     ),

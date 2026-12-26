@@ -13,8 +13,9 @@ _REPO_ROOT = str(Path(__file__).resolve().parents[2])
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 # Register ORM models with SQLAlchemy metadata on startup.
 from app import models as _models  # noqa: F401
@@ -88,8 +89,27 @@ def create_application(settings: Settings | None = None) -> FastAPI:
             "version": cfg.app_version,
             "docs": "/docs",
             "health": f"{cfg.api_v1_prefix}/health",
+            "health_root": "/health",
             "system_info": f"{cfg.api_v1_prefix}/system/info",
         }
+
+    @app.get("/health", tags=["Health"], summary="Root health check for Render/Docker/load balancers")
+    def root_health() -> JSONResponse:
+        from app.services.health_service import probe_database
+
+        db_health = probe_database(cfg)
+        is_up = db_health.status == "up"
+        return JSONResponse(
+            status_code=status.HTTP_200_OK if is_up else status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "status": "ok" if is_up else "unhealthy",
+                "service": cfg.app_name,
+                "version": cfg.app_version,
+                "environment": cfg.environment,
+                "database": db_health.status,
+                "storage_backend": cfg.storage_backend,
+            },
+        )
 
     return app
 

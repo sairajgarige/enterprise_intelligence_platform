@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { verifyInvitation } from "../api/organizations";
 import { AuthShell } from "../components/AuthShell";
+import { Button } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import type { InvitationVerifyResponse } from "../types/auth";
 
@@ -40,7 +41,9 @@ export const RegisterPage: React.FC = () => {
         email,
         full_name: fullName,
         password,
-        ...(inviteToken ? { invitation_token: inviteToken } : { organization_name: organizationName }),
+        ...(inviteToken
+          ? { invitation_token: inviteToken }
+          : { organization_name: organizationName }),
       });
       navigate("/", { replace: true });
     } catch (err) {
@@ -52,7 +55,7 @@ export const RegisterPage: React.FC = () => {
 
   return (
     <AuthShell
-      title={inviteInfo ? `Join ${inviteInfo.organization_name}` : "Create enterprise account"}
+      title={inviteInfo ? `Join ${inviteInfo.organization_name}` : "Create your workspace"}
       subtitle={
         inviteInfo
           ? `Invited as ${inviteInfo.role_label}. Complete your profile below.`
@@ -61,23 +64,20 @@ export const RegisterPage: React.FC = () => {
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div
-            role="alert"
-            className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
-          >
+          <div role="alert" className="eip-alert-error text-xs">
             {error}
           </div>
         )}
 
         {inviteInfo && (
-          <div className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs text-indigo-800">
+          <div className="rounded-xl border border-violet-500/25 bg-violet-500/10 px-3.5 py-2.5 text-xs text-violet-200">
             Joining <strong>{inviteInfo.organization_name}</strong> as{" "}
             <strong>{inviteInfo.role_label}</strong>.
           </div>
         )}
 
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="fullName" className="mb-1.5 block text-xs font-medium text-ink-secondary">
             Full name
           </label>
           <input
@@ -88,12 +88,12 @@ export const RegisterPage: React.FC = () => {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Alex Rivera"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="eip-input"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-ink-secondary">
             Work email
           </label>
           <input
@@ -104,13 +104,13 @@ export const RegisterPage: React.FC = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="eip-input"
           />
         </div>
 
         {!inviteToken && (
           <div>
-            <label htmlFor="orgName" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="orgName" className="mb-1.5 block text-xs font-medium text-ink-secondary">
               Organization name
             </label>
             <input
@@ -121,13 +121,13 @@ export const RegisterPage: React.FC = () => {
               value={organizationName}
               onChange={(e) => setOrganizationName(e.target.value)}
               placeholder="Acme Intelligence Corp"
-              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="eip-input"
             />
           </div>
         )}
 
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="password" className="mb-1.5 block text-xs font-medium text-ink-secondary">
             Password
           </label>
           <input
@@ -138,24 +138,33 @@ export const RegisterPage: React.FC = () => {
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="eip-input"
           />
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1.5 text-[11px] text-ink-muted">
             Minimum 8 characters with uppercase, lowercase, digit, and special character.
           </p>
         </div>
 
-        <button
+        <Button
           type="submit"
-          disabled={submitting}
-          className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+          variant="primary"
+          size="lg"
+          loading={submitting}
+          className="w-full"
         >
-          {submitting ? "Creating account…" : inviteToken ? "Accept invitation" : "Create workspace"}
-        </button>
+          {submitting
+            ? "Creating workspace…"
+            : inviteToken
+            ? "Accept invitation"
+            : "Create workspace"}
+        </Button>
 
-        <p className="pt-2 text-center text-sm text-slate-600">
+        <p className="pt-2 text-center text-xs text-ink-muted">
           Already have an account?{" "}
-          <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
+          <Link
+            to="/login"
+            className="font-medium text-violet-400 transition hover:text-violet-300"
+          >
             Sign in
           </Link>
         </p>

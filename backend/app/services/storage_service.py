@@ -1,10 +1,34 @@
-"""Tenant-isolated local object storage abstraction with path-traversal protection."""
+"""Tenant-isolated object storage abstraction supporting local disk and S3 / Cloudflare R2."""
 
 from __future__ import annotations
 
 import hashlib
+import tempfile
 import uuid
 from pathlib import Path
+from typing import Protocol
+
+from app.core.config import Settings
+
+
+class ObjectStorage(Protocol):
+    """Unified interface for tenant-isolated document storage backends."""
+
+    def compute_sha256(self, content: bytes) -> str: ...
+
+    def save_document(
+        self,
+        *,
+        organization_id: uuid.UUID,
+        extension: str,
+        content: bytes,
+    ) -> tuple[str, str]: ...
+
+    def read_bytes(self, storage_uri: str) -> bytes: ...
+
+    def resolve_path(self, storage_uri: str) -> Path: ...
+
+    def delete_document(self, storage_uri: str) -> None: ...
 
 
 class LocalObjectStorage:
@@ -44,6 +68,9 @@ class LocalObjectStorage:
         relative_uri = f"local://{organization_id}/{object_name}"
         return relative_uri, self.compute_sha256(content)
 
+    def read_bytes(self, storage_uri: str) -> bytes:
+        return self.resolve_path(storage_uri).read_bytes()
+
     def resolve_path(self, storage_uri: str) -> Path:
         """Resolve a `local://` storage URI back to a verified path inside root."""
         prefix = "local://"
@@ -59,7 +86,102 @@ class LocalObjectStorage:
         """Delete a stored object file if it exists."""
         try:
             path = self.resolve_path(storage_uri)
-            if path.is_file():
+            if path.exists():
                 path.unlink()
         except ValueError:
-            pass
+            return
+
+
+class S3ObjectStorage:
+    """Amazon S3 and Cloudflare R2 compatible persistent object storage backend."""
+
+    def __init__(
+        self,
+        *,
+        bucket: str,
+        region: str = "auto",
+        endpoint_url: str = "",
+        access_key_id: str = "",
+        secret_access_key: str = "",
+        prefix: str = "documents",
+    ) -> None:
+        if not bucket:
+            raise ValueError("S3_BUCKET must be configured for S3ObjectStorage.")
+        try:
+            import boto3
+        except ImportError as exc:  # pragma: no cover
+            raise RuntimeError(
+                "boto3 is required when STORAGE_BACKEND='s3'. Install boto3."
+            ) from exc
+
+        client_kwargs: dict[str, str] = {"region_name": region or "auto"}
+        if endpoint_url:
+            client_kwargs["endpoint_url"] = endpoint_url
+        if access_key_id and secret_access_key:
+            client_kwargs["aws_access_key_id"] = access_key_id
+            client_kwargs["aws_secret_access_key"] = secret_access_key
+
+        self._bucket = bucket
+        self._prefix = prefix.strip("/")
+        self._client = boto3.client("s3", **client_kwargs)
+
+    def compute_sha256(self, content: bytes) -> str:
+        return hashlib.sha256(content).hexdigest()
+
+    def _split_uri(self, storage_uri: str) -> tuple[str, str]:
+        if not storage_uri.startswith("s3://"):
+            raise ValueError("Expected s3:// storage URI.")
+        rest = storage_uri[len("s3://") :]
+        bucket, _, key = rest.partition("/")
+        if bucket != self._bucket or not key or ".." in key.split("/"):
+            raise ValueError("Storage URI does not match configured bucket or contains traversal.")
+        return bucket, key
+
+    def save_document(
+        self,
+        *,
+        organization_id: uuid.UUID,
+        extension: str,
+        content: bytes,
+    ) -> tuple[str, str]:
+        object_name = f"{uuid.uuid4()}{extension}"
+        key_parts = [p for p in (self._prefix, str(organization_id), object_name) if p]
+        object_key = "/".join(key_parts)
+        self._client.put_object(Bucket=self._bucket, Key=object_key, Body=content)
+        return f"s3://{self._bucket}/{object_key}", self.compute_sha256(content)
+
+    def read_bytes(self, storage_uri: str) -> bytes:
+        bucket, key = self._split_uri(storage_uri)
+        resp = self._client.get_object(Bucket=bucket, Key=key)
+        return resp["Body"].read()
+
+    def resolve_path(self, storage_uri: str) -> Path:
+        """Download object to a temporary file when a local path is required."""
+        _, key = self._split_uri(storage_uri)
+        suffix = Path(key).suffix or ".bin"
+        tmp = tempfile.NamedTemporaryFile(delete=False, suffix=suffix)
+        tmp.write(self.read_bytes(storage_uri))
+        tmp.flush()
+        tmp.close()
+        return Path(tmp.name)
+
+    def delete_document(self, storage_uri: str) -> None:
+        try:
+            bucket, key = self._split_uri(storage_uri)
+        except ValueError:
+            return
+        self._client.delete_object(Bucket=bucket, Key=key)
+
+
+def get_object_storage(settings: Settings) -> ObjectStorage:
+    """Instantiate the configured persistent or local object storage provider."""
+    if settings.storage_backend == "s3":
+        return S3ObjectStorage(
+            bucket=settings.s3_bucket,
+            region=settings.s3_region,
+            endpoint_url=settings.s3_endpoint_url,
+            access_key_id=settings.s3_access_key_id,
+            secret_access_key=settings.s3_secret_access_key,
+            prefix=settings.s3_prefix,
+        )
+    return LocalObjectStorage(settings.upload_storage_dir)

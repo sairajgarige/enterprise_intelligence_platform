@@ -62,12 +62,26 @@ class Settings(BaseSettings):
         default=False,
         description="Set True behind HTTPS in staging/production.",
     )
+    cookie_samesite: Literal["lax", "strict", "none"] = Field(
+        default="lax",
+        description="Refresh cookie SameSite policy ('none' required for Vercel->Render cross-site cookies).",
+    )
     expose_dev_tokens: bool = Field(
         default=False,
         description=(
             "When True in development/test only, returns password reset and invitation "
             "tokens in API responses to facilitate local testing without SMTP."
         ),
+    )
+
+    # Demo Company (Nexora Technologies Pvt. Ltd.) settings
+    demo_mode_enabled: bool = Field(
+        default=True,
+        description="Expose fictional demo login accounts for Nexora Technologies Pvt. Ltd.",
+    )
+    demo_user_password: str = Field(
+        default="NexoraDemo@2026!",
+        description="Demo-only password for fictional Nexora Technologies accounts (never used in prod).",
     )
 
     # Rate limiting
@@ -98,10 +112,46 @@ class Settings(BaseSettings):
     )
     redis_connect_timeout_seconds: float = Field(default=1.5, gt=0.1, le=30.0)
 
-    # Document Storage & Processing (Phase 3)
+    # Document Storage & Processing (Phase 3 + Production S3/R2)
+    storage_backend: Literal["local", "s3"] = Field(
+        default="local",
+        description="Object storage backend: 'local' for dev/single-node, 's3' for Amazon S3 or Cloudflare R2.",
+    )
     upload_storage_dir: str = Field(
         default="./storage/documents",
         description="Local object storage directory for uploaded documents.",
+    )
+    s3_bucket: str = Field(
+        default="",
+        description="S3 or Cloudflare R2 bucket name when storage_backend='s3'.",
+    )
+    s3_region: str = Field(
+        default="auto",
+        description="S3 region (e.g. 'us-east-1') or 'auto' for Cloudflare R2.",
+    )
+    s3_endpoint_url: str = Field(
+        default="",
+        description="Custom S3-compatible endpoint URL (required for Cloudflare R2 / MinIO).",
+    )
+    s3_access_key_id: str = Field(
+        default="",
+        description="S3 / R2 access key ID (from environment; never hardcoded).",
+    )
+    s3_secret_access_key: str = Field(
+        default="",
+        description="S3 / R2 secret access key (from environment; never hardcoded).",
+    )
+    s3_prefix: str = Field(
+        default="documents",
+        description="Object key prefix inside the bucket.",
+    )
+    qdrant_url: str = Field(
+        default="",
+        description="Optional Qdrant Cloud endpoint URL (default vector store uses PostgreSQL pgvector).",
+    )
+    qdrant_api_key: str = Field(
+        default="",
+        description="Optional Qdrant Cloud API key.",
     )
     max_upload_size_mb: int = Field(default=20, ge=1, le=100)
     default_chunk_size: int = Field(default=600, ge=100, le=4000)
@@ -171,6 +221,10 @@ class Settings(BaseSettings):
                 raise ValueError("EXPOSE_DEV_TOKENS must be False in production.")
             if not self.cookie_secure:
                 raise ValueError("COOKIE_SECURE must be True in production.")
+            if self.storage_backend == "s3" and not self.s3_bucket:
+                raise ValueError("S3_BUCKET must be configured when STORAGE_BACKEND=s3.")
+        if self.cookie_samesite == "none" and not self.cookie_secure:
+            raise ValueError("COOKIE_SECURE must be True when COOKIE_SAMESITE='none'.")
         return self
 
     @property

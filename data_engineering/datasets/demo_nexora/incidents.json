@@ -1,0 +1,42 @@
+[
+  {
+    "incident_id": "INC-2026-041",
+    "date": "2026-12-24",
+    "server_id": "srv-hyd-db-01",
+    "severity": "critical",
+    "duration_min": 185,
+    "root_cause": "Unindexed reporting query caused lock contention and CPU saturation at 97.8%.",
+    "resolution": "Added composite index on invoices(org_id, created_at) and tuned pool_size.",
+    "status": "Resolved"
+  },
+  {
+    "incident_id": "INC-2026-042",
+    "date": "2026-12-25",
+    "server_id": "srv-hyd-ai-01",
+    "severity": "high",
+    "duration_min": 240,
+    "root_cause": "Batch re-embedding job coincided with morning RAG query surge; CPU peaked at 99.1%.",
+    "resolution": "Moved batch indexing to off-peak queue and added rate-limited concurrency cap.",
+    "status": "Monitoring"
+  },
+  {
+    "incident_id": "INC-2026-038",
+    "date": "2026-11-18",
+    "server_id": "srv-hyd-api-01",
+    "severity": "medium",
+    "duration_min": 42,
+    "root_cause": "Upstream payment gateway TLS certificate renewal delay triggered retries.",
+    "resolution": "Enabled automated certificate health checks with 14-day alert threshold.",
+    "status": "Resolved"
+  },
+  {
+    "incident_id": "INC-2026-033",
+    "date": "2026-10-09",
+    "server_id": "srv-hyd-cache-01",
+    "severity": "low",
+    "duration_min": 18,
+    "root_cause": "Elevated Redis eviction rate during large CSV export burst.",
+    "resolution": "Scaled cache cluster memory tier from 8 GB to 16 GB.",
+    "status": "Resolved"
+  }
+]

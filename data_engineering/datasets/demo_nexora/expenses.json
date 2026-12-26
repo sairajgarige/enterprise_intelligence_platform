@@ -1,0 +1,722 @@
+[
+  {
+    "month": "2026-01",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-01",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 411044
+  },
+  {
+    "month": "2026-01",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-01",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 750766
+  },
+  {
+    "month": "2026-01",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-01",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 355352
+  },
+  {
+    "month": "2026-01",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-01",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 581547
+  },
+  {
+    "month": "2026-01",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-01",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1192912
+  },
+  {
+    "month": "2026-02",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-02",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 414497
+  },
+  {
+    "month": "2026-02",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-02",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 846821
+  },
+  {
+    "month": "2026-02",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-02",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 342680
+  },
+  {
+    "month": "2026-02",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-02",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 612053
+  },
+  {
+    "month": "2026-02",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-02",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1200746
+  },
+  {
+    "month": "2026-03",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-03",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 473581
+  },
+  {
+    "month": "2026-03",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-03",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 805182
+  },
+  {
+    "month": "2026-03",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-03",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 371992
+  },
+  {
+    "month": "2026-03",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-03",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 710523
+  },
+  {
+    "month": "2026-03",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-03",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1364893
+  },
+  {
+    "month": "2026-04",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-04",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 446223
+  },
+  {
+    "month": "2026-04",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-04",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 815525
+  },
+  {
+    "month": "2026-04",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-04",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 345739
+  },
+  {
+    "month": "2026-04",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-04",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 633501
+  },
+  {
+    "month": "2026-04",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-04",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1286416
+  },
+  {
+    "month": "2026-05",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-05",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 468727
+  },
+  {
+    "month": "2026-05",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-05",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 810767
+  },
+  {
+    "month": "2026-05",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-05",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 370307
+  },
+  {
+    "month": "2026-05",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-05",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 691073
+  },
+  {
+    "month": "2026-05",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-05",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1221446
+  },
+  {
+    "month": "2026-06",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-06",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 425350
+  },
+  {
+    "month": "2026-06",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-06",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 817999
+  },
+  {
+    "month": "2026-06",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-06",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 335109
+  },
+  {
+    "month": "2026-06",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-06",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 574364
+  },
+  {
+    "month": "2026-06",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-06",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1213074
+  },
+  {
+    "month": "2026-07",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-07",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 452577
+  },
+  {
+    "month": "2026-07",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-07",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 834177
+  },
+  {
+    "month": "2026-07",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-07",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 378226
+  },
+  {
+    "month": "2026-07",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-07",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 689256
+  },
+  {
+    "month": "2026-07",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-07",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1204636
+  },
+  {
+    "month": "2026-08",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-08",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 458784
+  },
+  {
+    "month": "2026-08",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-08",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 813082
+  },
+  {
+    "month": "2026-08",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-08",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 375481
+  },
+  {
+    "month": "2026-08",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-08",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 691737
+  },
+  {
+    "month": "2026-08",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-08",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1080955
+  },
+  {
+    "month": "2026-09",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-09",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 403446
+  },
+  {
+    "month": "2026-09",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-09",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 780068
+  },
+  {
+    "month": "2026-09",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-09",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 370481
+  },
+  {
+    "month": "2026-09",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-09",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 580668
+  },
+  {
+    "month": "2026-09",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-09",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1126154
+  },
+  {
+    "month": "2026-10",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-10",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 458167
+  },
+  {
+    "month": "2026-10",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-10",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 836873
+  },
+  {
+    "month": "2026-10",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-10",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 360550
+  },
+  {
+    "month": "2026-10",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-10",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 581999
+  },
+  {
+    "month": "2026-10",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-10",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1241930
+  },
+  {
+    "month": "2026-11",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-11",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 485236
+  },
+  {
+    "month": "2026-11",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-11",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 815544
+  },
+  {
+    "month": "2026-11",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-11",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 377224
+  },
+  {
+    "month": "2026-11",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-11",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 671571
+  },
+  {
+    "month": "2026-11",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-11",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1328964
+  },
+  {
+    "month": "2026-12",
+    "department": "HR",
+    "category": "Payroll",
+    "amount_inr": 443250
+  },
+  {
+    "month": "2026-12",
+    "department": "HR",
+    "category": "Recruitment & L&D",
+    "amount_inr": 422806
+  },
+  {
+    "month": "2026-12",
+    "department": "Sales",
+    "category": "Payroll",
+    "amount_inr": 1757500
+  },
+  {
+    "month": "2026-12",
+    "department": "Sales",
+    "category": "Marketing & Travel",
+    "amount_inr": 857740
+  },
+  {
+    "month": "2026-12",
+    "department": "Finance",
+    "category": "Payroll",
+    "amount_inr": 813500
+  },
+  {
+    "month": "2026-12",
+    "department": "Finance",
+    "category": "Audit & Compliance",
+    "amount_inr": 381307
+  },
+  {
+    "month": "2026-12",
+    "department": "Customer Support",
+    "category": "Payroll",
+    "amount_inr": 853500
+  },
+  {
+    "month": "2026-12",
+    "department": "Customer Support",
+    "category": "Tooling & Shifts",
+    "amount_inr": 619182
+  },
+  {
+    "month": "2026-12",
+    "department": "IT Operations",
+    "category": "Payroll",
+    "amount_inr": 1617333
+  },
+  {
+    "month": "2026-12",
+    "department": "IT Operations",
+    "category": "Cloud & Infra",
+    "amount_inr": 1176046
+  }
+]

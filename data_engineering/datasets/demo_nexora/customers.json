@@ -1,0 +1,272 @@
+[
+  {
+    "customer_id": "CUST-101",
+    "company_name": "Deccan Systems",
+    "industry": "Banking & FinTech",
+    "city": "Hyderabad",
+    "tier": "Enterprise",
+    "account_since": "2025-06-01",
+    "nps_score": 63
+  },
+  {
+    "customer_id": "CUST-102",
+    "company_name": "Apex Global",
+    "industry": "Healthcare",
+    "city": "Bengaluru",
+    "tier": "Enterprise",
+    "account_since": "2023-06-01",
+    "nps_score": 48
+  },
+  {
+    "customer_id": "CUST-103",
+    "company_name": "Nimbus Industries",
+    "industry": "Manufacturing",
+    "city": "Mumbai",
+    "tier": "Mid-Market",
+    "account_since": "2023-02-01",
+    "nps_score": 29
+  },
+  {
+    "customer_id": "CUST-104",
+    "company_name": "Surya Tech",
+    "industry": "Retail & E-Commerce",
+    "city": "Pune",
+    "tier": "Growth",
+    "account_since": "2023-07-01",
+    "nps_score": 29
+  },
+  {
+    "customer_id": "CUST-105",
+    "company_name": "Meridian Capital",
+    "industry": "Logistics",
+    "city": "Chennai",
+    "tier": "Enterprise",
+    "account_since": "2021-04-01",
+    "nps_score": 30
+  },
+  {
+    "customer_id": "CUST-106",
+    "company_name": "Crest Health",
+    "industry": "Telecom",
+    "city": "Gurugram",
+    "tier": "Mid-Market",
+    "account_since": "2021-02-01",
+    "nps_score": 72
+  },
+  {
+    "customer_id": "CUST-107",
+    "company_name": "Horizon Retail",
+    "industry": "EdTech",
+    "city": "Noida",
+    "tier": "Mid-Market",
+    "account_since": "2024-10-01",
+    "nps_score": 32
+  },
+  {
+    "customer_id": "CUST-108",
+    "company_name": "Vertex Labs",
+    "industry": "Energy & Utilities",
+    "city": "Singapore",
+    "tier": "Growth",
+    "account_since": "2023-10-01",
+    "nps_score": 55
+  },
+  {
+    "customer_id": "CUST-109",
+    "company_name": "Solstice Systems",
+    "industry": "Banking & FinTech",
+    "city": "Dubai",
+    "tier": "Growth",
+    "account_since": "2024-11-01",
+    "nps_score": 43
+  },
+  {
+    "customer_id": "CUST-110",
+    "company_name": "Cobalt Global",
+    "industry": "Healthcare",
+    "city": "Hyderabad",
+    "tier": "Mid-Market",
+    "account_since": "2025-11-01",
+    "nps_score": 60
+  },
+  {
+    "customer_id": "CUST-111",
+    "company_name": "Aether Industries",
+    "industry": "Manufacturing",
+    "city": "Bengaluru",
+    "tier": "Growth",
+    "account_since": "2023-06-01",
+    "nps_score": 35
+  },
+  {
+    "customer_id": "CUST-112",
+    "company_name": "Indus Tech",
+    "industry": "Retail & E-Commerce",
+    "city": "Mumbai",
+    "tier": "Growth",
+    "account_since": "2021-05-01",
+    "nps_score": 70
+  },
+  {
+    "customer_id": "CUST-113",
+    "company_name": "Trident Capital",
+    "industry": "Logistics",
+    "city": "Pune",
+    "tier": "Mid-Market",
+    "account_since": "2021-05-01",
+    "nps_score": 81
+  },
+  {
+    "customer_id": "CUST-114",
+    "company_name": "Orion Health",
+    "industry": "Telecom",
+    "city": "Chennai",
+    "tier": "Mid-Market",
+    "account_since": "2025-01-01",
+    "nps_score": 71
+  },
+  {
+    "customer_id": "CUST-115",
+    "company_name": "Vanguard Retail",
+    "industry": "EdTech",
+    "city": "Gurugram",
+    "tier": "Enterprise",
+    "account_since": "2025-01-01",
+    "nps_score": 42
+  },
+  {
+    "customer_id": "CUST-116",
+    "company_name": "Stratos Labs",
+    "industry": "Energy & Utilities",
+    "city": "Noida",
+    "tier": "Enterprise",
+    "account_since": "2025-02-01",
+    "nps_score": 43
+  },
+  {
+    "customer_id": "CUST-117",
+    "company_name": "Polaris Systems",
+    "industry": "Banking & FinTech",
+    "city": "Singapore",
+    "tier": "Enterprise",
+    "account_since": "2022-09-01",
+    "nps_score": 73
+  },
+  {
+    "customer_id": "CUST-118",
+    "company_name": "Zenith Global",
+    "industry": "Healthcare",
+    "city": "Dubai",
+    "tier": "Mid-Market",
+    "account_since": "2021-07-01",
+    "nps_score": 44
+  },
+  {
+    "customer_id": "CUST-119",
+    "company_name": "Quantum Industries",
+    "industry": "Manufacturing",
+    "city": "Hyderabad",
+    "tier": "Mid-Market",
+    "account_since": "2024-07-01",
+    "nps_score": 76
+  },
+  {
+    "customer_id": "CUST-120",
+    "company_name": "Kaveri Tech",
+    "industry": "Retail & E-Commerce",
+    "city": "Bengaluru",
+    "tier": "Enterprise",
+    "account_since": "2024-11-01",
+    "nps_score": 56
+  },
+  {
+    "customer_id": "CUST-121",
+    "company_name": "Narmada Capital",
+    "industry": "Logistics",
+    "city": "Mumbai",
+    "tier": "Enterprise",
+    "account_since": "2022-09-01",
+    "nps_score": 31
+  },
+  {
+    "customer_id": "CUST-122",
+    "company_name": "Coromandel Health",
+    "industry": "Telecom",
+    "city": "Pune",
+    "tier": "Growth",
+    "account_since": "2023-03-01",
+    "nps_score": 57
+  },
+  {
+    "customer_id": "CUST-123",
+    "company_name": "Malabar Retail",
+    "industry": "EdTech",
+    "city": "Chennai",
+    "tier": "Enterprise",
+    "account_since": "2021-05-01",
+    "nps_score": 89
+  },
+  {
+    "customer_id": "CUST-124",
+    "company_name": "Sapphire Labs",
+    "industry": "Energy & Utilities",
+    "city": "Gurugram",
+    "tier": "Growth",
+    "account_since": "2023-06-01",
+    "nps_score": 45
+  },
+  {
+    "customer_id": "CUST-125",
+    "company_name": "Catalyst Systems",
+    "industry": "Banking & FinTech",
+    "city": "Noida",
+    "tier": "Enterprise",
+    "account_since": "2022-09-01",
+    "nps_score": 32
+  },
+  {
+    "customer_id": "CUST-126",
+    "company_name": "Beacon Global",
+    "industry": "Healthcare",
+    "city": "Singapore",
+    "tier": "Mid-Market",
+    "account_since": "2023-11-01",
+    "nps_score": 68
+  },
+  {
+    "customer_id": "CUST-127",
+    "company_name": "Pinnacle Industries",
+    "industry": "Manufacturing",
+    "city": "Dubai",
+    "tier": "Enterprise",
+    "account_since": "2021-11-01",
+    "nps_score": 59
+  },
+  {
+    "customer_id": "CUST-128",
+    "company_name": "Summit Tech",
+    "industry": "Retail & E-Commerce",
+    "city": "Hyderabad",
+    "tier": "Growth",
+    "account_since": "2021-04-01",
+    "nps_score": 47
+  },
+  {
+    "customer_id": "CUST-129",
+    "company_name": "Helios Capital",
+    "industry": "Logistics",
+    "city": "Bengaluru",
+    "tier": "Growth",
+    "account_since": "2023-04-01",
+    "nps_score": 63
+  },
+  {
+    "customer_id": "CUST-130",
+    "company_name": "Verve Health",
+    "industry": "Telecom",
+    "city": "Mumbai",
+    "tier": "Mid-Market",
+    "account_since": "2022-06-01",
+    "nps_score": 73
+  }
+]

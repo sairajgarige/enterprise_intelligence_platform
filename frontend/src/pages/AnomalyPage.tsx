@@ -14,6 +14,13 @@ import {
 } from "recharts";
 import { apiClient } from "../api/client";
 import { StatusBadge } from "../components/StatusBadge";
+import { Button, ChartCard, EmptyState, PageHeader } from "../components/ui";
+import {
+  CHART_COLORS,
+  DARK_AXIS_LINE,
+  DARK_AXIS_TICK,
+  DARK_TOOLTIP_STYLE,
+} from "../lib/chartTheme";
 
 interface ScoredPoint {
   timestamp: string;
@@ -136,85 +143,72 @@ export const AnomalyPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Anomaly Detection &amp; Alert Monitoring
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Operational metric anomaly detection benchmarked on Numenta Anomaly Benchmark (NAB)
-            AWS CloudWatch data.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => void loadAll()}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          <RefreshCw className="h-4 w-4" />
-          Refresh
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="Intelligence • Operations Monitoring"
+        title="Anomaly Detection"
+        description="Statistical and ML anomaly monitoring benchmarked on Numenta Anomaly Benchmark (NAB) AWS CloudWatch telemetry."
+        actions={
+          <Button
+            variant="secondary"
+            onClick={() => void loadAll()}
+            icon={<RefreshCw className="h-3.5 w-3.5" />}
+          >
+            Refresh
+          </Button>
+        }
+      />
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
-        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-3 text-xs text-amber-200">
+        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
         <span>
-          <strong>Interpretation Notice:</strong> Detected anomalies indicate statistically unusual
-          operational patterns relative to historical baselines — they are <strong>not</strong>{" "}
-          confirmed fraud, outages, or security attacks without human investigation.
+          <strong className="text-amber-100">Interpretation Notice:</strong> Detected anomalies
+          indicate statistically unusual operational patterns relative to historical baselines —
+          they are <strong>not</strong> confirmed fraud, outages, or security attacks without human
+          investigation.
         </span>
       </div>
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="eip-alert-error">{error}</div>}
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">
-              {activeCatalog?.title ?? "Metric Time Series"}
-            </h3>
-            {benchmark && (
-              <p className="text-xs text-slate-500">
-                Champion: <code>{benchmark.champion_algorithm}</code> • Calibrated threshold:{" "}
-                <strong>{benchmark.threshold}</strong>
-              </p>
-            )}
-          </div>
+      <ChartCard
+        title={activeCatalog?.title ?? "Metric Time Series"}
+        subtitle={
+          benchmark
+            ? `Champion: ${benchmark.champion_algorithm} • Calibrated threshold: ${benchmark.threshold}`
+            : undefined
+        }
+        action={
           <select
             value={datasetKey}
             onChange={(e) => setDatasetKey(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+            className="eip-select py-1.5 text-xs"
           >
             <option value="nab_ec2_cpu">AWS EC2 CPU Utilization (NAB)</option>
             <option value="nab_rds_cpu">AWS RDS CPU Utilization (NAB)</option>
           </select>
-        </div>
-
+        }
+      >
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="timeLabel" tick={{ fontSize: 10 }} minTickGap={30} />
-              <YAxis tick={{ fontSize: 11 }} />
-              <Tooltip />
-              <Legend />
+            <ComposedChart data={chartData} margin={{ top: 8, right: 12, left: -8, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
+              <XAxis dataKey="timeLabel" tick={DARK_AXIS_TICK} axisLine={DARK_AXIS_LINE} tickLine={false} minTickGap={32} />
+              <YAxis tick={DARK_AXIS_TICK} axisLine={false} tickLine={false} />
+              <Tooltip {...DARK_TOOLTIP_STYLE} />
+              <Legend wrapperStyle={{ fontSize: "11px" }} />
               <Area
                 type="monotone"
                 dataKey="expected_high"
                 name="Expected Upper"
                 stroke="none"
-                fill="#e0e7ff"
-                fillOpacity={0.5}
+                fill={CHART_COLORS.cyan}
+                fillOpacity={0.09}
               />
               <Line
                 type="monotone"
                 dataKey="expected_baseline"
                 name="Baseline"
-                stroke="#64748b"
+                stroke={CHART_COLORS.slate}
                 strokeDasharray="4 4"
                 dot={false}
               />
@@ -222,50 +216,52 @@ export const AnomalyPage: React.FC = () => {
                 type="monotone"
                 dataKey="value"
                 name="Observed"
-                stroke="#0f172a"
-                strokeWidth={1.8}
+                stroke="#E4E4E7"
+                strokeWidth={1.7}
                 dot={false}
               />
-              <Scatter dataKey="anomalyMarker" name="Flagged Anomaly" fill="#e11d48" />
+              <Scatter dataKey="anomalyMarker" name="Flagged Anomaly" fill={CHART_COLORS.coral} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-      </section>
+      </ChartCard>
 
       {activeCatalog && (
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-100 px-6 py-4">
-            <h3 className="text-sm font-semibold text-slate-900">
+        <section className="eip-panel overflow-hidden">
+          <div className="border-b border-line px-5 py-3.5">
+            <h3 className="text-sm font-semibold text-ink-primary">
               Algorithm Comparison ({activeCatalog.dataset_key})
             </h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-xs">
-              <thead className="bg-slate-50 text-left uppercase text-slate-500">
+            <table className="min-w-full divide-y divide-line-subtle text-xs">
+              <thead className="eip-table-head">
                 <tr>
-                  <th className="px-4 py-2.5">Algorithm</th>
-                  <th className="px-4 py-2.5">Precision</th>
-                  <th className="px-4 py-2.5">Recall</th>
-                  <th className="px-4 py-2.5">F1</th>
-                  <th className="px-4 py-2.5">FPR</th>
-                  <th className="px-4 py-2.5">Windows</th>
-                  <th className="px-4 py-2.5">Avg Delay (min)</th>
+                  <th className="px-5 py-2.5">Algorithm</th>
+                  <th className="px-5 py-2.5">Precision</th>
+                  <th className="px-5 py-2.5">Recall</th>
+                  <th className="px-5 py-2.5">F1</th>
+                  <th className="px-5 py-2.5">FPR</th>
+                  <th className="px-5 py-2.5">Windows</th>
+                  <th className="px-5 py-2.5 text-right">Avg Delay (min)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line-subtle">
                 {activeCatalog.comparisons.map((row) => (
-                  <tr key={row.algorithm}>
-                    <td className="px-4 py-2.5 font-mono font-medium text-slate-900">
+                  <tr key={row.algorithm} className="hover:bg-white/[0.02]">
+                    <td className="px-5 py-3 font-mono font-medium text-violet-300">
                       {row.algorithm}
                     </td>
-                    <td className="px-4 py-2.5 tabular-nums">{row.metrics.precision}</td>
-                    <td className="px-4 py-2.5 tabular-nums">{row.metrics.recall}</td>
-                    <td className="px-4 py-2.5 tabular-nums font-semibold">{row.metrics.f1_score}</td>
-                    <td className="px-4 py-2.5 tabular-nums">{row.metrics.fpr}</td>
-                    <td className="px-4 py-2.5 tabular-nums">
+                    <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">{row.metrics.precision}</td>
+                    <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">{row.metrics.recall}</td>
+                    <td className="px-5 py-3 font-mono font-semibold text-ink-primary tabular-nums">
+                      {row.metrics.f1_score}
+                    </td>
+                    <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">{row.metrics.fpr}</td>
+                    <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">
                       {row.metrics.detected_windows}/{row.metrics.total_windows}
                     </td>
-                    <td className="px-4 py-2.5 tabular-nums">
+                    <td className="px-5 py-3 text-right font-mono text-ink-muted tabular-nums">
                       {row.metrics.avg_detection_delay_min ?? "—"}
                     </td>
                   </tr>
@@ -276,11 +272,11 @@ export const AnomalyPage: React.FC = () => {
         </section>
       )}
 
-      <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <section className="eip-panel overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div className="flex items-center gap-2">
-            <AlertOctagon className="h-4 w-4 text-rose-600" />
-            <h3 className="text-sm font-semibold text-slate-900">
+            <AlertOctagon className="h-4 w-4 text-rose-400" />
+            <h3 className="text-sm font-semibold text-ink-primary">
               Organization Alerts ({alerts.length})
             </h3>
           </div>
@@ -288,7 +284,7 @@ export const AnomalyPage: React.FC = () => {
             <select
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs"
+              className="eip-select py-1.5 text-xs"
             >
               <option value="">All Severities</option>
               <option value="critical">Critical</option>
@@ -299,7 +295,7 @@ export const AnomalyPage: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs"
+              className="eip-select py-1.5 text-xs"
             >
               <option value="">All Statuses</option>
               <option value="open">Open</option>
@@ -312,22 +308,26 @@ export const AnomalyPage: React.FC = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-xs">
-            <thead className="bg-slate-50 text-left uppercase text-slate-500">
+          <table className="min-w-full divide-y divide-line-subtle text-xs">
+            <thead className="eip-table-head">
               <tr>
-                <th className="px-4 py-2.5">Metric</th>
-                <th className="px-4 py-2.5">Observed / Baseline</th>
-                <th className="px-4 py-2.5">Score</th>
-                <th className="px-4 py-2.5">Severity</th>
-                <th className="px-4 py-2.5">Status</th>
+                <th className="px-5 py-2.5">Metric</th>
+                <th className="px-5 py-2.5">Observed / Baseline</th>
+                <th className="px-5 py-2.5">Score</th>
+                <th className="px-5 py-2.5">Severity</th>
+                <th className="px-5 py-2.5">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line-subtle">
               {alerts.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-6 text-center text-slate-500">
-                    No organization alerts recorded yet. Submit a metric series via{" "}
-                    <code>POST /api/v1/anomalies/detect</code> to generate tracked alerts.
+                  <td colSpan={5} className="p-8">
+                    <EmptyState
+                      compact
+                      icon={AlertOctagon}
+                      title="No organization alerts recorded"
+                      description="Submit a metric series via POST /api/v1/anomalies/detect to generate tracked alerts."
+                    />
                   </td>
                 </tr>
               ) : (
@@ -335,17 +335,19 @@ export const AnomalyPage: React.FC = () => {
                   <tr
                     key={a.id}
                     onClick={() => setSelectedAlert(a)}
-                    className="cursor-pointer hover:bg-slate-50"
+                    className={`cursor-pointer transition hover:bg-white/[0.03] ${
+                      selectedAlert?.id === a.id ? "bg-violet-500/[0.06]" : ""
+                    }`}
                   >
-                    <td className="px-4 py-2.5 font-mono font-medium">{a.metric_name}</td>
-                    <td className="px-4 py-2.5 tabular-nums">
+                    <td className="px-5 py-3 font-mono font-medium text-ink-primary">{a.metric_name}</td>
+                    <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">
                       {a.observed_value} / {a.expected_baseline}
                     </td>
-                    <td className="px-4 py-2.5 tabular-nums">{a.anomaly_score}</td>
-                    <td className="px-4 py-2.5">
+                    <td className="px-5 py-3 font-mono text-ink-primary tabular-nums">{a.anomaly_score}</td>
+                    <td className="px-5 py-3">
                       <StatusBadge status={a.severity} />
                     </td>
-                    <td className="px-4 py-2.5">
+                    <td className="px-5 py-3">
                       <StatusBadge status={a.status} />
                     </td>
                   </tr>
@@ -356,10 +358,11 @@ export const AnomalyPage: React.FC = () => {
         </div>
 
         {selectedAlert && (
-          <div className="rounded-lg border border-indigo-200 bg-indigo-50/30 p-4 text-xs">
+          <div className="border-t border-violet-500/30 bg-surface-elevated p-5 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <strong className="text-slate-900">
-                Investigation: {selectedAlert.metric_name} (score {selectedAlert.anomaly_score})
+              <strong className="text-sm text-ink-primary">
+                Investigation: <span className="font-mono text-violet-300">{selectedAlert.metric_name}</span>{" "}
+                <span className="text-ink-muted">(score {selectedAlert.anomaly_score})</span>
               </strong>
               <div className="flex flex-wrap gap-1.5">
                 {["acknowledged", "investigating", "resolved", "false_positive"].map((st) => (
@@ -367,7 +370,7 @@ export const AnomalyPage: React.FC = () => {
                     key={st}
                     type="button"
                     onClick={() => void handleUpdateAlert(selectedAlert.id, st)}
-                    className="rounded border border-slate-300 bg-white px-2 py-1 font-medium capitalize hover:bg-slate-100"
+                    className="rounded-lg border border-line bg-surface-card px-2.5 py-1 text-[11px] font-medium capitalize text-ink-secondary transition hover:border-line-strong hover:text-ink-primary"
                   >
                     {st.replace("_", " ")}
                   </button>
@@ -380,22 +383,22 @@ export const AnomalyPage: React.FC = () => {
                 value={noteInput}
                 onChange={(e) => setNoteInput(e.target.value)}
                 placeholder="Add investigation note…"
-                className="flex-1 rounded border border-slate-300 bg-white px-2.5 py-1.5"
+                className="eip-input flex-1 py-1.5 text-xs"
               />
-              <button
-                type="button"
+              <Button
+                variant="primary"
+                size="sm"
                 disabled={!noteInput.trim()}
                 onClick={() => void handleUpdateAlert(selectedAlert.id, undefined, noteInput)}
-                className="rounded bg-indigo-600 px-3 py-1.5 font-medium text-white disabled:opacity-50"
               >
                 Add Note
-              </button>
+              </Button>
             </div>
             {selectedAlert.investigation_notes.length > 0 && (
-              <ul className="mt-3 space-y-1 text-slate-700">
+              <ul className="mt-3 space-y-1.5 border-t border-line-subtle pt-3 text-ink-secondary">
                 {selectedAlert.investigation_notes.map((n, idx) => (
                   <li key={idx}>
-                    <strong>{n.author_name}:</strong> {n.note}
+                    <strong className="text-ink-primary">{n.author_name}:</strong> {n.note}
                   </li>
                 ))}
               </ul>

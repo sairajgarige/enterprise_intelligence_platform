@@ -10,6 +10,7 @@ from app.api.v1.endpoints import (
     audit_logs,
     auth,
     decision,
+    demo,
     documents,
     health,
     ml,
@@ -34,3 +35,4 @@ api_v1_router.include_router(nlp.router)
 api_v1_router.include_router(anomaly.router)
 api_v1_router.include_router(agents.router)
 api_v1_router.include_router(decision.router)
+api_v1_router.include_router(demo.router)

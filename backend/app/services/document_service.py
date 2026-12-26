@@ -22,7 +22,7 @@ from app.models.document import Document, DocumentChunk
 from app.models.user import User
 from app.services.audit_service import record_audit_event
 from app.services.organization_service import enforce_org_isolation
-from app.services.storage_service import LocalObjectStorage
+from app.services.storage_service import get_object_storage
 from nlp_engine.embeddings.sentence_transformer import get_embedding_provider
 from nlp_engine.preprocessing.chunker import chunk_sections
 from nlp_engine.preprocessing.extractors import (
@@ -84,7 +84,7 @@ def create_document_record(
         raise BadRequestError(str(exc)) from exc
 
     roles = normalize_allowed_roles(allowed_roles)
-    storage = LocalObjectStorage(settings.upload_storage_dir)
+    storage = get_object_storage(settings)
     checksum = storage.compute_sha256(content)
 
     # Duplicate detection strictly scoped within the same organization.
@@ -148,7 +148,7 @@ def process_document_indexing(
     """Background worker extracting text, chunking, embedding, and storing vectors."""
     effective_chunk_size = chunk_size or settings.default_chunk_size
     effective_overlap = chunk_overlap if chunk_overlap is not None else settings.default_chunk_overlap
-    storage = LocalObjectStorage(settings.upload_storage_dir)
+    storage = get_object_storage(settings)
 
     with session_factory() as db:
         document = db.get(Document, document_id)
@@ -159,8 +159,11 @@ def process_document_indexing(
         document.error_message = None
         db.commit()
 
+        temp_file_to_clean = None
         try:
             file_path = storage.resolve_path(document.storage_uri)
+            if document.storage_uri.startswith("s3://"):
+                temp_file_to_clean = file_path
             extraction = extract_document_content(file_path)
             if not extraction.sections:
                 raise DocumentValidationError("No readable text content found in the document.")
@@ -261,6 +264,9 @@ def process_document_indexing(
                     details={"error": str(exc)[:500]},
                     commit=True,
                 )
+        finally:
+            if temp_file_to_clean is not None and temp_file_to_clean.exists():
+                temp_file_to_clean.unlink(missing_ok=True)
 
 
 def list_authorized_documents(db: Session, user: User) -> list[Document]:
@@ -347,4 +353,4 @@ def delete_authorized_document(
         details={"filename": filename},
         commit=True,
     )
-    LocalObjectStorage(settings.upload_storage_dir).delete_document(storage_uri)
+    get_object_storage(settings).delete_document(storage_uri)

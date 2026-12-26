@@ -1,9 +1,13 @@
 import React, { useState } from "react";
+import { LogOut, ShieldCheck } from "lucide-react";
 import { updateCurrentUser } from "../api/auth";
+import { Button, PageHeader } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 
 export const ProfilePage: React.FC = () => {
   const { user, refreshProfile, logout } = useAuth();
+  const { notify } = useToast();
 
   const [fullName, setFullName] = useState(user?.full_name ?? "");
   const [currentPassword, setCurrentPassword] = useState("");
@@ -23,6 +27,7 @@ export const ProfilePage: React.FC = () => {
       await updateCurrentUser({ full_name: fullName });
       await refreshProfile();
       setMessage("Profile updated successfully.");
+      notify({ title: "Profile updated", variant: "success" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update profile.");
     } finally {
@@ -43,6 +48,7 @@ export const ProfilePage: React.FC = () => {
       setCurrentPassword("");
       setNewPassword("");
       setMessage("Password updated. Other active sessions have been revoked.");
+      notify({ title: "Password updated", description: "Other sessions revoked.", variant: "success" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to change password.");
     } finally {
@@ -52,54 +58,42 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">User Profile</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Manage your account identity, password, and active sessions.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => void logout(true)}
-          className="rounded-lg border border-rose-200 bg-white px-3.5 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50"
-        >
-          Sign out all devices
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="Account • Identity & Security"
+        title="User Profile"
+        description="Manage your account identity, password credentials, active sessions, and server-enforced RBAC permissions."
+        actions={
+          <Button
+            variant="danger"
+            onClick={() => void logout(true)}
+            icon={<LogOut className="h-3.5 w-3.5" />}
+          >
+            Sign out all devices
+          </Button>
+        }
+      />
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
-      {message && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          {message}
-        </div>
-      )}
+      {error && <div className="eip-alert-error">{error}</div>}
+      {message && <div className="eip-alert-success">{message}</div>}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 className="text-sm font-semibold text-slate-900">Account Details</h3>
-          <form onSubmit={handleSaveName} className="mt-4 space-y-4">
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="eip-panel p-6">
+          <h3 className="text-sm font-semibold text-ink-primary">Account Details</h3>
+          <form onSubmit={handleSaveName} className="mt-5 space-y-4">
             <div>
-              <label className="block text-xs font-medium uppercase tracking-wide text-slate-500">
-                Email
-              </label>
-              <p className="mt-1 text-sm font-medium text-slate-900">{user.email}</p>
+              <label className="eip-label mb-1">Email</label>
+              <p className="text-sm font-medium text-ink-primary">{user.email}</p>
             </div>
             <div>
-              <label className="block text-xs font-medium uppercase tracking-wide text-slate-500">
-                Organization &amp; Role
-              </label>
-              <p className="mt-1 text-sm text-slate-800">
-                {user.organization.name} — <span className="font-semibold">{user.role_label}</span>
+              <label className="eip-label mb-1">Organization &amp; Role</label>
+              <p className="text-sm text-ink-secondary">
+                {user.organization.name} —{" "}
+                <span className="font-medium text-violet-300">{user.role_label}</span>
               </p>
             </div>
             <div>
-              <label htmlFor="profileName" className="block text-sm font-medium text-slate-700">
-                Full name
+              <label htmlFor="profileName" className="eip-label mb-1.5">
+                Full Name
               </label>
               <input
                 id="profileName"
@@ -108,25 +102,21 @@ export const ProfilePage: React.FC = () => {
                 minLength={2}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="eip-input"
               />
             </div>
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
-            >
+            <Button type="submit" variant="primary" loading={saving}>
               Save changes
-            </button>
+            </Button>
           </form>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 className="text-sm font-semibold text-slate-900">Change Password</h3>
-          <form onSubmit={handleChangePassword} className="mt-4 space-y-4">
+        <section className="eip-panel p-6">
+          <h3 className="text-sm font-semibold text-ink-primary">Change Password</h3>
+          <form onSubmit={handleChangePassword} className="mt-5 space-y-4">
             <div>
-              <label htmlFor="curPwd" className="block text-sm font-medium text-slate-700">
-                Current password
+              <label htmlFor="curPwd" className="eip-label mb-1.5">
+                Current Password
               </label>
               <input
                 id="curPwd"
@@ -134,12 +124,12 @@ export const ProfilePage: React.FC = () => {
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="eip-input"
               />
             </div>
             <div>
-              <label htmlFor="newPwd" className="block text-sm font-medium text-slate-700">
-                New password
+              <label htmlFor="newPwd" className="eip-label mb-1.5">
+                New Password
               </label>
               <input
                 id="newPwd"
@@ -148,30 +138,29 @@ export const ProfilePage: React.FC = () => {
                 minLength={8}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="eip-input"
               />
             </div>
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
-            >
+            <Button type="submit" variant="secondary" loading={saving}>
               Update password
-            </button>
+            </Button>
           </form>
         </section>
       </div>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h3 className="text-sm font-semibold text-slate-900">Assigned RBAC Permissions</h3>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Enforced server-side for every API request.
+      <section className="eip-panel p-6">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 text-violet-400" />
+          <h3 className="text-sm font-semibold text-ink-primary">Assigned RBAC Permissions</h3>
+        </div>
+        <p className="mt-1 text-xs text-ink-muted">
+          Enforced server-side for every API request and retrieval query.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {user.permissions.map((perm) => (
             <span
               key={perm}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700"
+              className="rounded-lg border border-line bg-surface-secondary px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
             >
               {perm}
             </span>

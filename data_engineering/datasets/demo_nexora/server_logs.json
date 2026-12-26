@@ -1,0 +1,3242 @@
+[
+  {
+    "timestamp": "2026-12-23T00:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 37.6,
+    "memory_usage_pct": 57.4,
+    "response_time_ms": 120.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T00:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 38.9,
+    "memory_usage_pct": 49.7,
+    "response_time_ms": 116.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T00:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 45.0,
+    "memory_usage_pct": 69.9,
+    "response_time_ms": 51.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T00:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 51.1,
+    "memory_usage_pct": 75.8,
+    "response_time_ms": 287.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T00:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 21.1,
+    "memory_usage_pct": 46.9,
+    "response_time_ms": 12.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T00:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 24.9,
+    "memory_usage_pct": 44.8,
+    "response_time_ms": 80.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T01:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 40.5,
+    "memory_usage_pct": 55.4,
+    "response_time_ms": 133.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T01:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 31.5,
+    "memory_usage_pct": 51.1,
+    "response_time_ms": 122.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T01:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 46.0,
+    "memory_usage_pct": 70.9,
+    "response_time_ms": 50.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T01:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 53.6,
+    "memory_usage_pct": 73.6,
+    "response_time_ms": 292.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T01:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 25.5,
+    "memory_usage_pct": 51.2,
+    "response_time_ms": 26.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T01:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 29.0,
+    "memory_usage_pct": 46.9,
+    "response_time_ms": 59.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T02:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 41.7,
+    "memory_usage_pct": 58.8,
+    "response_time_ms": 124.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T02:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 39.1,
+    "memory_usage_pct": 51.5,
+    "response_time_ms": 111.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T02:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 42.7,
+    "memory_usage_pct": 68.7,
+    "response_time_ms": 41.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T02:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 58.3,
+    "memory_usage_pct": 76.6,
+    "response_time_ms": 294.8,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T02:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 22.6,
+    "memory_usage_pct": 51.2,
+    "response_time_ms": 28.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T02:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 25.2,
+    "memory_usage_pct": 42.2,
+    "response_time_ms": 71.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T03:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 44.0,
+    "memory_usage_pct": 54.1,
+    "response_time_ms": 121.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T03:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 29.9,
+    "memory_usage_pct": 49.6,
+    "response_time_ms": 103.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T03:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.1,
+    "memory_usage_pct": 68.2,
+    "response_time_ms": 40.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T03:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 53.3,
+    "memory_usage_pct": 73.2,
+    "response_time_ms": 304.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T03:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 28.7,
+    "memory_usage_pct": 51.3,
+    "response_time_ms": 21.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T03:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 29.7,
+    "memory_usage_pct": 41.7,
+    "response_time_ms": 56.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T04:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 42.6,
+    "memory_usage_pct": 56.9,
+    "response_time_ms": 120.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T04:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.9,
+    "memory_usage_pct": 51.4,
+    "response_time_ms": 104.5,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T04:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 53.4,
+    "memory_usage_pct": 71.4,
+    "response_time_ms": 57.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T04:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 57.2,
+    "memory_usage_pct": 71.9,
+    "response_time_ms": 278.6,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T04:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 23.4,
+    "memory_usage_pct": 52.9,
+    "response_time_ms": 15.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T04:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 27.7,
+    "memory_usage_pct": 43.5,
+    "response_time_ms": 56.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T05:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 37.2,
+    "memory_usage_pct": 56.0,
+    "response_time_ms": 108.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T05:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 34.4,
+    "memory_usage_pct": 51.5,
+    "response_time_ms": 105.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T05:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 49.4,
+    "memory_usage_pct": 70.5,
+    "response_time_ms": 37.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T05:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 57.5,
+    "memory_usage_pct": 75.9,
+    "response_time_ms": 288.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T05:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 23.2,
+    "memory_usage_pct": 50.4,
+    "response_time_ms": 19.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T05:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 26.2,
+    "memory_usage_pct": 47.0,
+    "response_time_ms": 79.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T06:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 35.2,
+    "memory_usage_pct": 58.8,
+    "response_time_ms": 121.7,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T06:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 32.4,
+    "memory_usage_pct": 52.9,
+    "response_time_ms": 107.6,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T06:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 45.8,
+    "memory_usage_pct": 70.2,
+    "response_time_ms": 56.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T06:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 56.6,
+    "memory_usage_pct": 76.4,
+    "response_time_ms": 295.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T06:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 22.6,
+    "memory_usage_pct": 49.6,
+    "response_time_ms": 30.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T06:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.8,
+    "memory_usage_pct": 45.2,
+    "response_time_ms": 53.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T07:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 39.4,
+    "memory_usage_pct": 55.4,
+    "response_time_ms": 115.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T07:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 37.1,
+    "memory_usage_pct": 51.8,
+    "response_time_ms": 112.7,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T07:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 49.5,
+    "memory_usage_pct": 69.7,
+    "response_time_ms": 59.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T07:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 57.2,
+    "memory_usage_pct": 74.2,
+    "response_time_ms": 287.7,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T07:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 22.6,
+    "memory_usage_pct": 51.3,
+    "response_time_ms": 13.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T07:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 31.6,
+    "memory_usage_pct": 46.5,
+    "response_time_ms": 53.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T08:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 37.9,
+    "memory_usage_pct": 57.2,
+    "response_time_ms": 131.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T08:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 35.7,
+    "memory_usage_pct": 52.8,
+    "response_time_ms": 101.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T08:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.5,
+    "memory_usage_pct": 67.7,
+    "response_time_ms": 57.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T08:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 48.5,
+    "memory_usage_pct": 72.5,
+    "response_time_ms": 280.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T08:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 19.1,
+    "memory_usage_pct": 48.6,
+    "response_time_ms": 28.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T08:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.7,
+    "memory_usage_pct": 45.3,
+    "response_time_ms": 68.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 35.8,
+    "memory_usage_pct": 53.8,
+    "response_time_ms": 118.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 37.5,
+    "memory_usage_pct": 49.5,
+    "response_time_ms": 103.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 54.0,
+    "memory_usage_pct": 71.1,
+    "response_time_ms": 51.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 50.1,
+    "memory_usage_pct": 77.8,
+    "response_time_ms": 294.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 27.2,
+    "memory_usage_pct": 52.0,
+    "response_time_ms": 14.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.9,
+    "memory_usage_pct": 46.8,
+    "response_time_ms": 66.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T10:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 37.3,
+    "memory_usage_pct": 54.0,
+    "response_time_ms": 125.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T10:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 36.5,
+    "memory_usage_pct": 54.0,
+    "response_time_ms": 102.1,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T10:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 51.9,
+    "memory_usage_pct": 68.1,
+    "response_time_ms": 49.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T10:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 51.8,
+    "memory_usage_pct": 76.5,
+    "response_time_ms": 301.9,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T10:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 20.7,
+    "memory_usage_pct": 52.7,
+    "response_time_ms": 15.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T10:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 24.9,
+    "memory_usage_pct": 42.1,
+    "response_time_ms": 77.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T11:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 32.9,
+    "memory_usage_pct": 53.7,
+    "response_time_ms": 120.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T11:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 33.6,
+    "memory_usage_pct": 55.8,
+    "response_time_ms": 125.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T11:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 46.7,
+    "memory_usage_pct": 69.7,
+    "response_time_ms": 38.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T11:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 50.7,
+    "memory_usage_pct": 72.8,
+    "response_time_ms": 287.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T11:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 28.0,
+    "memory_usage_pct": 46.5,
+    "response_time_ms": 8.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T11:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 31.5,
+    "memory_usage_pct": 47.1,
+    "response_time_ms": 58.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T12:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.9,
+    "memory_usage_pct": 57.8,
+    "response_time_ms": 117.7,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T12:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 33.7,
+    "memory_usage_pct": 50.3,
+    "response_time_ms": 105.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T12:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.9,
+    "memory_usage_pct": 71.4,
+    "response_time_ms": 47.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T12:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 57.7,
+    "memory_usage_pct": 76.6,
+    "response_time_ms": 279.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T12:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 28.2,
+    "memory_usage_pct": 47.6,
+    "response_time_ms": 10.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T12:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 33.0,
+    "memory_usage_pct": 42.1,
+    "response_time_ms": 66.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T13:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 34.9,
+    "memory_usage_pct": 53.9,
+    "response_time_ms": 135.0,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T13:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.3,
+    "memory_usage_pct": 51.2,
+    "response_time_ms": 109.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T13:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 53.1,
+    "memory_usage_pct": 67.0,
+    "response_time_ms": 43.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T13:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 56.0,
+    "memory_usage_pct": 77.6,
+    "response_time_ms": 278.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T13:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 20.8,
+    "memory_usage_pct": 50.4,
+    "response_time_ms": 11.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T13:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.2,
+    "memory_usage_pct": 44.6,
+    "response_time_ms": 65.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T14:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.7,
+    "memory_usage_pct": 57.3,
+    "response_time_ms": 107.3,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T14:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 40.3,
+    "memory_usage_pct": 52.4,
+    "response_time_ms": 112.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T14:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 52.5,
+    "memory_usage_pct": 66.4,
+    "response_time_ms": 58.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T14:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 57.7,
+    "memory_usage_pct": 74.8,
+    "response_time_ms": 300.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T14:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 23.5,
+    "memory_usage_pct": 52.5,
+    "response_time_ms": 8.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T14:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 27.9,
+    "memory_usage_pct": 47.1,
+    "response_time_ms": 67.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T15:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 40.7,
+    "memory_usage_pct": 57.5,
+    "response_time_ms": 116.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T15:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 32.5,
+    "memory_usage_pct": 50.7,
+    "response_time_ms": 106.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T15:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 45.7,
+    "memory_usage_pct": 66.5,
+    "response_time_ms": 58.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T15:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 49.9,
+    "memory_usage_pct": 76.2,
+    "response_time_ms": 293.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T15:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 20.5,
+    "memory_usage_pct": 52.3,
+    "response_time_ms": 30.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T15:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 31.9,
+    "memory_usage_pct": 45.9,
+    "response_time_ms": 62.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T16:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 41.1,
+    "memory_usage_pct": 55.0,
+    "response_time_ms": 130.6,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T16:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 31.8,
+    "memory_usage_pct": 51.8,
+    "response_time_ms": 125.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T16:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 49.5,
+    "memory_usage_pct": 70.2,
+    "response_time_ms": 47.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T16:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 51.5,
+    "memory_usage_pct": 73.2,
+    "response_time_ms": 299.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T16:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 24.8,
+    "memory_usage_pct": 52.0,
+    "response_time_ms": 24.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T16:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.4,
+    "memory_usage_pct": 42.2,
+    "response_time_ms": 74.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T17:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 43.2,
+    "memory_usage_pct": 57.4,
+    "response_time_ms": 120.0,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T17:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.0,
+    "memory_usage_pct": 50.9,
+    "response_time_ms": 128.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T17:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 50.5,
+    "memory_usage_pct": 69.4,
+    "response_time_ms": 38.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T17:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 52.4,
+    "memory_usage_pct": 76.7,
+    "response_time_ms": 300.8,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T17:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 27.1,
+    "memory_usage_pct": 48.9,
+    "response_time_ms": 8.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T17:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.9,
+    "memory_usage_pct": 41.4,
+    "response_time_ms": 79.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T18:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 43.4,
+    "memory_usage_pct": 58.7,
+    "response_time_ms": 133.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T18:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 32.6,
+    "memory_usage_pct": 53.7,
+    "response_time_ms": 100.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T18:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 53.0,
+    "memory_usage_pct": 69.0,
+    "response_time_ms": 38.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T18:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 51.7,
+    "memory_usage_pct": 77.9,
+    "response_time_ms": 300.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T18:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 27.3,
+    "memory_usage_pct": 46.9,
+    "response_time_ms": 26.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T18:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 22.6,
+    "memory_usage_pct": 43.7,
+    "response_time_ms": 55.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T19:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 37.1,
+    "memory_usage_pct": 56.9,
+    "response_time_ms": 106.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T19:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.3,
+    "memory_usage_pct": 55.2,
+    "response_time_ms": 129.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T19:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 49.7,
+    "memory_usage_pct": 69.4,
+    "response_time_ms": 30.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T19:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 49.1,
+    "memory_usage_pct": 71.1,
+    "response_time_ms": 306.3,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T19:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 27.3,
+    "memory_usage_pct": 47.4,
+    "response_time_ms": 26.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T19:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.2,
+    "memory_usage_pct": 47.8,
+    "response_time_ms": 54.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T20:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 32.9,
+    "memory_usage_pct": 53.3,
+    "response_time_ms": 121.8,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T20:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 34.7,
+    "memory_usage_pct": 52.7,
+    "response_time_ms": 123.1,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T20:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 53.6,
+    "memory_usage_pct": 67.8,
+    "response_time_ms": 32.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T20:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 52.0,
+    "memory_usage_pct": 72.7,
+    "response_time_ms": 280.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T20:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 20.6,
+    "memory_usage_pct": 47.7,
+    "response_time_ms": 9.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T20:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.1,
+    "memory_usage_pct": 43.1,
+    "response_time_ms": 71.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T21:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 43.4,
+    "memory_usage_pct": 55.2,
+    "response_time_ms": 117.7,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-23T21:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 40.6,
+    "memory_usage_pct": 55.1,
+    "response_time_ms": 114.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T21:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 52.9,
+    "memory_usage_pct": 66.2,
+    "response_time_ms": 47.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T21:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 49.4,
+    "memory_usage_pct": 78.0,
+    "response_time_ms": 290.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T21:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 24.4,
+    "memory_usage_pct": 46.7,
+    "response_time_ms": 8.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T21:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.0,
+    "memory_usage_pct": 47.1,
+    "response_time_ms": 76.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T22:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 39.2,
+    "memory_usage_pct": 57.3,
+    "response_time_ms": 112.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T22:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 37.9,
+    "memory_usage_pct": 55.3,
+    "response_time_ms": 105.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T22:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 52.2,
+    "memory_usage_pct": 71.9,
+    "response_time_ms": 50.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T22:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 54.4,
+    "memory_usage_pct": 71.9,
+    "response_time_ms": 294.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T22:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 20.1,
+    "memory_usage_pct": 50.1,
+    "response_time_ms": 28.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T22:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 33.0,
+    "memory_usage_pct": 47.9,
+    "response_time_ms": 80.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T23:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 37.9,
+    "memory_usage_pct": 55.4,
+    "response_time_ms": 113.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T23:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.2,
+    "memory_usage_pct": 51.8,
+    "response_time_ms": 129.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T23:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 43.6,
+    "memory_usage_pct": 68.5,
+    "response_time_ms": 53.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T23:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 59.9,
+    "memory_usage_pct": 76.7,
+    "response_time_ms": 295.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-23T23:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 21.4,
+    "memory_usage_pct": 51.1,
+    "response_time_ms": 8.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-23T23:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 27.7,
+    "memory_usage_pct": 47.9,
+    "response_time_ms": 73.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T00:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 36.8,
+    "memory_usage_pct": 54.6,
+    "response_time_ms": 135.6,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T00:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 34.0,
+    "memory_usage_pct": 50.1,
+    "response_time_ms": 124.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T00:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 53.9,
+    "memory_usage_pct": 71.0,
+    "response_time_ms": 53.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T00:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 48.7,
+    "memory_usage_pct": 76.1,
+    "response_time_ms": 299.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T00:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 26.6,
+    "memory_usage_pct": 48.2,
+    "response_time_ms": 20.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T00:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 31.1,
+    "memory_usage_pct": 42.0,
+    "response_time_ms": 57.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T01:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 43.4,
+    "memory_usage_pct": 57.8,
+    "response_time_ms": 106.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T01:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.0,
+    "memory_usage_pct": 49.4,
+    "response_time_ms": 130.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T01:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 48.7,
+    "memory_usage_pct": 68.6,
+    "response_time_ms": 50.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T01:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 48.6,
+    "memory_usage_pct": 71.9,
+    "response_time_ms": 281.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T01:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 27.9,
+    "memory_usage_pct": 47.6,
+    "response_time_ms": 24.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T01:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 26.4,
+    "memory_usage_pct": 42.2,
+    "response_time_ms": 70.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T02:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 40.9,
+    "memory_usage_pct": 54.4,
+    "response_time_ms": 125.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T02:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 40.0,
+    "memory_usage_pct": 51.8,
+    "response_time_ms": 101.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T02:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 43.6,
+    "memory_usage_pct": 71.0,
+    "response_time_ms": 42.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T02:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 50.5,
+    "memory_usage_pct": 72.3,
+    "response_time_ms": 306.8,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T02:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 19.2,
+    "memory_usage_pct": 46.3,
+    "response_time_ms": 8.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T02:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.8,
+    "memory_usage_pct": 48.0,
+    "response_time_ms": 73.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T03:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 39.4,
+    "memory_usage_pct": 55.3,
+    "response_time_ms": 113.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T03:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 35.1,
+    "memory_usage_pct": 54.4,
+    "response_time_ms": 126.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T03:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 42.9,
+    "memory_usage_pct": 66.4,
+    "response_time_ms": 58.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T03:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 49.9,
+    "memory_usage_pct": 76.1,
+    "response_time_ms": 307.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T03:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 23.5,
+    "memory_usage_pct": 52.1,
+    "response_time_ms": 23.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T03:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 30.8,
+    "memory_usage_pct": 47.4,
+    "response_time_ms": 75.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T04:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 43.5,
+    "memory_usage_pct": 53.9,
+    "response_time_ms": 128.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T04:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 32.1,
+    "memory_usage_pct": 53.4,
+    "response_time_ms": 102.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T04:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 48.9,
+    "memory_usage_pct": 65.2,
+    "response_time_ms": 56.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T04:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 59.8,
+    "memory_usage_pct": 71.1,
+    "response_time_ms": 281.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T04:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 21.0,
+    "memory_usage_pct": 48.7,
+    "response_time_ms": 8.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T04:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 24.2,
+    "memory_usage_pct": 43.5,
+    "response_time_ms": 57.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T05:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 42.2,
+    "memory_usage_pct": 53.0,
+    "response_time_ms": 135.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T05:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.5,
+    "memory_usage_pct": 52.7,
+    "response_time_ms": 104.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T05:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 51.9,
+    "memory_usage_pct": 70.7,
+    "response_time_ms": 59.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T05:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 49.8,
+    "memory_usage_pct": 71.1,
+    "response_time_ms": 293.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T05:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 29.9,
+    "memory_usage_pct": 48.8,
+    "response_time_ms": 21.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T05:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 26.8,
+    "memory_usage_pct": 41.9,
+    "response_time_ms": 56.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T06:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 34.6,
+    "memory_usage_pct": 59.6,
+    "response_time_ms": 127.1,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T06:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 31.9,
+    "memory_usage_pct": 54.6,
+    "response_time_ms": 128.2,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T06:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 48.1,
+    "memory_usage_pct": 65.3,
+    "response_time_ms": 51.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T06:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 52.0,
+    "memory_usage_pct": 72.2,
+    "response_time_ms": 303.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T06:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 21.8,
+    "memory_usage_pct": 47.1,
+    "response_time_ms": 8.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T06:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 27.5,
+    "memory_usage_pct": 46.8,
+    "response_time_ms": 55.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T07:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 39.6,
+    "memory_usage_pct": 59.3,
+    "response_time_ms": 124.8,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T07:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 33.1,
+    "memory_usage_pct": 54.1,
+    "response_time_ms": 113.3,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T07:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 43.0,
+    "memory_usage_pct": 70.8,
+    "response_time_ms": 57.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T07:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 49.5,
+    "memory_usage_pct": 75.3,
+    "response_time_ms": 289.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T07:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 26.1,
+    "memory_usage_pct": 48.4,
+    "response_time_ms": 10.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T07:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 26.7,
+    "memory_usage_pct": 44.2,
+    "response_time_ms": 70.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T08:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 36.4,
+    "memory_usage_pct": 54.9,
+    "response_time_ms": 112.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T08:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 35.4,
+    "memory_usage_pct": 55.5,
+    "response_time_ms": 125.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T08:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.0,
+    "memory_usage_pct": 70.9,
+    "response_time_ms": 43.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T08:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 55.7,
+    "memory_usage_pct": 77.5,
+    "response_time_ms": 290.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T08:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 21.8,
+    "memory_usage_pct": 51.8,
+    "response_time_ms": 11.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T08:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 32.6,
+    "memory_usage_pct": 44.2,
+    "response_time_ms": 53.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.7,
+    "memory_usage_pct": 58.7,
+    "response_time_ms": 133.5,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 34.0,
+    "memory_usage_pct": 53.7,
+    "response_time_ms": 100.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.0,
+    "memory_usage_pct": 69.1,
+    "response_time_ms": 41.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 53.2,
+    "memory_usage_pct": 73.1,
+    "response_time_ms": 279.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 19.0,
+    "memory_usage_pct": 52.6,
+    "response_time_ms": 9.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 24.5,
+    "memory_usage_pct": 42.3,
+    "response_time_ms": 70.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T10:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 37.2,
+    "memory_usage_pct": 55.3,
+    "response_time_ms": 127.8,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T10:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.5,
+    "memory_usage_pct": 49.0,
+    "response_time_ms": 123.4,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T10:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.2,
+    "memory_usage_pct": 65.2,
+    "response_time_ms": 35.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T10:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 50.4,
+    "memory_usage_pct": 71.1,
+    "response_time_ms": 292.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T10:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 25.7,
+    "memory_usage_pct": 51.6,
+    "response_time_ms": 30.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T10:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 33.9,
+    "memory_usage_pct": 44.6,
+    "response_time_ms": 62.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T11:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.4,
+    "memory_usage_pct": 53.4,
+    "response_time_ms": 117.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T11:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 32.7,
+    "memory_usage_pct": 50.9,
+    "response_time_ms": 101.9,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T11:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 51.4,
+    "memory_usage_pct": 66.9,
+    "response_time_ms": 58.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T11:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 51.6,
+    "memory_usage_pct": 72.2,
+    "response_time_ms": 284.2,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T11:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 26.5,
+    "memory_usage_pct": 52.3,
+    "response_time_ms": 15.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T11:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.5,
+    "memory_usage_pct": 41.6,
+    "response_time_ms": 64.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T12:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 42.4,
+    "memory_usage_pct": 58.3,
+    "response_time_ms": 114.7,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T12:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 36.9,
+    "memory_usage_pct": 53.2,
+    "response_time_ms": 119.7,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T12:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 44.0,
+    "memory_usage_pct": 67.5,
+    "response_time_ms": 35.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T12:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 57.7,
+    "memory_usage_pct": 72.5,
+    "response_time_ms": 280.2,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T12:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 26.6,
+    "memory_usage_pct": 49.6,
+    "response_time_ms": 30.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T12:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 33.7,
+    "memory_usage_pct": 42.2,
+    "response_time_ms": 78.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T13:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.6,
+    "memory_usage_pct": 59.7,
+    "response_time_ms": 109.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T13:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 38.0,
+    "memory_usage_pct": 52.4,
+    "response_time_ms": 111.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T13:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 52.8,
+    "memory_usage_pct": 69.7,
+    "response_time_ms": 49.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T13:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 50.2,
+    "memory_usage_pct": 72.3,
+    "response_time_ms": 292.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T13:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 22.4,
+    "memory_usage_pct": 52.7,
+    "response_time_ms": 16.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T13:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 27.9,
+    "memory_usage_pct": 44.4,
+    "response_time_ms": 65.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T14:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 36.3,
+    "memory_usage_pct": 56.0,
+    "response_time_ms": 129.9,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T14:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 39.8,
+    "memory_usage_pct": 50.8,
+    "response_time_ms": 100.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T14:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 43.4,
+    "memory_usage_pct": 67.6,
+    "response_time_ms": 58.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T14:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 53.2,
+    "memory_usage_pct": 76.8,
+    "response_time_ms": 295.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T14:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 28.1,
+    "memory_usage_pct": 49.7,
+    "response_time_ms": 11.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T14:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 22.8,
+    "memory_usage_pct": 45.4,
+    "response_time_ms": 74.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T15:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 33.8,
+    "memory_usage_pct": 55.0,
+    "response_time_ms": 109.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T15:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.8,
+    "memory_usage_pct": 54.6,
+    "response_time_ms": 101.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T15:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.4,
+    "memory_usage_pct": 66.8,
+    "response_time_ms": 50.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T15:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 58.8,
+    "memory_usage_pct": 74.6,
+    "response_time_ms": 305.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T15:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 28.0,
+    "memory_usage_pct": 51.4,
+    "response_time_ms": 29.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T15:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.2,
+    "memory_usage_pct": 47.9,
+    "response_time_ms": 55.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T16:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 39.1,
+    "memory_usage_pct": 59.7,
+    "response_time_ms": 131.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T16:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 40.3,
+    "memory_usage_pct": 51.2,
+    "response_time_ms": 101.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T16:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 53.9,
+    "memory_usage_pct": 71.6,
+    "response_time_ms": 40.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T16:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 55.6,
+    "memory_usage_pct": 75.4,
+    "response_time_ms": 300.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T16:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 26.2,
+    "memory_usage_pct": 48.5,
+    "response_time_ms": 19.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T16:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 32.3,
+    "memory_usage_pct": 45.3,
+    "response_time_ms": 78.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T17:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.8,
+    "memory_usage_pct": 56.5,
+    "response_time_ms": 130.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T17:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 32.8,
+    "memory_usage_pct": 53.2,
+    "response_time_ms": 107.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T17:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 51.6,
+    "memory_usage_pct": 66.3,
+    "response_time_ms": 44.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T17:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 51.0,
+    "memory_usage_pct": 73.7,
+    "response_time_ms": 295.0,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T17:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 25.0,
+    "memory_usage_pct": 52.0,
+    "response_time_ms": 8.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T17:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 32.8,
+    "memory_usage_pct": 43.0,
+    "response_time_ms": 61.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T18:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 35.6,
+    "memory_usage_pct": 58.0,
+    "response_time_ms": 106.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T18:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 40.8,
+    "memory_usage_pct": 52.5,
+    "response_time_ms": 122.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T18:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 46.7,
+    "memory_usage_pct": 71.0,
+    "response_time_ms": 57.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T18:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 57.2,
+    "memory_usage_pct": 72.3,
+    "response_time_ms": 286.2,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T18:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 19.4,
+    "memory_usage_pct": 49.6,
+    "response_time_ms": 31.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T18:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 25.5,
+    "memory_usage_pct": 45.5,
+    "response_time_ms": 65.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T19:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 36.8,
+    "memory_usage_pct": 58.5,
+    "response_time_ms": 106.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T19:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 31.3,
+    "memory_usage_pct": 53.5,
+    "response_time_ms": 119.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T19:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 49.9,
+    "memory_usage_pct": 69.6,
+    "response_time_ms": 37.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T19:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 55.5,
+    "memory_usage_pct": 77.4,
+    "response_time_ms": 305.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T19:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 26.5,
+    "memory_usage_pct": 49.4,
+    "response_time_ms": 15.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T19:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 26.9,
+    "memory_usage_pct": 45.7,
+    "response_time_ms": 76.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T20:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 40.0,
+    "memory_usage_pct": 53.5,
+    "response_time_ms": 106.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T20:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.4,
+    "memory_usage_pct": 52.0,
+    "response_time_ms": 102.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T20:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 95.4,
+    "memory_usage_pct": 88.3,
+    "response_time_ms": 479.9,
+    "error_count": 17
+  },
+  {
+    "timestamp": "2026-12-24T20:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 59.7,
+    "memory_usage_pct": 72.3,
+    "response_time_ms": 295.5,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T20:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 29.4,
+    "memory_usage_pct": 51.1,
+    "response_time_ms": 31.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T20:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.4,
+    "memory_usage_pct": 46.1,
+    "response_time_ms": 80.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T21:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 36.9,
+    "memory_usage_pct": 56.7,
+    "response_time_ms": 133.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T21:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 40.6,
+    "memory_usage_pct": 51.0,
+    "response_time_ms": 111.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T21:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 92.7,
+    "memory_usage_pct": 92.0,
+    "response_time_ms": 408.6,
+    "error_count": 18
+  },
+  {
+    "timestamp": "2026-12-24T21:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 56.2,
+    "memory_usage_pct": 73.3,
+    "response_time_ms": 294.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T21:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 26.3,
+    "memory_usage_pct": 52.2,
+    "response_time_ms": 16.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T21:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.6,
+    "memory_usage_pct": 46.8,
+    "response_time_ms": 64.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T22:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.4,
+    "memory_usage_pct": 57.0,
+    "response_time_ms": 123.6,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T22:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 38.4,
+    "memory_usage_pct": 49.8,
+    "response_time_ms": 117.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T22:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 93.8,
+    "memory_usage_pct": 91.5,
+    "response_time_ms": 425.4,
+    "error_count": 20
+  },
+  {
+    "timestamp": "2026-12-24T22:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 59.0,
+    "memory_usage_pct": 76.1,
+    "response_time_ms": 297.9,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-24T22:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 24.1,
+    "memory_usage_pct": 49.8,
+    "response_time_ms": 23.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T22:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 24.7,
+    "memory_usage_pct": 43.7,
+    "response_time_ms": 58.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T23:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 42.6,
+    "memory_usage_pct": 56.2,
+    "response_time_ms": 120.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T23:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 35.5,
+    "memory_usage_pct": 55.5,
+    "response_time_ms": 112.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-24T23:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 94.3,
+    "memory_usage_pct": 92.0,
+    "response_time_ms": 421.1,
+    "error_count": 20
+  },
+  {
+    "timestamp": "2026-12-24T23:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 57.3,
+    "memory_usage_pct": 74.2,
+    "response_time_ms": 278.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T23:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 24.0,
+    "memory_usage_pct": 49.4,
+    "response_time_ms": 17.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-24T23:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 30.5,
+    "memory_usage_pct": 43.5,
+    "response_time_ms": 70.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T00:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 33.8,
+    "memory_usage_pct": 59.6,
+    "response_time_ms": 117.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T00:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 40.1,
+    "memory_usage_pct": 50.5,
+    "response_time_ms": 122.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T00:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 93.5,
+    "memory_usage_pct": 86.9,
+    "response_time_ms": 441.6,
+    "error_count": 20
+  },
+  {
+    "timestamp": "2026-12-25T00:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 52.2,
+    "memory_usage_pct": 71.8,
+    "response_time_ms": 287.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T00:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 24.2,
+    "memory_usage_pct": 49.6,
+    "response_time_ms": 8.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T00:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.0,
+    "memory_usage_pct": 46.6,
+    "response_time_ms": 73.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T01:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.1,
+    "memory_usage_pct": 55.1,
+    "response_time_ms": 120.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T01:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 32.1,
+    "memory_usage_pct": 50.2,
+    "response_time_ms": 122.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T01:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 44.1,
+    "memory_usage_pct": 71.9,
+    "response_time_ms": 53.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T01:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 54.0,
+    "memory_usage_pct": 72.6,
+    "response_time_ms": 299.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T01:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 21.4,
+    "memory_usage_pct": 52.1,
+    "response_time_ms": 8.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T01:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 32.0,
+    "memory_usage_pct": 45.0,
+    "response_time_ms": 65.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T02:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.5,
+    "memory_usage_pct": 55.2,
+    "response_time_ms": 133.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T02:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 39.0,
+    "memory_usage_pct": 55.7,
+    "response_time_ms": 124.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T02:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 46.4,
+    "memory_usage_pct": 65.7,
+    "response_time_ms": 53.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T02:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 59.1,
+    "memory_usage_pct": 71.7,
+    "response_time_ms": 286.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T02:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 27.7,
+    "memory_usage_pct": 48.0,
+    "response_time_ms": 24.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T02:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.3,
+    "memory_usage_pct": 46.5,
+    "response_time_ms": 81.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T03:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 37.0,
+    "memory_usage_pct": 59.0,
+    "response_time_ms": 120.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T03:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 33.7,
+    "memory_usage_pct": 55.7,
+    "response_time_ms": 100.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T03:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 49.8,
+    "memory_usage_pct": 67.8,
+    "response_time_ms": 56.7,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T03:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 94.1,
+    "memory_usage_pct": 95.7,
+    "response_time_ms": 1269.5,
+    "error_count": 28
+  },
+  {
+    "timestamp": "2026-12-25T03:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 24.7,
+    "memory_usage_pct": 48.5,
+    "response_time_ms": 29.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T03:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 24.5,
+    "memory_usage_pct": 46.7,
+    "response_time_ms": 54.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T04:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 34.2,
+    "memory_usage_pct": 58.9,
+    "response_time_ms": 117.9,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T04:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 34.4,
+    "memory_usage_pct": 51.3,
+    "response_time_ms": 102.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T04:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 43.1,
+    "memory_usage_pct": 71.8,
+    "response_time_ms": 48.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T04:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 98.9,
+    "memory_usage_pct": 92.6,
+    "response_time_ms": 1020.0,
+    "error_count": 23
+  },
+  {
+    "timestamp": "2026-12-25T04:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 20.9,
+    "memory_usage_pct": 47.9,
+    "response_time_ms": 18.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T04:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.1,
+    "memory_usage_pct": 46.3,
+    "response_time_ms": 57.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T05:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 35.4,
+    "memory_usage_pct": 58.6,
+    "response_time_ms": 121.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T05:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 32.0,
+    "memory_usage_pct": 52.5,
+    "response_time_ms": 108.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T05:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 51.6,
+    "memory_usage_pct": 67.4,
+    "response_time_ms": 54.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T05:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 97.9,
+    "memory_usage_pct": 92.1,
+    "response_time_ms": 1050.7,
+    "error_count": 28
+  },
+  {
+    "timestamp": "2026-12-25T05:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 22.1,
+    "memory_usage_pct": 51.8,
+    "response_time_ms": 25.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T05:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 28.2,
+    "memory_usage_pct": 43.2,
+    "response_time_ms": 63.5,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T06:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 42.9,
+    "memory_usage_pct": 58.6,
+    "response_time_ms": 132.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T06:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 38.0,
+    "memory_usage_pct": 55.0,
+    "response_time_ms": 117.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T06:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.8,
+    "memory_usage_pct": 70.3,
+    "response_time_ms": 35.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T06:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 93.1,
+    "memory_usage_pct": 91.2,
+    "response_time_ms": 1124.0,
+    "error_count": 31
+  },
+  {
+    "timestamp": "2026-12-25T06:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 24.4,
+    "memory_usage_pct": 48.2,
+    "response_time_ms": 17.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T06:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.1,
+    "memory_usage_pct": 46.1,
+    "response_time_ms": 56.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T07:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 41.4,
+    "memory_usage_pct": 59.0,
+    "response_time_ms": 120.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T07:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 31.2,
+    "memory_usage_pct": 50.7,
+    "response_time_ms": 124.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T07:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 51.7,
+    "memory_usage_pct": 68.3,
+    "response_time_ms": 50.7,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T07:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 96.5,
+    "memory_usage_pct": 93.2,
+    "response_time_ms": 1458.4,
+    "error_count": 32
+  },
+  {
+    "timestamp": "2026-12-25T07:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 23.9,
+    "memory_usage_pct": 46.9,
+    "response_time_ms": 10.2,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T07:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 26.3,
+    "memory_usage_pct": 44.5,
+    "response_time_ms": 82.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T08:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 39.8,
+    "memory_usage_pct": 58.4,
+    "response_time_ms": 114.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T08:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 30.0,
+    "memory_usage_pct": 53.9,
+    "response_time_ms": 103.1,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T08:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.2,
+    "memory_usage_pct": 66.9,
+    "response_time_ms": 50.4,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T08:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 98.5,
+    "memory_usage_pct": 92.2,
+    "response_time_ms": 1281.9,
+    "error_count": 33
+  },
+  {
+    "timestamp": "2026-12-25T08:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 23.1,
+    "memory_usage_pct": 51.2,
+    "response_time_ms": 12.8,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T08:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 33.5,
+    "memory_usage_pct": 41.1,
+    "response_time_ms": 69.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 38.5,
+    "memory_usage_pct": 56.6,
+    "response_time_ms": 116.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 35.5,
+    "memory_usage_pct": 54.7,
+    "response_time_ms": 117.6,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 53.7,
+    "memory_usage_pct": 68.1,
+    "response_time_ms": 31.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 51.1,
+    "memory_usage_pct": 71.6,
+    "response_time_ms": 288.3,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 29.3,
+    "memory_usage_pct": 52.2,
+    "response_time_ms": 8.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 29.3,
+    "memory_usage_pct": 47.2,
+    "response_time_ms": 82.1,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T10:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 42.9,
+    "memory_usage_pct": 59.5,
+    "response_time_ms": 123.8,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T10:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 35.2,
+    "memory_usage_pct": 52.5,
+    "response_time_ms": 120.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T10:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 47.9,
+    "memory_usage_pct": 68.2,
+    "response_time_ms": 43.0,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T10:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 50.7,
+    "memory_usage_pct": 73.0,
+    "response_time_ms": 281.8,
+    "error_count": 2
+  },
+  {
+    "timestamp": "2026-12-25T10:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 22.1,
+    "memory_usage_pct": 50.9,
+    "response_time_ms": 14.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T10:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.0,
+    "memory_usage_pct": 44.1,
+    "response_time_ms": 69.4,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T11:00:00+00:00",
+    "server_id": "srv-hyd-api-01",
+    "role": "API Gateway Primary",
+    "cpu_usage_pct": 36.3,
+    "memory_usage_pct": 58.2,
+    "response_time_ms": 114.3,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T11:00:00+00:00",
+    "server_id": "srv-hyd-api-02",
+    "role": "API Gateway Replica",
+    "cpu_usage_pct": 40.9,
+    "memory_usage_pct": 52.4,
+    "response_time_ms": 120.0,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T11:00:00+00:00",
+    "server_id": "srv-hyd-db-01",
+    "role": "PostgreSQL Primary DB",
+    "cpu_usage_pct": 49.8,
+    "memory_usage_pct": 68.2,
+    "response_time_ms": 52.9,
+    "error_count": 0
+  },
+  {
+    "timestamp": "2026-12-25T11:00:00+00:00",
+    "server_id": "srv-hyd-ai-01",
+    "role": "GPU AI Inference Node",
+    "cpu_usage_pct": 53.4,
+    "memory_usage_pct": 75.7,
+    "response_time_ms": 298.6,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T11:00:00+00:00",
+    "server_id": "srv-hyd-cache-01",
+    "role": "Redis Cache Cluster",
+    "cpu_usage_pct": 18.7,
+    "memory_usage_pct": 51.7,
+    "response_time_ms": 11.2,
+    "error_count": 1
+  },
+  {
+    "timestamp": "2026-12-25T11:00:00+00:00",
+    "server_id": "srv-hyd-web-01",
+    "role": "Frontend Edge Server",
+    "cpu_usage_pct": 23.6,
+    "memory_usage_pct": 47.5,
+    "response_time_ms": 56.6,
+    "error_count": 0
+  }
+]

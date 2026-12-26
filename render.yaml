@@ -1,0 +1,58 @@
+# Render Blueprint — Enterprise Intelligence & Autonomous AI Platform Backend
+# Docs: https://render.com/docs/blueprint-spec
+# Note: Build context is the repository root so sibling AI/ML/NLP engines are copied cleanly.
+
+services:
+  - type: web
+    name: eip-backend
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_JSON
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: EXPOSE_DEV_TOKENS
+        value: "false"
+      - key: DEMO_MODE_ENABLED
+        value: "false"
+      - key: STORAGE_BACKEND
+        value: s3
+      - key: DATABASE_URL
+        sync: false # Set to Neon PostgreSQL URL (postgresql+psycopg2://...?sslmode=require)
+      - key: REDIS_URL
+        sync: false # Set to Upstash Redis URL (rediss://...)
+      - key: BACKEND_CORS_ORIGINS
+        sync: false # Set to https://<your-app>.vercel.app
+      - key: S3_BUCKET
+        sync: false # Amazon S3 or Cloudflare R2 bucket name
+      - key: S3_REGION
+        value: auto
+      - key: S3_ENDPOINT_URL
+        sync: false # Cloudflare R2 endpoint (leave blank for AWS S3)
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: extractive
+      - key: LLM_API_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false # Optional (pgvector on Neon is used by default)
+      - key: QDRANT_API_KEY
+        sync: false

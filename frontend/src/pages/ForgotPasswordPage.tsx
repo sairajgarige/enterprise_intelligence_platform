@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { confirmPasswordResetApi, requestPasswordResetApi } from "../api/auth";
 import { AuthShell } from "../components/AuthShell";
+import { Button } from "../components/ui";
 
 export const ForgotPasswordPage: React.FC = () => {
   const [step, setStep] = useState<"request" | "confirm" | "done">("request");
@@ -48,27 +49,20 @@ export const ForgotPasswordPage: React.FC = () => {
   return (
     <AuthShell
       title="Reset your password"
-      subtitle="Request a single-use reset token and set a new secure password."
+      subtitle="Request a single-use reset token and configure a new secure password."
     >
       <div className="space-y-4">
         {error && (
-          <div
-            role="alert"
-            className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
-          >
+          <div role="alert" className="eip-alert-error text-xs">
             {error}
           </div>
         )}
-        {message && (
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
-            {message}
-          </div>
-        )}
+        {message && <div className="eip-alert-success text-xs">{message}</div>}
 
         {step === "request" && (
           <form onSubmit={handleRequest} className="space-y-4">
             <div>
-              <label htmlFor="resetEmail" className="block text-sm font-medium text-slate-700">
+              <label htmlFor="resetEmail" className="mb-1.5 block text-xs font-medium text-ink-secondary">
                 Work email
               </label>
               <input
@@ -78,20 +72,16 @@ export const ForgotPasswordPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="eip-input"
               />
             </div>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
-            >
+            <Button type="submit" variant="primary" size="lg" loading={submitting} className="w-full">
               {submitting ? "Submitting…" : "Send reset instructions"}
-            </button>
+            </Button>
             <button
               type="button"
               onClick={() => setStep("confirm")}
-              className="w-full text-center text-xs font-medium text-slate-600 hover:text-slate-900"
+              className="w-full text-center text-xs font-medium text-ink-muted transition hover:text-ink-primary"
             >
               Already have a reset token?
             </button>
@@ -101,7 +91,7 @@ export const ForgotPasswordPage: React.FC = () => {
         {step === "confirm" && (
           <form onSubmit={handleConfirm} className="space-y-4">
             <div>
-              <label htmlFor="resetToken" className="block text-sm font-medium text-slate-700">
+              <label htmlFor="resetToken" className="mb-1.5 block text-xs font-medium text-ink-secondary">
                 Reset token
               </label>
               <input
@@ -110,11 +100,11 @@ export const ForgotPasswordPage: React.FC = () => {
                 required
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="eip-input font-mono text-xs"
               />
             </div>
             <div>
-              <label htmlFor="newPassword" className="block text-sm font-medium text-slate-700">
+              <label htmlFor="newPassword" className="mb-1.5 block text-xs font-medium text-ink-secondary">
                 New password
               </label>
               <input
@@ -124,21 +114,17 @@ export const ForgotPasswordPage: React.FC = () => {
                 minLength={8}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="eip-input"
               />
             </div>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
-            >
+            <Button type="submit" variant="primary" size="lg" loading={submitting} className="w-full">
               {submitting ? "Updating password…" : "Reset password"}
-            </button>
+            </Button>
           </form>
         )}
 
-        <p className="pt-2 text-center text-sm text-slate-600">
-          <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
+        <p className="pt-2 text-center text-xs text-ink-muted">
+          <Link to="/login" className="font-medium text-violet-400 transition hover:text-violet-300">
             Back to sign in
           </Link>
         </p>

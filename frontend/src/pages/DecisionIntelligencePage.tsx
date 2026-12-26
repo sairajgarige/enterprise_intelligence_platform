@@ -11,6 +11,13 @@ import {
   YAxis,
 } from "recharts";
 import { apiClient } from "../api/client";
+import { Button, ChartCard, PageHeader, Tabs } from "../components/ui";
+import {
+  CHART_COLORS,
+  DARK_AXIS_LINE,
+  DARK_AXIS_TICK,
+  DARK_TOOLTIP_STYLE,
+} from "../lib/chartTheme";
 
 type TabId = "decision" | "rca";
 
@@ -92,11 +99,11 @@ export const DecisionIntelligencePage: React.FC<{ defaultTab?: TabId }> = ({
   useEffect(() => {
     setTab(defaultTab);
   }, [defaultTab]);
+
   const [kpis, setKpis] = useState<KPIs | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // Staffing optimizer state
   const [currentPayStaff, setCurrentPayStaff] = useState(12);
   const [paymentShare, setPaymentShare] = useState(18);
   const [ticketsPerDay, setTicketsPerDay] = useState(120);
@@ -104,7 +111,6 @@ export const DecisionIntelligencePage: React.FC<{ defaultTab?: TabId }> = ({
   const [budgetCeiling, setBudgetCeiling] = useState(950000);
   const [staffingResult, setStaffingResult] = useState<StaffingResult | null>(null);
 
-  // RCA state
   const [problem, setProblem] = useState(
     "Investigate rising operational delivery delays and high-priority payment complaints."
   );
@@ -160,15 +166,11 @@ export const DecisionIntelligencePage: React.FC<{ defaultTab?: TabId }> = ({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-          Root Cause Analysis &amp; Decision Intelligence
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Statistical hypothesis testing, causal rigor, forecast-driven HiGHS Linear Programming,
-          and scenario comparison.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Intelligence • Causal & Optimization Engine"
+        title={tab === "rca" ? "Root Cause Analysis" : "Decision Intelligence"}
+        description="Statistical hypothesis testing, causal evidence hierarchy, forecast-driven HiGHS Linear Programming, and scenario comparison."
+      />
 
       {kpis && (
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -182,167 +184,153 @@ export const DecisionIntelligencePage: React.FC<{ defaultTab?: TabId }> = ({
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm"
+              className="eip-panel px-4 py-3"
             >
-              <p className="text-[11px] font-medium text-slate-500">{item.label}</p>
-              <p className="mt-1 text-xl font-semibold text-slate-900 tabular-nums">{item.val}</p>
+              <p className="text-[11px] font-medium text-ink-muted">{item.label}</p>
+              <p className="mt-1 text-2xl font-semibold text-ink-primary tabular-nums">
+                {item.val}
+              </p>
             </div>
           ))}
         </div>
       )}
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="eip-alert-error">{error}</div>}
 
-      <div className="flex gap-2 border-b border-slate-200 pb-2">
-        <button
-          type="button"
-          onClick={() => setTab("decision")}
-          className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium ${
-            tab === "decision" ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100"
-          }`}
-        >
-          <Scale className="h-4 w-4" /> Staffing Optimizer (LP)
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab("rca")}
-          className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium ${
-            tab === "rca" ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100"
-          }`}
-        >
-          <Microscope className="h-4 w-4" /> Root Cause Investigation
-        </button>
-      </div>
+      <Tabs<TabId>
+        value={tab}
+        onChange={setTab}
+        options={[
+          { id: "decision", label: "Staffing Optimizer (LP)", icon: Scale },
+          { id: "rca", label: "Root Cause Investigation", icon: Microscope },
+        ]}
+      />
 
       {tab === "decision" && (
-        <div className="space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 text-indigo-600" />
-              <h3 className="text-sm font-semibold text-slate-900">
+        <div className="space-y-5">
+          <section className="eip-panel p-6">
+            <div className="mb-4 flex items-center gap-2">
+              <Compass className="h-4 w-4 text-violet-400" />
+              <h3 className="text-sm font-semibold text-ink-primary">
                 Should we allocate more support employees to Payment Support next month?
               </h3>
             </div>
-            <form onSubmit={handleOptimize} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            <form onSubmit={handleOptimize} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
               <div>
-                <label className="block text-[11px] font-medium text-slate-600">
-                  Current Payment Staff
-                </label>
+                <label className="eip-label mb-1.5">Current Payment Staff</label>
                 <input
                   type="number"
                   min={1}
                   value={currentPayStaff}
                   onChange={(e) => setCurrentPayStaff(Number(e.target.value))}
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                  className="eip-input font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600">
-                  Payment Share (%)
-                </label>
+                <label className="eip-label mb-1.5">Payment Share (%)</label>
                 <input
                   type="number"
                   min={1}
                   max={80}
                   value={paymentShare}
                   onChange={(e) => setPaymentShare(Number(e.target.value))}
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                  className="eip-input font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600">
-                  Tickets / Agent / Day
-                </label>
+                <label className="eip-label mb-1.5">Tickets / Agent / Day</label>
                 <input
                   type="number"
                   min={5}
                   value={ticketsPerDay}
                   onChange={(e) => setTicketsPerDay(Number(e.target.value))}
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                  className="eip-input font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600">
-                  Cost / Agent / Mo ($)
-                </label>
+                <label className="eip-label mb-1.5">Cost / Agent / Mo ($)</label>
                 <input
                   type="number"
                   min={500}
                   value={costPerAgent}
                   onChange={(e) => setCostPerAgent(Number(e.target.value))}
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                  className="eip-input font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600">
-                  Budget Ceiling ($)
-                </label>
+                <label className="eip-label mb-1.5">Budget Ceiling ($)</label>
                 <input
                   type="number"
                   min={10000}
                   value={budgetCeiling}
                   onChange={(e) => setBudgetCeiling(Number(e.target.value))}
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                  className="eip-input font-mono"
                 />
               </div>
               <div className="flex items-end">
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
-                >
+                <Button type="submit" variant="primary" loading={loading} className="w-full">
                   {loading ? "Solving LP…" : "Optimize"}
-                </button>
+                </Button>
               </div>
             </form>
           </section>
 
           {staffingResult && (
             <>
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
-                  Recommendation ({staffingResult.forecast_summary.source_model})
+              <div className="rounded-xl border border-violet-500/30 bg-violet-500/[0.08] p-5">
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-violet-300">
+                  Recommendation • {staffingResult.forecast_summary.source_model}
                 </p>
-                <h4 className="mt-1 text-lg font-semibold text-slate-900">
+                <h4 className="mt-1.5 text-lg font-semibold text-ink-primary">
                   {staffingResult.verdict}
                 </h4>
-                <p className="mt-1 text-sm text-slate-700">{staffingResult.rationale}</p>
-                <p className="mt-2 text-xs text-slate-500">{staffingResult.lp_note}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                  {staffingResult.rationale}
+                </p>
+                <p className="mt-2 font-mono text-[11px] text-ink-muted">{staffingResult.lp_note}</p>
               </div>
 
-              <div className="grid gap-6 lg:grid-cols-2">
-                <section className="overflow-hidden rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900">Scenario Comparison</h3>
-                  <div className="mt-3 overflow-x-auto">
-                    <table className="min-w-full divide-y divide-slate-200 text-xs">
-                      <thead className="bg-slate-50 text-left uppercase text-slate-500">
+              <div className="grid gap-5 lg:grid-cols-2">
+                <section className="eip-panel overflow-hidden">
+                  <div className="border-b border-line px-5 py-3.5">
+                    <h3 className="text-sm font-semibold text-ink-primary">Scenario Comparison</h3>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="min-w-full divide-y divide-line-subtle text-xs">
+                      <thead className="eip-table-head">
                         <tr>
-                          <th className="px-3 py-2">Scenario</th>
-                          <th className="px-3 py-2">Pay Staff</th>
-                          <th className="px-3 py-2">Cost ($)</th>
-                          <th className="px-3 py-2">Util %</th>
-                          <th className="px-3 py-2">SLA OK</th>
+                          <th className="px-4 py-2.5">Scenario</th>
+                          <th className="px-4 py-2.5">Pay Staff</th>
+                          <th className="px-4 py-2.5">Cost ($)</th>
+                          <th className="px-4 py-2.5">Util %</th>
+                          <th className="px-4 py-2.5">SLA</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-line-subtle">
                         {staffingResult.scenarios.map((sc) => (
-                          <tr key={sc.scenario}>
-                            <td className="px-3 py-2.5 font-mono font-medium">{sc.scenario}</td>
-                            <td className="px-3 py-2.5 tabular-nums">
+                          <tr key={sc.scenario} className="hover:bg-white/[0.02]">
+                            <td className="px-4 py-3 font-mono font-medium text-violet-300">
+                              {sc.scenario}
+                            </td>
+                            <td className="px-4 py-3 font-mono text-ink-primary tabular-nums">
                               {sc.allocation.payment_support}
                             </td>
-                            <td className="px-3 py-2.5 tabular-nums">
+                            <td className="px-4 py-3 font-mono text-ink-secondary tabular-nums">
                               ${sc.monthly_cost_usd.toLocaleString()}
                             </td>
-                            <td className="px-3 py-2.5 tabular-nums">
+                            <td className="px-4 py-3 font-mono text-ink-primary tabular-nums">
                               {sc.payment_utilization_pct}%
                             </td>
-                            <td className="px-3 py-2.5">
-                              {sc.meets_payment_sla_target ? "Yes" : "Risk"}
+                            <td className="px-4 py-3">
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-[10.5px] font-medium ring-1 ring-inset ${
+                                  sc.meets_payment_sla_target
+                                    ? "bg-emerald-500/12 text-emerald-300 ring-emerald-500/25"
+                                    : "bg-rose-500/12 text-rose-300 ring-rose-500/25"
+                                }`}
+                              >
+                                {sc.meets_payment_sla_target ? "Meets SLA" : "At Risk"}
+                              </span>
                             </td>
                           </tr>
                         ))}
@@ -351,23 +339,29 @@ export const DecisionIntelligencePage: React.FC<{ defaultTab?: TabId }> = ({
                   </div>
                 </section>
 
-                <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Monthly Cost vs Payment Utilization
-                  </h3>
-                  <div className="mt-3 h-56">
+                <ChartCard
+                  title="Payment Team Utilization by Scenario"
+                  subtitle="Target SLA threshold: 85% utilization"
+                >
+                  <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={staffingResult.scenarios}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="scenario" tick={{ fontSize: 10 }} />
-                        <YAxis tick={{ fontSize: 11 }} />
-                        <Tooltip />
-                        <Legend />
-                        <Bar dataKey="payment_utilization_pct" name="Payment Util %" fill="#4f46e5" />
+                        <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
+                        <XAxis dataKey="scenario" tick={DARK_AXIS_TICK} axisLine={DARK_AXIS_LINE} tickLine={false} />
+                        <YAxis tick={DARK_AXIS_TICK} axisLine={false} tickLine={false} unit="%" />
+                        <Tooltip {...DARK_TOOLTIP_STYLE} />
+                        <Legend wrapperStyle={{ fontSize: "11px" }} />
+                        <Bar
+                          dataKey="payment_utilization_pct"
+                          name="Payment Util %"
+                          fill={CHART_COLORS.violet}
+                          radius={[6, 6, 0, 0]}
+                          barSize={32}
+                        />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
-                </section>
+                </ChartCard>
               </div>
             </>
           )}
@@ -375,65 +369,83 @@ export const DecisionIntelligencePage: React.FC<{ defaultTab?: TabId }> = ({
       )}
 
       {tab === "rca" && (
-        <div className="space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <form onSubmit={handleRunRca} className="flex flex-wrap gap-3">
+        <div className="space-y-5">
+          <section className="eip-panel p-5">
+            <form onSubmit={handleRunRca} className="flex flex-wrap gap-2.5">
               <input
                 type="text"
                 value={problem}
                 onChange={(e) => setProblem(e.target.value)}
-                className="min-w-[260px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="eip-input min-w-[260px] flex-1"
               />
-              <button
+              <Button
                 type="submit"
-                disabled={loading}
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+                variant="primary"
+                loading={loading}
+                icon={<Microscope className="h-3.5 w-3.5" />}
               >
                 {loading ? "Investigating…" : "Run Root Cause Analysis"}
-              </button>
+              </Button>
             </form>
           </section>
 
           {rcaReport && (
             <>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {Object.entries(rcaReport.evidence_hierarchy).map(([k, v]) => (
-                  <div
-                    key={k}
-                    className={`rounded-xl border p-4 text-xs ${
-                      k === "causal_evidence"
-                        ? "border-amber-200 bg-amber-50 text-amber-900"
-                        : "border-slate-200 bg-white text-slate-700"
-                    }`}
-                  >
-                    <p className="font-semibold uppercase tracking-wider">{k.replace("_", " ")}</p>
-                    <p className="mt-1.5 leading-relaxed">{v}</p>
-                  </div>
-                ))}
+                {Object.entries(rcaReport.evidence_hierarchy).map(([k, v]) => {
+                  const isCausal = k === "causal_evidence";
+                  return (
+                    <div
+                      key={k}
+                      className={`rounded-xl border p-4 text-xs ${
+                        isCausal
+                          ? "border-amber-500/30 bg-amber-500/[0.07] text-amber-100"
+                          : "border-line bg-surface-card text-ink-secondary"
+                      }`}
+                    >
+                      <p
+                        className={`font-semibold uppercase tracking-wider ${
+                          isCausal ? "text-amber-300" : "text-violet-300"
+                        }`}
+                      >
+                        {k.replace("_", " ")}
+                      </p>
+                      <p className="mt-1.5 leading-relaxed">{v}</p>
+                    </div>
+                  );
+                })}
               </div>
 
-              <div className="grid gap-6 lg:grid-cols-2">
-                <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Statistical Hypothesis Tests (Delayed vs On-Target)
-                  </h3>
-                  <div className="mt-3 overflow-x-auto">
-                    <table className="min-w-full divide-y divide-slate-200 text-xs">
-                      <thead className="bg-slate-50 text-left uppercase text-slate-500">
+              <div className="grid gap-5 lg:grid-cols-2">
+                <section className="eip-panel overflow-hidden">
+                  <div className="border-b border-line px-5 py-3.5">
+                    <h3 className="text-sm font-semibold text-ink-primary">
+                      Statistical Hypothesis Tests (Delayed vs On-Target)
+                    </h3>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="min-w-full divide-y divide-line-subtle text-xs">
+                      <thead className="eip-table-head">
                         <tr>
-                          <th className="px-3 py-2">Feature</th>
-                          <th className="px-3 py-2">Delayed</th>
-                          <th className="px-3 py-2">On-Target</th>
-                          <th className="px-3 py-2">Welch p</th>
+                          <th className="px-4 py-2.5">Feature</th>
+                          <th className="px-4 py-2.5">Delayed</th>
+                          <th className="px-4 py-2.5">On-Target</th>
+                          <th className="px-4 py-2.5 text-right">Welch p</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-line-subtle">
                         {rcaReport.supporting_data.hypothesis_tests.slice(0, 7).map((h) => (
-                          <tr key={h.feature}>
-                            <td className="px-3 py-2 font-mono">{h.feature}</td>
-                            <td className="px-3 py-2 tabular-nums">{h.delayed_mean}</td>
-                            <td className="px-3 py-2 tabular-nums">{h.on_target_mean}</td>
-                            <td className="px-3 py-2 tabular-nums">{h.welch_p}</td>
+                          <tr key={h.feature} className="hover:bg-white/[0.02]">
+                            <td className="px-4 py-2.5 font-mono text-violet-300">{h.feature}</td>
+                            <td className="px-4 py-2.5 font-mono text-ink-secondary tabular-nums">
+                              {h.delayed_mean}
+                            </td>
+                            <td className="px-4 py-2.5 font-mono text-ink-secondary tabular-nums">
+                              {h.on_target_mean}
+                            </td>
+                            <td className="px-4 py-2.5 text-right font-mono text-ink-primary tabular-nums">
+                              {h.welch_p}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -441,17 +453,17 @@ export const DecisionIntelligencePage: React.FC<{ defaultTab?: TabId }> = ({
                   </div>
                 </section>
 
-                <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900">Observed Evidence &amp; Next Steps</h3>
-                  <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-slate-700">
+                <section className="eip-panel p-5">
+                  <h3 className="text-sm font-semibold text-ink-primary">
+                    Observed Evidence &amp; Next Steps
+                  </h3>
+                  <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-ink-secondary">
                     {rcaReport.observed_evidence.map((e, i) => (
                       <li key={i}>{e}</li>
                     ))}
                   </ul>
-                  <h4 className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Further Investigation Required
-                  </h4>
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-600">
+                  <h4 className="eip-label mt-5 mb-2">Further Investigation Required</h4>
+                  <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink-muted">
                     {rcaReport.additional_investigation_requirements.map((r, i) => (
                       <li key={i}>{r}</li>
                     ))}

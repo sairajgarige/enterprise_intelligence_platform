@@ -23,6 +23,15 @@ import {
   listTicketsApi,
 } from "../api/nlp";
 import { StatusBadge } from "../components/StatusBadge";
+import { Button, ChartCard, EmptyState, PageHeader, Tabs } from "../components/ui";
+import { useToast } from "../context/ToastContext";
+import {
+  CHART_COLORS,
+  DARK_AXIS_LINE,
+  DARK_AXIS_TICK,
+  DARK_TOOLTIP_STYLE,
+  SENTIMENT_CHART_COLORS,
+} from "../lib/chartTheme";
 import type {
   CustomerAnalytics,
   CustomerTicketItem,
@@ -31,13 +40,8 @@ import type {
 
 type TabId = "overview" | "analyze" | "tickets" | "benchmarks";
 
-const SENTIMENT_COLORS: Record<string, string> = {
-  positive: "#059669",
-  neutral: "#64748b",
-  negative: "#e11d48",
-};
-
 export const CustomerIntelligencePage: React.FC = () => {
+  const { notify } = useToast();
   const [tab, setTab] = useState<TabId>("overview");
   const [analytics, setAnalytics] = useState<CustomerAnalytics | null>(null);
   const [tickets, setTickets] = useState<CustomerTicketItem[]>([]);
@@ -101,6 +105,11 @@ export const CustomerIntelligencePage: React.FC = () => {
       setAnalyzed(res);
       setSubject("");
       setBody("");
+      notify({
+        title: "Ticket analyzed",
+        description: `${res.predicted_category} • ${res.predicted_sentiment}`,
+        variant: "success",
+      });
       await Promise.all([loadAnalytics(), loadTickets()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Ticket analysis failed.");
@@ -113,6 +122,7 @@ export const CustomerIntelligencePage: React.FC = () => {
     try {
       const updated = await confirmTicketPriorityApi(ticketId, prio);
       setSelectedTicket(updated);
+      notify({ title: "Priority confirmed", description: `Marked as ${prio.toUpperCase()}`, variant: "success" });
       await Promise.all([loadAnalytics(), loadTickets()]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to confirm priority.");
@@ -131,150 +141,143 @@ export const CustomerIntelligencePage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-          Customer Intelligence &amp; NLP
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Sentiment analysis, ticket categorization, priority prediction vs confirmed business triage,
-          intent detection, NER, topics, and FLAN-T5 summarization.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Intelligence • NLP Engine"
+        title="Customer Intelligence"
+        description="Sentiment classification, 6-class complaint categorization, priority prediction vs confirmed business triage, intent detection, NER, topics, and FLAN-T5 summarization."
+      />
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="eip-alert-error">{error}</div>}
 
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
-        {[
+      <Tabs<TabId>
+        value={tab}
+        onChange={setTab}
+        options={[
           { id: "overview", label: "Analytics Overview", icon: BarChart2 },
           { id: "analyze", label: "Analyze Ticket", icon: Send },
-          { id: "tickets", label: `Tickets (${tickets.length})`, icon: MessageSquareText },
+          { id: "tickets", label: "Tickets", icon: MessageSquareText, badge: tickets.length },
           { id: "benchmarks", label: "Model Benchmarks", icon: AlertTriangle },
-        ].map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id as TabId)}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium ${
-              tab === id ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            <Icon className="h-4 w-4" />
-            {label}
-          </button>
-        ))}
-      </div>
+        ]}
+      />
 
       {tab === "overview" && (
         <div className="space-y-6">
           {analytics && analytics.total_tickets === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-              <p className="text-sm font-medium text-slate-700">No tickets analyzed yet.</p>
-              <p className="mt-1 text-xs text-slate-500">
-                Use the "Analyze Ticket" tab to run real NLP predictions and populate live analytics.
-              </p>
-            </div>
+            <EmptyState
+              icon={MessageSquareText}
+              title="No customer tickets analyzed yet"
+              description='Switch to "Analyze Ticket" to run real NLP inference and populate sentiment, category, and trend analytics.'
+              action={
+                <Button variant="primary" onClick={() => setTab("analyze")} icon={<Send className="h-3.5 w-3.5" />}>
+                  Analyze First Ticket
+                </Button>
+              }
+            />
           ) : (
             <>
-              <div className="grid gap-6 lg:grid-cols-3">
-                <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900">Sentiment Distribution</h3>
-                  <div className="mt-3 h-56">
+              <div className="grid gap-5 lg:grid-cols-3">
+                <ChartCard title="Sentiment Distribution" subtitle="Positive / neutral / negative">
+                  <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
-                        <Pie data={sentimentData} dataKey="value" nameKey="name" outerRadius={78} label>
+                        <Pie
+                          data={sentimentData}
+                          dataKey="value"
+                          nameKey="name"
+                          innerRadius={46}
+                          outerRadius={76}
+                          paddingAngle={3}
+                          stroke="none"
+                        >
                           {sentimentData.map((entry) => (
                             <Cell
                               key={entry.name}
-                              fill={SENTIMENT_COLORS[entry.name] ?? "#4f46e5"}
+                              fill={SENTIMENT_CHART_COLORS[entry.name] ?? CHART_COLORS.violet}
                             />
                           ))}
                         </Pie>
-                        <Tooltip />
+                        <Tooltip {...DARK_TOOLTIP_STYLE} />
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                </section>
+                </ChartCard>
 
-                <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900">Complaint Categories</h3>
-                  <div className="mt-3 h-56">
+                <ChartCard title="Complaint Categories" subtitle="6-class volume distribution">
+                  <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={categoryData} layout="vertical" margin={{ left: 30 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
-                        <YAxis type="category" dataKey="name" width={115} tick={{ fontSize: 10 }} />
-                        <Tooltip />
-                        <Bar dataKey="value" fill="#4f46e5" radius={[0, 4, 4, 0]} />
+                      <BarChart data={categoryData} layout="vertical" margin={{ left: 10, right: 12 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} horizontal={false} />
+                        <XAxis type="number" allowDecimals={false} tick={DARK_AXIS_TICK} axisLine={DARK_AXIS_LINE} tickLine={false} />
+                        <YAxis type="category" dataKey="name" width={115} tick={{ fill: "#A1A1AA", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                        <Tooltip {...DARK_TOOLTIP_STYLE} />
+                        <Bar dataKey="value" fill={CHART_COLORS.violet} radius={[0, 6, 6, 0]} barSize={16} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
-                </section>
+                </ChartCard>
 
-                <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900">Predicted Priority</h3>
-                  <div className="mt-3 h-56">
+                <ChartCard title="Predicted Priority" subtitle="ML-estimated triage urgency">
+                  <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={priorityData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                        <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                        <Tooltip />
-                        <Bar dataKey="value" fill="#0f172a" radius={[4, 4, 0, 0]} />
+                        <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
+                        <XAxis dataKey="name" tick={DARK_AXIS_TICK} axisLine={DARK_AXIS_LINE} tickLine={false} />
+                        <YAxis allowDecimals={false} tick={DARK_AXIS_TICK} axisLine={false} tickLine={false} />
+                        <Tooltip {...DARK_TOOLTIP_STYLE} />
+                        <Bar dataKey="value" fill={CHART_COLORS.cyan} radius={[6, 6, 0, 0]} barSize={32} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
-                </section>
+                </ChartCard>
               </div>
 
-              <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h3 className="text-sm font-semibold text-slate-900">Customer Feedback Trends</h3>
-                <div className="mt-3 h-60">
+              <ChartCard title="Customer Feedback Trends" subtitle="Sentiment trajectory over time">
+                <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={analytics?.feedback_trends ?? []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                      <XAxis dataKey="date" tick={{ fontSize: 11 }} />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line type="monotone" dataKey="positive" stroke="#059669" strokeWidth={2} />
-                      <Line type="monotone" dataKey="neutral" stroke="#64748b" strokeWidth={2} />
-                      <Line type="monotone" dataKey="negative" stroke="#e11d48" strokeWidth={2} />
+                      <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
+                      <XAxis dataKey="date" tick={DARK_AXIS_TICK} axisLine={DARK_AXIS_LINE} tickLine={false} />
+                      <YAxis allowDecimals={false} tick={DARK_AXIS_TICK} axisLine={false} tickLine={false} />
+                      <Tooltip {...DARK_TOOLTIP_STYLE} />
+                      <Legend wrapperStyle={{ fontSize: "11px" }} />
+                      <Line type="monotone" dataKey="positive" stroke={CHART_COLORS.emerald} strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="neutral" stroke={CHART_COLORS.slate} strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="negative" stroke={CHART_COLORS.coral} strokeWidth={2} dot={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
-              </section>
+              </ChartCard>
             </>
           )}
         </div>
       )}
 
       {tab === "analyze" && (
-        <div className="grid gap-6 lg:grid-cols-2">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-900">Analyze &amp; Ingest Support Ticket</h3>
-            <form onSubmit={handleAnalyze} className="mt-4 space-y-4">
+        <div className="grid gap-5 lg:grid-cols-2">
+          <section className="eip-panel p-6">
+            <h3 className="text-sm font-semibold text-ink-primary">Analyze &amp; Ingest Support Ticket</h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Runs sentiment, category, priority, intent, NER, topic modeling, and FLAN-T5 summary.
+            </p>
+            <form onSubmit={handleAnalyze} className="mt-5 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-600">Subject</label>
+                <label className="eip-label mb-1.5">Subject</label>
                 <input
                   type="text"
                   required
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Urgent: Invoice INV-40219 double billed"
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="eip-input"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-600">Type</label>
+                  <label className="eip-label mb-1.5">Type</label>
                   <select
                     value={ticketType}
                     onChange={(e) => setTicketType(e.target.value)}
-                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="eip-select w-full"
                   >
                     <option value="Incident">Incident</option>
                     <option value="Request">Request</option>
@@ -283,11 +286,11 @@ export const CustomerIntelligencePage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-600">Channel</label>
+                  <label className="eip-label mb-1.5">Channel</label>
                   <select
                     value={channel}
                     onChange={(e) => setChannel(e.target.value)}
-                    className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="eip-select w-full"
                   >
                     <option value="email">Email</option>
                     <option value="chat">Chat</option>
@@ -297,71 +300,88 @@ export const CustomerIntelligencePage: React.FC = () => {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-600">Ticket Body</label>
+                <label className="eip-label mb-1.5">Ticket Body</label>
                 <textarea
                   required
                   rows={5}
                   value={body}
                   onChange={(e) => setBody(e.target.value)}
-                  placeholder="Describe the customer issue including any order IDs, amounts, or errors…"
-                  className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  placeholder="Describe the customer issue including order IDs, amounts, or error messages…"
+                  className="eip-input"
                 />
               </div>
-              <button
+              <Button
                 type="submit"
-                disabled={loading}
-                className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+                variant="primary"
+                loading={loading}
+                className="w-full"
+                icon={<Send className="h-3.5 w-3.5" />}
               >
                 {loading ? "Running NLP pipeline…" : "Analyze & Save Ticket"}
-              </button>
+              </Button>
             </form>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-900">NLP Analysis Output</h3>
+          <section className="eip-panel p-6">
+            <h3 className="text-sm font-semibold text-ink-primary">NLP Analysis Output</h3>
             {!analyzed ? (
-              <p className="py-12 text-center text-xs text-slate-500">
-                Submit a ticket to inspect sentiment, category, predicted priority, intent, NER, topic, and summary.
-              </p>
+              <div className="mt-6">
+                <EmptyState
+                  icon={MessageSquareText}
+                  title="Awaiting ticket submission"
+                  description="Structured NLP predictions and extracted entities will appear here."
+                />
+              </div>
             ) : (
               <div className="mt-4 space-y-4 text-sm">
-                <div className="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-4 text-xs">
+                <div className="grid grid-cols-2 gap-3 rounded-xl border border-line bg-surface-secondary p-4 text-xs">
                   <div>
-                    <span className="text-slate-500">Sentiment</span>
-                    <p className="mt-1 font-semibold capitalize text-slate-900">
-                      {analyzed.predicted_sentiment} ({Math.round((analyzed.sentiment_confidence ?? 0) * 100)}%)
+                    <span className="text-ink-muted">Sentiment</span>
+                    <p className="mt-1 font-semibold capitalize text-ink-primary">
+                      {analyzed.predicted_sentiment}{" "}
+                      <span className="font-mono text-ink-secondary">
+                        ({Math.round((analyzed.sentiment_confidence ?? 0) * 100)}%)
+                      </span>
                     </p>
                   </div>
                   <div>
-                    <span className="text-slate-500">Category</span>
-                    <p className="mt-1 font-semibold text-slate-900">{analyzed.predicted_category}</p>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Predicted Priority (ML)</span>
-                    <p className="mt-1 font-semibold uppercase text-indigo-700">
-                      {analyzed.predicted_priority} ({Math.round((analyzed.priority_confidence ?? 0) * 100)}%)
+                    <span className="text-ink-muted">Category</span>
+                    <p className="mt-1 font-semibold text-ink-primary">
+                      {analyzed.predicted_category}
                     </p>
                   </div>
                   <div>
-                    <span className="text-slate-500">Intent</span>
-                    <p className="mt-1 font-mono text-[11px] font-medium text-slate-900">
+                    <span className="text-ink-muted">Predicted Priority (ML)</span>
+                    <p className="mt-1 font-semibold uppercase text-violet-300">
+                      {analyzed.predicted_priority}{" "}
+                      <span className="font-mono text-ink-secondary">
+                        ({Math.round((analyzed.priority_confidence ?? 0) * 100)}%)
+                      </span>
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-ink-muted">Intent</span>
+                    <p className="mt-1 font-mono text-[11px] font-medium text-cyan-300">
                       {analyzed.predicted_intent}
                     </p>
                   </div>
                 </div>
                 <div>
-                  <span className="text-xs font-medium text-slate-500">Summary (FLAN-T5)</span>
-                  <p className="mt-1 rounded-lg border border-slate-200 p-3 text-xs text-slate-800">
+                  <span className="eip-label mb-1.5">Summary (FLAN-T5)</span>
+                  <p className="rounded-xl border border-line bg-surface-secondary/70 p-3.5 text-xs leading-relaxed text-ink-secondary">
                     {analyzed.summary}
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs font-medium text-slate-500">
-                    Topic: <strong>{analyzed.topic_label}</strong>
+                  <span className="eip-label mb-1.5">
+                    Topic • <span className="text-ink-primary">{analyzed.topic_label}</span>
                   </span>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
                     {analyzed.topic_keywords.map((kw) => (
-                      <span key={kw} className="rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-700">
+                      <span
+                        key={kw}
+                        className="rounded-md border border-line bg-surface-secondary px-2 py-0.5 text-[11px] text-ink-secondary"
+                      >
                         {kw}
                       </span>
                     ))}
@@ -369,12 +389,12 @@ export const CustomerIntelligencePage: React.FC = () => {
                 </div>
                 {analyzed.entities_json.length > 0 && (
                   <div>
-                    <span className="text-xs font-medium text-slate-500">Extracted Entities (NER)</span>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    <span className="eip-label mb-1.5">Extracted Entities (NER)</span>
+                    <div className="flex flex-wrap gap-1.5">
                       {analyzed.entities_json.map((ent, idx) => (
                         <span
                           key={idx}
-                          className="rounded bg-indigo-50 px-2 py-0.5 font-mono text-[11px] text-indigo-700"
+                          className="rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 font-mono text-[11px] text-violet-200"
                         >
                           {ent.type}: {ent.value}
                         </span>
@@ -390,11 +410,11 @@ export const CustomerIntelligencePage: React.FC = () => {
 
       {tab === "tickets" && (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2">
             <select
               value={sentimentFilter}
               onChange={(e) => setSentimentFilter(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+              className="eip-select py-1.5 text-xs"
             >
               <option value="">All Sentiments</option>
               <option value="positive">Positive</option>
@@ -404,7 +424,7 @@ export const CustomerIntelligencePage: React.FC = () => {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+              className="eip-select py-1.5 text-xs"
             >
               <option value="">All Categories</option>
               <option value="Technical Issues">Technical Issues</option>
@@ -417,7 +437,7 @@ export const CustomerIntelligencePage: React.FC = () => {
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+              className="eip-select py-1.5 text-xs"
             >
               <option value="">All Predicted Priorities</option>
               <option value="high">High</option>
@@ -426,54 +446,70 @@ export const CustomerIntelligencePage: React.FC = () => {
             </select>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <table className="min-w-full divide-y divide-slate-200 text-sm">
-              <thead className="bg-slate-50 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
-                <tr>
-                  <th className="px-4 py-3">Subject</th>
-                  <th className="px-4 py-3">Category</th>
-                  <th className="px-4 py-3">Sentiment</th>
-                  <th className="px-4 py-3">Predicted Priority</th>
-                  <th className="px-4 py-3">Confirmed Priority</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {tickets.map((t) => (
-                  <tr
-                    key={t.id}
-                    onClick={() => setSelectedTicket(t)}
-                    className="cursor-pointer hover:bg-slate-50"
-                  >
-                    <td className="px-4 py-3 font-medium text-slate-900">{t.subject}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600">{t.predicted_category}</td>
-                    <td className="px-4 py-3 text-xs capitalize text-slate-700">{t.predicted_sentiment}</td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={t.predicted_priority ?? "not_configured"} />
-                    </td>
-                    <td className="px-4 py-3 text-xs font-semibold uppercase text-slate-800">
-                      {t.confirmed_priority ?? "Unconfirmed"}
-                    </td>
+          <section className="eip-panel overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-line-subtle text-sm">
+                <thead className="eip-table-head">
+                  <tr>
+                    <th className="px-5 py-3">Subject</th>
+                    <th className="px-5 py-3">Category</th>
+                    <th className="px-5 py-3">Sentiment</th>
+                    <th className="px-5 py-3">Predicted Priority</th>
+                    <th className="px-5 py-3">Confirmed Priority</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="eip-table-body">
+                  {tickets.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="p-8">
+                        <EmptyState compact title="No tickets match the current filter" />
+                      </td>
+                    </tr>
+                  ) : (
+                    tickets.map((t) => (
+                      <tr
+                        key={t.id}
+                        onClick={() => setSelectedTicket(t)}
+                        className={`cursor-pointer transition hover:bg-white/[0.03] ${
+                          selectedTicket?.id === t.id ? "bg-violet-500/[0.06]" : ""
+                        }`}
+                      >
+                        <td className="px-5 py-3.5 font-medium text-ink-primary">{t.subject}</td>
+                        <td className="px-5 py-3.5 text-xs text-ink-secondary">{t.predicted_category}</td>
+                        <td className="px-5 py-3.5 text-xs capitalize text-ink-secondary">
+                          {t.predicted_sentiment}
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <StatusBadge status={t.predicted_priority ?? "not_configured"} />
+                        </td>
+                        <td className="px-5 py-3.5 font-mono text-xs font-medium uppercase text-ink-primary">
+                          {t.confirmed_priority ?? (
+                            <span className="text-ink-muted">Unconfirmed</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           {selectedTicket?.id && (
-            <div className="rounded-xl border border-indigo-200 bg-white p-5 shadow-sm">
+            <section className="rounded-xl border border-violet-500/30 bg-surface-card p-5 shadow-panel">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h4 className="text-sm font-semibold text-slate-900">{selectedTicket.subject}</h4>
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="text-slate-500">Confirm business priority:</span>
+                <h4 className="text-sm font-semibold text-ink-primary">{selectedTicket.subject}</h4>
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="text-ink-muted">Confirm business priority:</span>
                   {(["low", "medium", "high"] as const).map((p) => (
                     <button
                       key={p}
                       type="button"
                       onClick={() => void handleConfirmPriority(selectedTicket.id!, p)}
-                      className={`rounded px-2.5 py-1 font-medium uppercase ${
+                      className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium uppercase transition ${
                         selectedTicket.confirmed_priority === p
-                          ? "bg-indigo-600 text-white"
-                          : "border border-slate-300 text-slate-700 hover:bg-slate-50"
+                          ? "border-violet-500/50 bg-violet-600 text-white"
+                          : "border-line bg-surface-secondary text-ink-secondary hover:border-line-strong hover:text-ink-primary"
                       }`}
                     >
                       {p}
@@ -481,64 +517,74 @@ export const CustomerIntelligencePage: React.FC = () => {
                   ))}
                 </div>
               </div>
-              <p className="mt-2 text-xs text-slate-700">{selectedTicket.body}</p>
-            </div>
+              <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
+                {selectedTicket.body}
+              </p>
+            </section>
           )}
         </div>
       )}
 
       {tab === "benchmarks" && catalog && (
-        <div className="space-y-4">
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-900">
-              Sentiment Benchmark — Binary Pos/Neg (incl. DistilBERT SST-2)
-            </h3>
-            <table className="mt-3 min-w-full divide-y divide-slate-200 text-xs">
-              <thead className="bg-slate-50 text-left uppercase text-slate-500">
-                <tr>
-                  <th className="px-4 py-2">Model</th>
-                  <th className="px-4 py-2">Accuracy</th>
-                  <th className="px-4 py-2">Macro F1</th>
-                  <th className="px-4 py-2">Weighted F1</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {catalog.sentiment.binary_comparisons.map((row) => (
-                  <tr key={row.model_name}>
-                    <td className="px-4 py-2 font-mono font-medium">{row.model_name}</td>
-                    <td className="px-4 py-2 tabular-nums">{row.metrics.accuracy}</td>
-                    <td className="px-4 py-2 tabular-nums">{row.metrics.macro_f1}</td>
-                    <td className="px-4 py-2 tabular-nums">{row.metrics.weighted_f1}</td>
+        <div className="space-y-5">
+          <section className="eip-panel overflow-hidden">
+            <div className="border-b border-line px-5 py-3.5">
+              <h3 className="text-sm font-semibold text-ink-primary">
+                Sentiment Benchmark — Binary Pos/Neg (incl. DistilBERT SST-2)
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-line-subtle text-xs">
+                <thead className="eip-table-head">
+                  <tr>
+                    <th className="px-5 py-2.5">Model</th>
+                    <th className="px-5 py-2.5">Accuracy</th>
+                    <th className="px-5 py-2.5">Macro F1</th>
+                    <th className="px-5 py-2.5">Weighted F1</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-line-subtle">
+                  {catalog.sentiment.binary_comparisons.map((row) => (
+                    <tr key={row.model_name} className="hover:bg-white/[0.02]">
+                      <td className="px-5 py-3 font-mono font-medium text-violet-300">{row.model_name}</td>
+                      <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">{row.metrics.accuracy}</td>
+                      <td className="px-5 py-3 font-mono font-semibold text-ink-primary tabular-nums">{row.metrics.macro_f1}</td>
+                      <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">{row.metrics.weighted_f1}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-900">
-              Ticket Category Classifier (Macro F1)
-            </h3>
-            <table className="mt-3 min-w-full divide-y divide-slate-200 text-xs">
-              <thead className="bg-slate-50 text-left uppercase text-slate-500">
-                <tr>
-                  <th className="px-4 py-2">Model</th>
-                  <th className="px-4 py-2">Accuracy</th>
-                  <th className="px-4 py-2">Macro F1</th>
-                  <th className="px-4 py-2">Weighted F1</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {catalog.ticket_category.comparisons.map((row) => (
-                  <tr key={row.model_name}>
-                    <td className="px-4 py-2 font-mono font-medium">{row.model_name}</td>
-                    <td className="px-4 py-2 tabular-nums">{row.metrics.accuracy}</td>
-                    <td className="px-4 py-2 tabular-nums">{row.metrics.macro_f1}</td>
-                    <td className="px-4 py-2 tabular-nums">{row.metrics.weighted_f1}</td>
+          <section className="eip-panel overflow-hidden">
+            <div className="border-b border-line px-5 py-3.5">
+              <h3 className="text-sm font-semibold text-ink-primary">
+                Ticket Category Classifier (Macro F1)
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-line-subtle text-xs">
+                <thead className="eip-table-head">
+                  <tr>
+                    <th className="px-5 py-2.5">Model</th>
+                    <th className="px-5 py-2.5">Accuracy</th>
+                    <th className="px-5 py-2.5">Macro F1</th>
+                    <th className="px-5 py-2.5">Weighted F1</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-line-subtle">
+                  {catalog.ticket_category.comparisons.map((row) => (
+                    <tr key={row.model_name} className="hover:bg-white/[0.02]">
+                      <td className="px-5 py-3 font-mono font-medium text-violet-300">{row.model_name}</td>
+                      <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">{row.metrics.accuracy}</td>
+                      <td className="px-5 py-3 font-mono font-semibold text-ink-primary tabular-nums">{row.metrics.macro_f1}</td>
+                      <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">{row.metrics.weighted_f1}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         </div>
       )}

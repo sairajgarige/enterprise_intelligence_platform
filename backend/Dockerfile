@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for FastAPI backend
+# Multi-stage production Dockerfile for FastAPI backend (Render / Docker Compose)
 FROM python:3.11-slim AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -19,7 +19,8 @@ FROM python:3.11-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app
+    PYTHONPATH=/app \
+    PORT=8000
 
 WORKDIR /app
 
@@ -40,12 +41,12 @@ COPY ml_engine/ /app/ml_engine/
 COPY nlp_engine/ /app/nlp_engine/
 COPY data_engineering/ /app/data_engineering/
 
-RUN chown -R appuser:appuser /app
+RUN mkdir -p /app/storage/documents && chown -R appuser:appuser /app
 USER appuser
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD curl -fsS http://localhost:8000/api/v1/health/live || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
+    CMD curl -fsS "http://127.0.0.1:${PORT:-8000}/health" || exit 1
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

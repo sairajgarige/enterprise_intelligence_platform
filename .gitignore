@@ -29,10 +29,15 @@ backend/storage/
 
 # Environment files & secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!frontend/.env.example
+!backend/.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+credentials*.json
 
 # Node / Frontend
 node_modules/

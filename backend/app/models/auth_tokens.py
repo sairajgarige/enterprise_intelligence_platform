@@ -74,8 +74,8 @@ class OrganizationInvitation(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "organization_invitations"
     __table_args__ = (
         CheckConstraint(
-            "role IN ('org_admin', 'business_manager', 'data_analyst', "
-            "'support_manager', 'employee')",
+            "role IN ('org_admin', 'business_manager', 'hr_manager', 'data_analyst', "
+            "'support_manager', 'it_ops_manager', 'employee')",
             name="valid_invitation_role",
         ),
         CheckConstraint(

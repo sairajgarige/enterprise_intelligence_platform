@@ -22,6 +22,13 @@ import {
   runRegressionInference,
 } from "../api/ml";
 import { StatusBadge } from "../components/StatusBadge";
+import { Button, ChartCard, EmptyState, PageHeader, Tabs } from "../components/ui";
+import {
+  CHART_COLORS,
+  DARK_AXIS_LINE,
+  DARK_AXIS_TICK,
+  DARK_TOOLTIP_STYLE,
+} from "../lib/chartTheme";
 import type {
   CatalogModelEntry,
   ClassificationPredictionResult,
@@ -163,8 +170,7 @@ export const ModelsPage: React.FC = () => {
       actual?: number;
       backtest?: number;
       forecast?: number;
-      upper?: number;
-      lower?: number;
+      range?: [number, number];
     }> = forecastData.history.map((h) => ({
       date: h.date,
       actual: h.actual,
@@ -174,185 +180,183 @@ export const ModelsPage: React.FC = () => {
       rows.push({
         date: f.date,
         forecast: f.forecast,
-        upper: f.upper_bound,
-        lower: f.lower_bound,
+        range: [f.lower_bound, f.upper_bound],
       });
     }
     return rows;
   }, [forecastData]);
 
-  const activeShap = classResult?.explanation?.contributions ?? regResult?.explanation?.contributions ?? [];
+  const activeShap =
+    classResult?.explanation?.contributions ?? regResult?.explanation?.contributions ?? [];
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Predictive Analytics &amp; Model Registry
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            MLflow-tracked models trained on documented public datasets with real SHAP explanations.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => void loadCatalog()}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          <RefreshCw className="h-4 w-4" />
-          Reload Catalog
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="Intelligence • MLflow Model Registry"
+        title="Predictive Analytics"
+        description="MLflow-tracked classification, regression, and time-series forecasting models trained on documented public datasets with exact SHAP attributions."
+        actions={
+          <Button
+            variant="secondary"
+            onClick={() => void loadCatalog()}
+            icon={<RefreshCw className="h-3.5 w-3.5" />}
+          >
+            Reload Catalog
+          </Button>
+        }
+      />
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="eip-alert-error">{error}</div>}
 
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
-        {[
+      <Tabs<TabId>
+        value={activeTab}
+        onChange={setActiveTab}
+        options={[
           { id: "models", label: "Model Comparison", icon: BarChart3 },
           { id: "forecast", label: "Forecasting", icon: LineChartIcon },
           { id: "predict", label: "Live Inference & SHAP", icon: Play },
           { id: "history", label: "Prediction History", icon: History },
-        ].map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setActiveTab(id as TabId)}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition ${
-              activeTab === id
-                ? "bg-indigo-600 text-white"
-                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-            }`}
-          >
-            <Icon className="h-4 w-4" />
-            {label}
-          </button>
-        ))}
-      </div>
+        ]}
+      />
 
       {activeTab === "models" && (
         <div className="space-y-6">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {modelList.map((m) => (
-              <button
-                key={m.task_key}
-                type="button"
-                onClick={() => setSelectedTaskKey(m.task_key)}
-                className={`rounded-xl border p-4 text-left transition ${
-                  selectedTaskKey === m.task_key
-                    ? "border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-300"
-                    : "border-slate-200 bg-white hover:border-slate-300"
-                }`}
-              >
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                  {m.task_type}
-                </p>
-                <p className="mt-1 truncate text-sm font-semibold text-slate-900">
-                  {m.display_name}
-                </p>
-                <p className="mt-2 font-mono text-xs text-indigo-700">
-                  {m.champion_model}
-                </p>
-                <p className="mt-0.5 text-xs text-slate-600 tabular-nums">
-                  {m.selection_metric}: <strong>{m.champion_score}</strong>
-                </p>
-              </button>
-            ))}
+            {modelList.map((m) => {
+              const selected = selectedTaskKey === m.task_key;
+              return (
+                <button
+                  key={m.task_key}
+                  type="button"
+                  onClick={() => setSelectedTaskKey(m.task_key)}
+                  className={`rounded-xl border p-4 text-left transition ${
+                    selected
+                      ? "border-violet-500/50 bg-violet-500/[0.09] shadow-panel"
+                      : "border-line bg-surface-card hover:border-line-strong hover:bg-surface-elevated"
+                  }`}
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                    {m.task_type}
+                  </p>
+                  <p className="mt-1.5 truncate text-sm font-semibold text-ink-primary">
+                    {m.display_name}
+                  </p>
+                  <p className="mt-2 truncate font-mono text-[11px] text-violet-300">
+                    {m.champion_model}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-secondary tabular-nums">
+                    {m.selection_metric}:{" "}
+                    <span className="font-mono font-semibold text-ink-primary">
+                      {m.champion_score}
+                    </span>
+                  </p>
+                </button>
+              );
+            })}
           </div>
 
           {activeModel && (
             <>
-              <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+              <section className="eip-panel overflow-hidden">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-6 py-5">
                   <div>
-                    <h3 className="text-base font-semibold text-slate-900">
+                    <h3 className="text-base font-semibold text-ink-primary">
                       {activeModel.display_name}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-600">
-                      Dataset: <strong>{activeModel.dataset.title}</strong> ({activeModel.dataset.license}, v{activeModel.dataset.version}, {activeModel.dataset.row_count} rows)
+                    <p className="mt-1 text-xs text-ink-secondary">
+                      Dataset: <strong className="text-ink-primary">{activeModel.dataset.title}</strong>{" "}
+                      ({activeModel.dataset.license}, v{activeModel.dataset.version},{" "}
+                      {activeModel.dataset.row_count.toLocaleString()} rows)
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">{activeModel.dataset.limitations}</p>
+                    <p className="mt-1 text-xs text-ink-muted">{activeModel.dataset.limitations}</p>
                   </div>
                   <div className="text-right">
                     <StatusBadge status="ready" />
-                    <p className="mt-1 font-mono text-[10px] text-slate-500">
+                    <p className="mt-1.5 font-mono text-[10.5px] text-ink-muted">
                       MLflow: {activeModel.mlflow_run_id.slice(0, 12)}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 overflow-x-auto">
-                  <table className="min-w-full divide-y divide-slate-200 text-sm">
-                    <thead className="bg-slate-50 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
+                <div className="overflow-x-auto">
+                  <table className="min-w-full divide-y divide-line-subtle text-sm">
+                    <thead className="eip-table-head">
                       <tr>
-                        <th className="px-4 py-2.5">Model</th>
+                        <th className="px-5 py-3">Model</th>
                         {Object.keys(activeModel.comparisons[0]?.metrics ?? {}).map((metric) => (
-                          <th key={metric} className="px-4 py-2.5">
+                          <th key={metric} className="px-5 py-3">
                             {metric}
                           </th>
                         ))}
-                        <th className="px-4 py-2.5">Status</th>
+                        <th className="px-5 py-3">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {activeModel.comparisons.map((row) => (
-                        <tr key={row.model_name}>
-                          <td className="px-4 py-3 font-mono text-xs font-medium text-slate-900">
-                            {row.model_name}
-                          </td>
-                          {Object.values(row.metrics).map((val, idx) => (
-                            <td key={idx} className="px-4 py-3 text-xs text-slate-700 tabular-nums">
-                              {val}
+                    <tbody className="eip-table-body">
+                      {activeModel.comparisons.map((row) => {
+                        const isChamp = row.model_name === activeModel.champion_model;
+                        return (
+                          <tr
+                            key={row.model_name}
+                            className={`transition hover:bg-white/[0.02] ${
+                              isChamp ? "bg-emerald-500/[0.03]" : ""
+                            }`}
+                          >
+                            <td className="px-5 py-3 font-mono text-xs font-medium text-ink-primary">
+                              {row.model_name}
                             </td>
-                          ))}
-                          <td className="px-4 py-3">
-                            {row.model_name === activeModel.champion_model ? (
-                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-emerald-600/20">
-                                Champion
-                              </span>
-                            ) : (
-                              <span className="text-xs text-slate-400">Candidate</span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
+                            {Object.values(row.metrics).map((val, idx) => (
+                              <td
+                                key={idx}
+                                className="px-5 py-3 font-mono text-xs text-ink-secondary tabular-nums"
+                              >
+                                {val}
+                              </td>
+                            ))}
+                            <td className="px-5 py-3">
+                              {isChamp ? (
+                                <span className="rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 ring-1 ring-inset ring-emerald-500/25">
+                                  Champion
+                                </span>
+                              ) : (
+                                <span className="text-xs text-ink-muted">Candidate</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
               </section>
 
               {activeModel.feature_importance.length > 0 && (
-                <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Global Feature Importance ({activeModel.feature_importance[0]?.method.toUpperCase()})
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Champion model: {activeModel.champion_model}
-                  </p>
-                  <div className="mt-4 h-72 w-full">
+                <ChartCard
+                  title={`Global Feature Importance (${activeModel.feature_importance[0]?.method.toUpperCase()})`}
+                  subtitle={`Champion model: ${activeModel.champion_model}`}
+                >
+                  <div className="h-72 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart
                         data={[...activeModel.feature_importance].reverse()}
                         layout="vertical"
-                        margin={{ left: 80, right: 20, top: 8, bottom: 8 }}
+                        margin={{ left: 60, right: 20, top: 8, bottom: 8 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis type="number" tick={{ fontSize: 11 }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} horizontal={false} />
+                        <XAxis type="number" tick={DARK_AXIS_TICK} axisLine={DARK_AXIS_LINE} tickLine={false} />
                         <YAxis
                           type="category"
                           dataKey="feature"
                           width={160}
-                          tick={{ fontSize: 11 }}
+                          tick={{ fill: "#A1A1AA", fontSize: 11 }}
+                          axisLine={false}
+                          tickLine={false}
                         />
-                        <Tooltip />
-                        <Bar dataKey="importance" fill="#4f46e5" radius={[0, 4, 4, 0]} />
+                        <Tooltip {...DARK_TOOLTIP_STYLE} />
+                        <Bar dataKey="importance" name="Importance" fill={CHART_COLORS.violet} radius={[0, 6, 6, 0]} barSize={16} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
-                </section>
+                </ChartCard>
               )}
             </>
           )}
@@ -360,14 +364,17 @@ export const ModelsPage: React.FC = () => {
       )}
 
       {activeTab === "forecast" && (
-        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-wrap items-end gap-4">
-            <div className="min-w-[240px]">
-              <label className="block text-xs font-medium text-slate-600">Forecasting Series</label>
+        <ChartCard
+          title="Out-of-Sample Time-Series Forecast"
+          subtitle="Distinct visual separation between historical actuals, backtest predictions, future forecast, and 95% confidence band."
+        >
+          <div className="mb-5 flex flex-wrap items-end gap-3">
+            <div className="min-w-[260px]">
+              <label className="eip-label mb-1.5">Forecasting Series</label>
               <select
                 value={forecastTaskKey}
                 onChange={(e) => setForecastTaskKey(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="eip-select w-full"
               >
                 {forecastModels.map((m) => (
                   <option key={m.task_key} value={m.task_key}>
@@ -377,68 +384,62 @@ export const ModelsPage: React.FC = () => {
               </select>
             </div>
             <div className="w-36">
-              <label className="block text-xs font-medium text-slate-600">Horizon Steps</label>
+              <label className="eip-label mb-1.5">Horizon Steps</label>
               <input
                 type="number"
                 min={1}
                 max={60}
                 value={forecastHorizon}
                 onChange={(e) => setForecastHorizon(Number(e.target.value))}
-                className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="eip-input font-mono"
               />
             </div>
-            <button
-              type="button"
-              disabled={loading}
+            <Button
+              variant="primary"
+              loading={loading}
               onClick={() => void handleGenerateForecast()}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+              icon={<LineChartIcon className="h-4 w-4" />}
             >
               {loading ? "Forecasting…" : "Generate Forecast"}
-            </button>
+            </Button>
           </div>
 
-          <div className="h-80 w-full pt-2">
+          <div className="h-[340px] w-full">
             {combinedForecastSeries.length === 0 ? (
-              <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-slate-200 text-sm text-slate-500">
-                Click "Generate Forecast" to run live out-of-sample forecasting on real public data.
-              </div>
+              <EmptyState
+                icon={LineChartIcon}
+                title="No forecast generated yet"
+                description='Click "Generate Forecast" to execute live forecasting on real public time-series data.'
+              />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={combinedForecastSeries}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="date" tick={{ fontSize: 10 }} minTickGap={24} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Legend />
+                <ComposedChart data={combinedForecastSeries} margin={{ top: 10, right: 16, left: -8, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} vertical={false} />
+                  <XAxis dataKey="date" tick={DARK_AXIS_TICK} axisLine={DARK_AXIS_LINE} tickLine={false} minTickGap={24} />
+                  <YAxis tick={DARK_AXIS_TICK} axisLine={false} tickLine={false} />
+                  <Tooltip {...DARK_TOOLTIP_STYLE} />
+                  <Legend wrapperStyle={{ fontSize: "11px", color: "#A1A1AA" }} />
                   <Area
                     type="monotone"
-                    dataKey="upper"
-                    name="Upper 95% CI"
+                    dataKey="range"
+                    name="95% Confidence Interval"
                     stroke="none"
-                    fill="#c7d2fe"
-                    fillOpacity={0.45}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="lower"
-                    name="Lower 95% CI"
-                    stroke="none"
-                    fill="#ffffff"
-                    fillOpacity={1}
+                    fill={CHART_COLORS.violet}
+                    fillOpacity={0.18}
                   />
                   <Line
                     type="monotone"
                     dataKey="actual"
                     name="Historical Actual"
-                    stroke="#0f172a"
+                    stroke="#E4E4E7"
                     strokeWidth={2}
                     dot={false}
                   />
                   <Line
                     type="monotone"
                     dataKey="backtest"
-                    name="Backtest Pred"
-                    stroke="#059669"
+                    name="Backtest Prediction"
+                    stroke={CHART_COLORS.emerald}
                     strokeWidth={1.8}
                     strokeDasharray="4 4"
                     dot={false}
@@ -447,7 +448,7 @@ export const ModelsPage: React.FC = () => {
                     type="monotone"
                     dataKey="forecast"
                     name="Future Forecast"
-                    stroke="#4f46e5"
+                    stroke={CHART_COLORS.violet}
                     strokeWidth={2.5}
                     dot={false}
                   />
@@ -455,19 +456,22 @@ export const ModelsPage: React.FC = () => {
               </ResponsiveContainer>
             )}
           </div>
-        </section>
+        </ChartCard>
       )}
 
       {activeTab === "predict" && (
-        <div className="grid gap-6 lg:grid-cols-2">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-900">Run Live Model Inference</h3>
-            <div className="mt-3">
-              <label className="block text-xs font-medium text-slate-600">Select Model Task</label>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <section className="eip-panel p-6">
+            <h3 className="text-sm font-semibold text-ink-primary">Run Live Model Inference</h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Computes real predictions and per-feature SHAP contributions.
+            </p>
+            <div className="mt-4">
+              <label className="eip-label mb-1.5">Select Model Task</label>
               <select
                 value={predictTaskKey}
                 onChange={(e) => handleSelectPredictTask(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="eip-select w-full"
               >
                 {tabularModels.map((m) => (
                   <option key={m.task_key} value={m.task_key}>
@@ -477,11 +481,11 @@ export const ModelsPage: React.FC = () => {
               </select>
             </div>
 
-            <form onSubmit={handlePredict} className="mt-4 space-y-3">
+            <form onSubmit={handlePredict} className="mt-4 space-y-4">
               <div className="grid max-h-80 grid-cols-2 gap-3 overflow-y-auto pr-1">
                 {Object.entries(featureValues).map(([key, val]) => (
                   <div key={key}>
-                    <label className="block truncate text-[11px] font-medium text-slate-600">
+                    <label className="mb-1 block truncate font-mono text-[10.5px] text-ink-muted">
                       {key}
                     </label>
                     <input
@@ -490,71 +494,96 @@ export const ModelsPage: React.FC = () => {
                       onChange={(e) =>
                         setFeatureValues((prev) => ({ ...prev, [key]: e.target.value }))
                       }
-                      className="mt-1 block w-full rounded-md border border-slate-300 px-2.5 py-1.5 font-mono text-xs"
+                      className="eip-input py-1.5 font-mono text-xs"
                     />
                   </div>
                 ))}
               </div>
-              <button
+              <Button
                 type="submit"
-                disabled={loading || !predictModel}
-                className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+                variant="primary"
+                loading={loading}
+                disabled={!predictModel}
+                className="w-full"
+                icon={<Play className="h-3.5 w-3.5" />}
               >
                 {loading ? "Computing prediction & SHAP…" : "Predict with SHAP Explanation"}
-              </button>
+              </Button>
             </form>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-slate-900">Prediction &amp; Local SHAP Attribution</h3>
+          <section className="eip-panel p-6">
+            <h3 className="text-sm font-semibold text-ink-primary">
+              Prediction &amp; Local SHAP Attribution
+            </h3>
 
             {!classResult && !regResult && (
-              <p className="py-12 text-center text-xs text-slate-500">
-                Submit a feature vector on the left to inspect real model output and SHAP attributions.
-              </p>
+              <div className="mt-6">
+                <EmptyState
+                  icon={BarChart3}
+                  title="No inference run yet"
+                  description="Submit a feature vector on the left to inspect model outputs and SHAP attributions."
+                />
+              </div>
             )}
 
             {classResult && (
-              <div className="mt-4 space-y-3 rounded-lg border border-indigo-100 bg-indigo-50/50 p-4">
-                <p className="text-xs font-medium uppercase tracking-wider text-indigo-600">
+              <div className="mt-4 space-y-2 rounded-xl border border-violet-500/25 bg-violet-500/[0.07] p-4">
+                <p className="font-mono text-[10.5px] uppercase tracking-wider text-violet-300">
                   {classResult.model_name} • {classResult.latency_ms} ms
                 </p>
-                <p className="text-2xl font-semibold text-slate-900">
+                <p className="text-2xl font-semibold text-ink-primary">
                   {classResult.predicted_label}
                 </p>
-                <p className="text-xs text-slate-600 tabular-nums">
-                  Positive probability: <strong>{(classResult.positive_probability * 100).toFixed(1)}%</strong> • Confidence:{" "}
-                  <strong>{(classResult.confidence_score * 100).toFixed(1)}%</strong>
+                <p className="text-xs text-ink-secondary tabular-nums">
+                  Positive probability:{" "}
+                  <strong className="font-mono text-ink-primary">
+                    {(classResult.positive_probability * 100).toFixed(1)}%
+                  </strong>{" "}
+                  • Confidence:{" "}
+                  <strong className="font-mono text-ink-primary">
+                    {(classResult.confidence_score * 100).toFixed(1)}%
+                  </strong>
                 </p>
               </div>
             )}
 
             {regResult && (
-              <div className="mt-4 space-y-2 rounded-lg border border-emerald-100 bg-emerald-50/50 p-4">
-                <p className="text-xs font-medium uppercase tracking-wider text-emerald-700">
+              <div className="mt-4 space-y-2 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] p-4">
+                <p className="font-mono text-[10.5px] uppercase tracking-wider text-emerald-300">
                   {regResult.model_name} • {regResult.latency_ms} ms
                 </p>
-                <p className="text-2xl font-semibold text-slate-900 tabular-nums">
+                <p className="text-2xl font-semibold text-ink-primary tabular-nums">
                   {regResult.predicted_value}
                 </p>
               </div>
             )}
 
             {activeShap.length > 0 && (
-              <div className="mt-4 h-64 w-full">
+              <div className="mt-5 h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={activeShap}
                     layout="vertical"
-                    margin={{ left: 70, right: 16, top: 8, bottom: 8 }}
+                    margin={{ left: 40, right: 16, top: 8, bottom: 8 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis type="number" tick={{ fontSize: 11 }} />
-                    <YAxis type="category" dataKey="feature" width={140} tick={{ fontSize: 11 }} />
-                    <Tooltip />
-                    <Bar dataKey="impact" radius={[0, 4, 4, 0]}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} horizontal={false} />
+                    <XAxis type="number" tick={DARK_AXIS_TICK} axisLine={DARK_AXIS_LINE} tickLine={false} />
+                    <YAxis
+                      type="category"
+                      dataKey="feature"
+                      width={140}
+                      tick={{ fill: "#A1A1AA", fontSize: 10.5 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip {...DARK_TOOLTIP_STYLE} />
+                    <Bar dataKey="impact" name="SHAP Impact" radius={[0, 4, 4, 0]} barSize={14}>
                       {activeShap.map((entry, idx) => (
-                        <Cell key={idx} fill={entry.impact >= 0 ? "#4f46e5" : "#e11d48"} />
+                        <Cell
+                          key={idx}
+                          fill={entry.impact >= 0 ? CHART_COLORS.violet : CHART_COLORS.coral}
+                        />
                       ))}
                     </Bar>
                   </BarChart>
@@ -566,43 +595,48 @@ export const ModelsPage: React.FC = () => {
       )}
 
       {activeTab === "history" && (
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <section className="eip-panel overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-sm">
-              <thead className="bg-slate-50 text-left text-xs font-medium uppercase tracking-wider text-slate-500">
+            <table className="min-w-full divide-y divide-line-subtle text-sm">
+              <thead className="eip-table-head">
                 <tr>
                   <th className="px-5 py-3">Timestamp</th>
                   <th className="px-5 py-3">Task</th>
                   <th className="px-5 py-3">Output Summary</th>
                   <th className="px-5 py-3">Confidence</th>
-                  <th className="px-5 py-3">Latency</th>
+                  <th className="px-5 py-3 text-right">Latency</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="eip-table-body">
                 {history.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-5 py-8 text-center text-xs text-slate-500">
-                      No predictions recorded yet for this organization.
+                    <td colSpan={5} className="p-8">
+                      <EmptyState
+                        compact
+                        icon={History}
+                        title="No predictions recorded yet"
+                        description="Run a live inference or forecast to log organization-scoped history."
+                      />
                     </td>
                   </tr>
                 ) : (
                   history.map((item) => (
-                    <tr key={item.id}>
-                      <td className="whitespace-nowrap px-5 py-3 font-mono text-xs text-slate-600">
+                    <tr key={item.id} className="transition hover:bg-white/[0.02]">
+                      <td className="whitespace-nowrap px-5 py-3 font-mono text-xs text-ink-muted">
                         {new Date(item.created_at).toLocaleString()}
                       </td>
-                      <td className="px-5 py-3 font-mono text-xs font-medium text-slate-900">
+                      <td className="px-5 py-3 font-mono text-xs font-medium text-violet-300">
                         {item.task_type}
                       </td>
-                      <td className="px-5 py-3 font-mono text-xs text-slate-600">
+                      <td className="max-w-md truncate px-5 py-3 font-mono text-xs text-ink-secondary">
                         {JSON.stringify(item.output_payload)}
                       </td>
-                      <td className="px-5 py-3 text-xs tabular-nums text-slate-700">
+                      <td className="px-5 py-3 font-mono text-xs text-ink-primary tabular-nums">
                         {item.confidence_score != null
                           ? `${(item.confidence_score * 100).toFixed(1)}%`
                           : "—"}
                       </td>
-                      <td className="px-5 py-3 text-xs tabular-nums text-slate-600">
+                      <td className="px-5 py-3 text-right font-mono text-xs text-ink-muted tabular-nums">
                         {item.latency_ms != null ? `${item.latency_ms} ms` : "—"}
                       </td>
                     </tr>

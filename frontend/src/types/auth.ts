@@ -2,8 +2,10 @@ export type RoleName =
   | "super_admin"
   | "org_admin"
   | "business_manager"
+  | "hr_manager"
   | "data_analyst"
   | "support_manager"
+  | "it_ops_manager"
   | "employee";
 
 export interface OrganizationSummary {
@@ -107,7 +109,9 @@ export interface AuditLogPage {
 export const ASSIGNABLE_ROLES: Array<{ value: RoleName; label: string }> = [
   { value: "org_admin", label: "Organization Administrator" },
   { value: "business_manager", label: "Business Manager" },
+  { value: "hr_manager", label: "HR Manager" },
   { value: "data_analyst", label: "Data Analyst" },
   { value: "support_manager", label: "Customer Support Manager" },
+  { value: "it_ops_manager", label: "IT Operations Manager" },
   { value: "employee", label: "Employee" },
 ];

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { API_ROOT_URL } from "../api/client";
 import { fetchSystemInfo } from "../api/health";
+import { PageHeader } from "../components/ui";
 import type { PlatformInfoResponse } from "../types/api";
 
 export const SettingsPage: React.FC = () => {
@@ -15,51 +16,45 @@ export const SettingsPage: React.FC = () => {
       );
   }, []);
 
+  const rows = [
+    { label: "API Base Endpoint", value: API_ROOT_URL, mono: true },
+    { label: "Platform Name", value: info?.name ?? "—" },
+    { label: "Version", value: info?.version ? `v${info.version}` : "—", mono: true },
+    { label: "Environment", value: info?.environment ?? "—", capitalize: true },
+    { label: "Database Backend", value: info?.database_backend ?? "—", mono: true },
+  ];
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-          Platform Settings &amp; Environment
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Read-only runtime configuration. Secrets and credentials are never exposed to the client.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Management • Runtime Configuration"
+        title="Platform Settings"
+        description="Read-only environment metadata. Secrets, tokens, and API credentials are never exposed to the client."
+      />
 
-      {error && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          {error}
-        </div>
-      )}
+      {error && <div className="eip-alert-warning">{error}</div>}
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <dl className="divide-y divide-slate-100">
-          <div className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3">
-            <dt className="text-sm font-medium text-slate-500">API Base Endpoint</dt>
-            <dd className="font-mono text-sm text-slate-900 sm:col-span-2">{API_ROOT_URL}</dd>
-          </div>
-          <div className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3">
-            <dt className="text-sm font-medium text-slate-500">Platform Name</dt>
-            <dd className="text-sm text-slate-900 sm:col-span-2">{info?.name ?? "—"}</dd>
-          </div>
-          <div className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3">
-            <dt className="text-sm font-medium text-slate-500">Version</dt>
-            <dd className="text-sm text-slate-900 sm:col-span-2">{info?.version ?? "—"}</dd>
-          </div>
-          <div className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3">
-            <dt className="text-sm font-medium text-slate-500">Environment</dt>
-            <dd className="text-sm capitalize text-slate-900 sm:col-span-2">
-              {info?.environment ?? "—"}
-            </dd>
-          </div>
-          <div className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3">
-            <dt className="text-sm font-medium text-slate-500">Database Backend</dt>
-            <dd className="font-mono text-sm text-slate-900 sm:col-span-2">
-              {info?.database_backend ?? "—"}
-            </dd>
-          </div>
+      <section className="eip-panel overflow-hidden">
+        <dl className="divide-y divide-line-subtle">
+          {rows.map((row) => (
+            <div
+              key={row.label}
+              className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3"
+            >
+              <dt className="text-xs font-medium uppercase tracking-wider text-ink-muted">
+                {row.label}
+              </dt>
+              <dd
+                className={`text-sm text-ink-primary sm:col-span-2 ${
+                  row.mono ? "font-mono text-violet-300" : ""
+                } ${row.capitalize ? "capitalize" : ""}`}
+              >
+                {row.value}
+              </dd>
+            </div>
+          ))}
         </dl>
-      </div>
+      </section>
     </div>
   );
 };

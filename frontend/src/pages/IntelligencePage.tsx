@@ -1,11 +1,16 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   AlertTriangle,
+  ArrowUp,
   BookOpen,
   Bot,
+  ChevronRight,
+  FileText,
   MessageSquarePlus,
-  Send,
+  Paperclip,
   ShieldAlert,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import {
@@ -21,12 +26,36 @@ import type {
   RetrievalMode,
 } from "../types/rag";
 
+const SUGGESTED_PROMPTS = [
+  {
+    title: "Analyze customer complaints",
+    prompt: "Analyze the latest customer complaints.",
+    category: "Customer Intelligence",
+  },
+  {
+    title: "Forecast support demand",
+    prompt: "Forecast next month's support demand.",
+    category: "Predictive Analytics",
+  },
+  {
+    title: "Spot operational anomalies",
+    prompt: "Identify unusual operational activities.",
+    category: "Anomaly Detection",
+  },
+  {
+    title: "Search internal knowledge",
+    prompt: "Search our internal enterprise knowledge.",
+    category: "RAG Retrieval",
+  },
+];
+
 export const IntelligencePage: React.FC = () => {
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
   const [messages, setMessages] = useState<MessageItem[]>([]);
   const [activeCitations, setActiveCitations] = useState<CitationItem[]>([]);
   const [highlightedSource, setHighlightedSource] = useState<number | null>(null);
+  const [showCitations, setShowCitations] = useState(true);
 
   const [question, setQuestion] = useState("");
   const [mode, setMode] = useState<RetrievalMode>("hybrid");
@@ -42,6 +71,8 @@ export const IntelligencePage: React.FC = () => {
     uncertain: boolean;
   } | null>(null);
 
+  const scrollEndRef = useRef<HTMLDivElement>(null);
+
   const loadConversations = useCallback(async () => {
     try {
       const list = await listConversations();
@@ -54,6 +85,10 @@ export const IntelligencePage: React.FC = () => {
   useEffect(() => {
     void loadConversations();
   }, [loadConversations]);
+
+  useEffect(() => {
+    scrollEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, sending]);
 
   const openConversation = async (convId: string) => {
     setError(null);
@@ -89,15 +124,13 @@ export const IntelligencePage: React.FC = () => {
     }
   };
 
-  const handleSend = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = question.trim();
+  const submitQuestion = async (raw: string) => {
+    const trimmed = raw.trim();
     if (!trimmed || sending) return;
     setError(null);
     setSending(true);
     setQuestion("");
 
-    // Optimistically display user message while real RAG pipeline executes.
     const tempUserMsg: MessageItem = {
       id: `temp-${Date.now()}`,
       conversation_id: activeConvId ?? "pending",
@@ -123,6 +156,7 @@ export const IntelligencePage: React.FC = () => {
 
       setActiveConvId(res.conversation_id);
       setActiveCitations(res.citations);
+      if (res.citations.length > 0) setShowCitations(true);
       setHighlightedSource(null);
       setLastMeta({
         latencyMs: res.latency_ms,
@@ -159,239 +193,349 @@ export const IntelligencePage: React.FC = () => {
     }
   };
 
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    void submitQuestion(question);
+  };
+
   return (
-    <div className="grid h-[calc(100vh-8rem)] min-h-[540px] gap-4 lg:grid-cols-12">
-      {/* Left: Conversation History */}
-      <aside className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-3">
-        <div className="flex items-center justify-between border-b border-slate-100 p-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Conversations
+    <div className="grid h-[calc(100vh-5.5rem)] min-h-[580px] gap-3 lg:grid-cols-12">
+      {/* Left: Conversation History Rail */}
+      <aside className="hidden flex-col overflow-hidden rounded-2xl border border-line bg-surface-sidebar lg:col-span-2 lg:flex xl:col-span-3">
+        <div className="flex items-center justify-between border-b border-line px-3.5 py-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+            Threads
           </span>
           <button
             type="button"
             onClick={handleNewChat}
-            className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+            className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-elevated px-2 py-1 text-[11px] font-medium text-ink-primary transition hover:border-violet-500/40 hover:bg-violet-500/10"
           >
-            <MessageSquarePlus className="h-3.5 w-3.5" />
+            <MessageSquarePlus className="h-3.5 w-3.5 text-violet-400" />
             New
           </button>
         </div>
-        <div className="flex-1 space-y-1 overflow-y-auto p-2">
+        <div className="flex-1 space-y-0.5 overflow-y-auto p-2">
           {conversations.length === 0 ? (
-            <p className="px-2 py-6 text-center text-xs text-slate-400">
-              No saved conversations yet.
+            <p className="px-2 py-10 text-center text-xs text-ink-muted">
+              No saved threads yet.
             </p>
           ) : (
-            conversations.map((conv) => (
-              <div
-                key={conv.id}
-                className={`group flex items-center justify-between rounded-lg px-2.5 py-2 text-xs transition ${
-                  activeConvId === conv.id
-                    ? "bg-indigo-50 text-indigo-900"
-                    : "text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => void openConversation(conv.id)}
-                  className="min-w-0 flex-1 truncate text-left font-medium"
+            conversations.map((conv) => {
+              const active = activeConvId === conv.id;
+              return (
+                <div
+                  key={conv.id}
+                  className={`group flex items-center justify-between rounded-lg px-2.5 py-2 text-xs transition ${
+                    active
+                      ? "bg-violet-500/15 text-ink-primary ring-1 ring-inset ring-violet-500/25"
+                      : "text-ink-secondary hover:bg-white/[0.04] hover:text-ink-primary"
+                  }`}
                 >
-                  {conv.title}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleDeleteConv(conv.id)}
-                  className="ml-2 hidden rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 group-hover:block"
-                  aria-label="Delete conversation"
-                >
-                  <Trash2 className="h-3 w-3" />
-                </button>
-              </div>
-            ))
+                  <button
+                    type="button"
+                    onClick={() => void openConversation(conv.id)}
+                    className="min-w-0 flex-1 truncate text-left font-medium"
+                  >
+                    {conv.title}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDeleteConv(conv.id)}
+                    className="ml-2 hidden rounded p-1 text-ink-muted hover:bg-rose-500/15 hover:text-rose-300 group-hover:block"
+                    aria-label="Delete conversation"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                </div>
+              );
+            })
           )}
+        </div>
+        <div className="border-t border-line p-3">
+          <Link
+            to="/documents"
+            className="flex items-center justify-between rounded-lg border border-line-subtle bg-surface-elevated/60 px-3 py-2 text-xs text-ink-secondary transition hover:border-line hover:text-ink-primary"
+          >
+            <span className="inline-flex items-center gap-2">
+              <FileText className="h-3.5 w-3.5 text-violet-400" />
+              Manage Knowledge
+            </span>
+            <ChevronRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </aside>
 
-      {/* Center: Chat Workspace */}
-      <section className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <Bot className="h-4 w-4 text-indigo-600" />
-            <h2 className="text-sm font-semibold text-slate-900">Knowledge Assistant</h2>
+      {/* Center: Spacious AI Workspace */}
+      <section
+        className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-secondary ${
+          showCitations ? "lg:col-span-6 xl:col-span-6" : "lg:col-span-10 xl:col-span-9"
+        }`}
+      >
+        {/* Workspace Header */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-card/60 px-4 py-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300 ring-1 ring-inset ring-violet-500/25">
+              <Sparkles className="h-3.5 w-3.5" />
+            </div>
+            <div>
+              <h2 className="text-xs font-semibold text-ink-primary">AI Knowledge Assistant</h2>
+              <p className="text-[10px] text-ink-muted">
+                RBAC-verified retrieval • Inline source citations
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-xs">
-            <select
-              value={mode}
-              onChange={(e) => setMode(e.target.value as RetrievalMode)}
-              className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs"
-            >
-              <option value="hybrid">Hybrid (Dense + BM25)</option>
-              <option value="semantic">Semantic Only</option>
-              <option value="bm25">BM25 Only</option>
-            </select>
-            <label className="inline-flex cursor-pointer items-center gap-1 text-slate-600">
+
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <div className="inline-flex rounded-lg border border-line bg-surface-canvas p-0.5">
+              {(["hybrid", "semantic", "bm25"] as RetrievalMode[]).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setMode(m)}
+                  className={`rounded-md px-2 py-1 text-[11px] font-medium capitalize transition ${
+                    mode === m
+                      ? "bg-surface-elevated text-ink-primary"
+                      : "text-ink-muted hover:text-ink-secondary"
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface-canvas px-2.5 py-1 text-[11px] text-ink-secondary">
               <input
                 type="checkbox"
                 checked={useReranker}
                 onChange={(e) => setUseReranker(e.target.checked)}
                 disabled={mode === "bm25"}
+                className="accent-violet-500"
               />
               Rerank
             </label>
+            <button
+              type="button"
+              onClick={() => setShowCitations((v) => !v)}
+              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                showCitations
+                  ? "border-violet-500/30 bg-violet-500/10 text-violet-300"
+                  : "border-line bg-surface-canvas text-ink-muted hover:text-ink-primary"
+              }`}
+            >
+              <BookOpen className="h-3 w-3" />
+              Sources ({activeCitations.length})
+            </button>
           </div>
         </div>
 
         {error && (
-          <div className="mx-4 mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
-            {error}
-          </div>
+          <div className="mx-4 mt-3 eip-alert-error py-2 text-xs">{error}</div>
         )}
 
-        <div className="flex-1 space-y-4 overflow-y-auto p-4">
-          {messages.length === 0 && (
-            <div className="flex h-full flex-col items-center justify-center text-center text-slate-500">
-              <Bot className="h-8 w-8 text-slate-300" />
-              <p className="mt-2 text-sm font-medium text-slate-700">
-                Ask a question grounded in your documents
+        {/* Messages area */}
+        <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+          {messages.length === 0 ? (
+            <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center text-center">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-500/25 bg-violet-500/10 text-violet-300 shadow-panel">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold tracking-tight text-ink-primary">
+                What would you like to investigate?
+              </h3>
+              <p className="mt-1.5 max-w-md text-xs leading-relaxed text-ink-secondary">
+                Answers are strictly grounded in authorized documents for your organization,
+                with hybrid semantic + BM25 search and cross-encoder reranking.
               </p>
-              <p className="mt-1 max-w-xs text-xs text-slate-500">
-                Retrieval enforces organization isolation and role permissions before scoring or
-                generating citations.
-              </p>
-            </div>
-          )}
 
-          {messages.map((msg) => (
-            <div
-              key={msg.id}
-              className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-            >
-              <div
-                className={`max-w-[88%] rounded-xl px-4 py-2.5 text-sm ${
-                  msg.role === "user"
-                    ? "bg-indigo-600 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-900"
-                }`}
-              >
-                <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
-                {msg.role === "assistant" && msg.citations && msg.citations.length > 0 && (
-                  <div className="mt-2 flex flex-wrap gap-1.5 border-t border-slate-200 pt-2">
-                    {msg.citations.map((cit) => (
-                      <button
-                        key={cit.chunk_id}
-                        type="button"
-                        onClick={() => {
-                          setActiveCitations(msg.citations);
-                          setHighlightedSource(cit.source_index);
-                        }}
-                        className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200 hover:bg-indigo-50"
-                      >
-                        [Source {cit.source_index}]
-                      </button>
-                    ))}
-                  </div>
-                )}
+              <div className="mt-7 grid w-full gap-2.5 sm:grid-cols-2">
+                {SUGGESTED_PROMPTS.map((item) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => void submitQuestion(item.prompt)}
+                    className="group rounded-xl border border-line bg-surface-card p-3.5 text-left transition hover:border-violet-500/35 hover:bg-surface-elevated"
+                  >
+                    <p className="text-[10px] font-medium uppercase tracking-wider text-violet-400">
+                      {item.category}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-ink-primary">
+                      {item.prompt}
+                    </p>
+                  </button>
+                ))}
               </div>
             </div>
-          ))}
+          ) : (
+            <div className="mx-auto max-w-3xl space-y-5">
+              {messages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  {msg.role === "assistant" && (
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-500/25 bg-violet-500/10 text-violet-300">
+                      <Bot className="h-3.5 w-3.5" />
+                    </div>
+                  )}
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed ${
+                      msg.role === "user"
+                        ? "bg-violet-600/20 text-ink-primary ring-1 ring-inset ring-violet-500/30"
+                        : "border border-line bg-surface-card text-ink-primary"
+                    }`}
+                  >
+                    <p className="whitespace-pre-wrap">{msg.content}</p>
+                    {msg.role === "assistant" && msg.citations && msg.citations.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5 border-t border-line-subtle pt-2.5">
+                        {msg.citations.map((cit) => (
+                          <button
+                            key={cit.chunk_id}
+                            type="button"
+                            onClick={() => {
+                              setActiveCitations(msg.citations);
+                              setHighlightedSource(cit.source_index);
+                              setShowCitations(true);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 font-mono text-[10.5px] font-medium text-violet-300 transition hover:bg-violet-500/20"
+                          >
+                            [{cit.source_index}] {cit.filename.slice(0, 18)}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
 
-          {sending && (
-            <div className="text-xs font-medium text-indigo-600">
-              Retrieving authorized chunks &amp; generating grounded answer…
+              {sending && (
+                <div className="flex items-center gap-3">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-violet-500/25 bg-violet-500/10 text-violet-300">
+                    <Sparkles className="h-3.5 w-3.5 animate-pulse" />
+                  </div>
+                  <div className="flex items-center gap-2 rounded-xl border border-line bg-surface-card px-4 py-2.5 text-xs text-ink-secondary">
+                    <span className="h-1.5 w-1.5 animate-ping rounded-full bg-violet-400" />
+                    Retrieving authorized chunks &amp; verifying citations…
+                  </div>
+                </div>
+              )}
+              <div ref={scrollEndRef} />
             </div>
           )}
         </div>
 
+        {/* Telemetry Ribbon */}
         {lastMeta && (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-100 bg-slate-50 px-4 py-2 text-[11px] text-slate-600">
-            <span>Mode: {lastMeta.mode}</span>
-            <span>{lastMeta.reranked ? "Cross-encoder reranked" : "First-stage ranking"}</span>
-            <span>Model: {lastMeta.modelName}</span>
-            <span className="tabular-nums">{lastMeta.latencyMs} ms</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line-subtle bg-surface-card/50 px-4 py-1.5 font-mono text-[10.5px] text-ink-muted">
+            <span>mode: {lastMeta.mode}</span>
+            <span>{lastMeta.reranked ? "rerank: on" : "rerank: off"}</span>
+            <span>model: {lastMeta.modelName}</span>
+            <span className="text-ink-secondary tabular-nums">{lastMeta.latencyMs} ms</span>
             {lastMeta.uncertain && (
-              <span className="inline-flex items-center gap-1 font-medium text-amber-700">
-                <AlertTriangle className="h-3 w-3" /> Low confidence / uncertain
+              <span className="inline-flex items-center gap-1 text-amber-300">
+                <AlertTriangle className="h-3 w-3" /> low confidence
               </span>
             )}
             {lastMeta.securityFlags.length > 0 && (
-              <span className="inline-flex items-center gap-1 font-medium text-rose-700">
+              <span className="inline-flex items-center gap-1 text-rose-300">
                 <ShieldAlert className="h-3 w-3" /> {lastMeta.securityFlags.join(", ")}
               </span>
             )}
           </div>
         )}
 
-        <form onSubmit={handleSend} className="flex items-center gap-2 border-t border-slate-200 p-3">
-          <input
-            type="text"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Ask about your authorized enterprise documents…"
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          <button
-            type="submit"
-            disabled={!question.trim() || sending}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
-          >
-            <Send className="h-4 w-4" />
-            Ask
-          </button>
+        {/* Composer */}
+        <form onSubmit={handleSend} className="border-t border-line bg-surface-card/60 p-3">
+          <div className="mx-auto flex max-w-3xl items-center gap-2 rounded-xl border border-line-strong bg-surface-canvas p-1.5 pl-3 transition focus-within:border-violet-500/60 focus-within:ring-2 focus-within:ring-violet-500/20">
+            <Link
+              to="/documents"
+              title="Upload documents to Knowledge Intelligence"
+              className="rounded-lg p-1.5 text-ink-muted transition hover:bg-white/[0.06] hover:text-ink-primary"
+            >
+              <Paperclip className="h-4 w-4" />
+            </Link>
+            <input
+              type="text"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="Ask anything grounded in your authorized enterprise knowledge…"
+              className="flex-1 bg-transparent py-1.5 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={!question.trim() || sending}
+              aria-label="Send message"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ArrowUp className="h-4 w-4" />
+            </button>
+          </div>
         </form>
       </section>
 
-      {/* Right: Source Citations Panel */}
-      <aside className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-4">
-        <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
-          <BookOpen className="h-4 w-4 text-indigo-600" />
-          <h3 className="text-sm font-semibold text-slate-900">
-            Source Citations ({activeCitations.length})
-          </h3>
-        </div>
-        <div className="flex-1 space-y-3 overflow-y-auto p-4">
-          {activeCitations.length === 0 ? (
-            <p className="py-8 text-center text-xs text-slate-500">
-              Citations linked to real retrieved chunks will appear here after asking a question.
-            </p>
-          ) : (
-            activeCitations.map((cit) => (
-              <div
-                key={cit.chunk_id}
-                className={`rounded-lg border p-3 text-xs transition ${
-                  highlightedSource === cit.source_index
-                    ? "border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-300"
-                    : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="font-mono text-[11px] font-semibold text-indigo-700">
-                      [Source {cit.source_index}]
-                    </span>{" "}
-                    <span className="font-semibold text-slate-900">{cit.document_title}</span>
+      {/* Right: Citations Inspector */}
+      {showCitations && (
+        <aside className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-sidebar lg:col-span-4 xl:col-span-3">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3">
+            <div className="flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-violet-400" />
+              <h3 className="text-xs font-semibold text-ink-primary">
+                Source Citations ({activeCitations.length})
+              </h3>
+            </div>
+          </div>
+          <div className="flex-1 space-y-2.5 overflow-y-auto p-3">
+            {activeCitations.length === 0 ? (
+              <p className="px-2 py-12 text-center text-xs leading-relaxed text-ink-muted">
+                Verified excerpts and retrieval scores appear here whenever the assistant cites
+                your indexed documents.
+              </p>
+            ) : (
+              activeCitations.map((cit) => {
+                const active = highlightedSource === cit.source_index;
+                return (
+                  <div
+                    key={cit.chunk_id}
+                    className={`rounded-xl border p-3 text-xs transition ${
+                      active
+                        ? "border-violet-500/50 bg-violet-500/[0.08]"
+                        : "border-line bg-surface-card hover:border-line-strong"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="font-mono text-[10.5px] font-semibold text-violet-300">
+                          [{cit.source_index}]
+                        </span>{" "}
+                        <span className="font-medium text-ink-primary">
+                          {cit.document_title}
+                        </span>
+                      </div>
+                      <span className="shrink-0 rounded-md border border-line bg-surface-secondary px-1.5 py-0.5 font-mono text-[10px] text-cyan-300">
+                        {cit.score.toFixed(2)}
+                      </span>
+                    </div>
+                    <p className="mt-1 truncate font-mono text-[10px] text-ink-muted">
+                      {cit.filename} • chunk #{cit.chunk_index}
+                      {cit.page ? ` • p.${cit.page}` : ""}
+                      {cit.sheet ? ` • sheet:${cit.sheet}` : ""}
+                    </p>
+                    <p className="mt-2 whitespace-pre-wrap text-[11.5px] leading-relaxed text-ink-secondary">
+                      {cit.excerpt}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-2 border-t border-line-subtle pt-2 font-mono text-[10px] text-ink-muted">
+                      <span>sem {cit.semantic_score.toFixed(2)}</span>
+                      <span>bm25 {cit.bm25_score.toFixed(2)}</span>
+                      {cit.rerank_score !== null && (
+                        <span>rerank {cit.rerank_score.toFixed(2)}</span>
+                      )}
+                    </div>
                   </div>
-                  <span className="shrink-0 rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-600 ring-1 ring-slate-200">
-                    {cit.score.toFixed(2)}
-                  </span>
-                </div>
-                <p className="mt-1 font-mono text-[10px] text-slate-500">
-                  {cit.filename} • chunk #{cit.chunk_index}
-                  {cit.page ? ` • p.${cit.page}` : ""}
-                  {cit.sheet ? ` • sheet:${cit.sheet}` : ""}
-                </p>
-                <p className="mt-2 whitespace-pre-wrap leading-relaxed text-slate-700">
-                  {cit.excerpt}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
-                  <span>sem: {cit.semantic_score.toFixed(2)}</span>
-                  <span>bm25: {cit.bm25_score.toFixed(2)}</span>
-                  {cit.rerank_score !== null && <span>rerank: {cit.rerank_score.toFixed(2)}</span>}
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      </aside>
+                );
+              })
+            )}
+          </div>
+        </aside>
+      )}
     </div>
   );
 };

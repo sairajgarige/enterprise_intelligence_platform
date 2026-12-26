@@ -1,0 +1,42 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "ai_engine/**"
+      - "ml_engine/**"
+      - "nlp_engine/**"
+      - "data_engineering/**"
+      - "tests/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "ai_engine/**"
+      - "ml_engine/**"
+      - "nlp_engine/**"
+      - "data_engineering/**"
+      - "tests/**"
+      - ".github/workflows/backend-ci.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      ENVIRONMENT: test
+      SECRET_KEY: ci-ephemeral-test-secret-key-not-used-in-production
+      RATE_LIMIT_ENABLED: "false"
+      DEMO_MODE_ENABLED: "true"
+      PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r backend/requirements.txt
+      - run: pytest tests/unit/test_auth_and_orgs.py tests/unit/test_nexora_demo.py tests/unit/test_security_audit.py -v

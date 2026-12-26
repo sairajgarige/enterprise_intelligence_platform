@@ -1,0 +1,42 @@
+[
+  {
+    "department": "HR",
+    "fiscal_year": "FY 2026",
+    "allocated_budget_inr": 11360000,
+    "actual_spend_inr": 10639438,
+    "variance_inr": 720562,
+    "utilization_pct": 93.7
+  },
+  {
+    "department": "Sales",
+    "fiscal_year": "FY 2026",
+    "allocated_budget_inr": 32970000,
+    "actual_spend_inr": 30874544,
+    "variance_inr": 2095456,
+    "utilization_pct": 93.6
+  },
+  {
+    "department": "Finance",
+    "fiscal_year": "FY 2026",
+    "allocated_budget_inr": 14890000,
+    "actual_spend_inr": 14126448,
+    "variance_inr": 763552,
+    "utilization_pct": 94.9
+  },
+  {
+    "department": "Customer Support",
+    "fiscal_year": "FY 2026",
+    "allocated_budget_inr": 19100000,
+    "actual_spend_inr": 17879474,
+    "variance_inr": 1220526,
+    "utilization_pct": 93.6
+  },
+  {
+    "department": "IT Operations",
+    "fiscal_year": "FY 2026",
+    "allocated_budget_inr": 32680000,
+    "actual_spend_inr": 34046168,
+    "variance_inr": -1366168,
+    "utilization_pct": 104.2
+  }
+]

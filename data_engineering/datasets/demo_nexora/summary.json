@@ -1,0 +1,22 @@
+{
+  "total_employees": 50,
+  "total_customers": 30,
+  "total_revenue_inr": 29068000,
+  "total_expenses_inr": 107566072,
+  "net_operating_margin_inr": -78498072,
+  "top_product": "Nexora AI Studio",
+  "top_product_revenue_inr": 10440000,
+  "revenue_by_product_inr": {
+    "Nexora CloudSuite": 9996000,
+    "Nexora AI Studio": 10440000,
+    "Nexora FinOps": 3770000,
+    "Nexora SecureEdge": 4862000
+  },
+  "total_tickets": 80,
+  "top_complaint_category": "Payment Problems",
+  "top_complaint_count": 36,
+  "anomalous_servers": [
+    "srv-hyd-db-01",
+    "srv-hyd-ai-01"
+  ]
+}

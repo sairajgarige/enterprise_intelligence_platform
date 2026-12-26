@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Activity, Database } from "lucide-react";
+import { Activity, Database, Gauge } from "lucide-react";
 import { apiClient } from "../api/client";
+import { MetricCard } from "../components/MetricCard";
 import { StatusBadge } from "../components/StatusBadge";
+import { PageHeader } from "../components/ui";
 import type { ModelCatalogResponse } from "../types/ml";
 import type { NLPCatalogResponse } from "../types/nlp";
 
@@ -41,40 +43,60 @@ export const ModelMonitoringPage: React.FC = () => {
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load catalogs."));
   }, []);
 
+  const mlCount = Object.keys(ml?.models ?? {}).length;
+  const anomCount = Object.keys(anom?.datasets ?? {}).length;
+  const totalModels = mlCount + anomCount + (nlp ? 4 : 0);
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-          Model Monitoring &amp; MLflow Governance
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Unified lineage, dataset provenance, licenses, calibrated thresholds, and live evaluation
-          metrics across all trained ML, NLP, and anomaly detection models.
-        </p>
+      <PageHeader
+        eyebrow="Management • MLOps Governance"
+        title="Model Monitoring"
+        description="Unified model lineage, dataset provenance, licenses, calibrated thresholds, and live evaluation metrics across ML, NLP, and anomaly detection engines."
+      />
+
+      {error && <div className="eip-alert-error">{error}</div>}
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <MetricCard
+          title="Registered Models"
+          value={String(totalModels)}
+          subtitle="ML + NLP + Anomaly champions"
+          icon={Gauge}
+          accent="violet"
+        />
+        <MetricCard
+          title="Predictive Tasks"
+          value={String(mlCount)}
+          subtitle="Classification, regression & forecast"
+          icon={Activity}
+          accent="emerald"
+        />
+        <MetricCard
+          title="Anomaly Series"
+          value={String(anomCount)}
+          subtitle="NAB-calibrated thresholds"
+          icon={Database}
+          accent="cyan"
+        />
       </div>
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
-
       {ml && (
-        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-xs text-slate-700 shadow-sm">
-          <Database className="h-4 w-4 text-indigo-600" />
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface-card px-5 py-3 text-xs text-ink-secondary">
+          <Database className="h-4 w-4 text-violet-400" />
           <span>MLflow Tracking Store:</span>
-          <code className="font-mono text-indigo-700">{ml.mlflow_tracking_uri}</code>
+          <code className="break-all font-mono text-violet-300">{ml.mlflow_tracking_uri}</code>
         </div>
       )}
 
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center gap-2 border-b border-slate-100 px-6 py-4">
-          <Activity className="h-4 w-4 text-indigo-600" />
-          <h3 className="text-sm font-semibold text-slate-900">Predictive ML Models (Phase 4)</h3>
+      <section className="eip-panel overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-line px-5 py-3.5">
+          <Activity className="h-4 w-4 text-violet-400" />
+          <h3 className="text-sm font-semibold text-ink-primary">Predictive ML Models (Phase 4)</h3>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-xs">
-            <thead className="bg-slate-50 text-left uppercase text-slate-500">
+          <table className="min-w-full divide-y divide-line-subtle text-xs">
+            <thead className="eip-table-head">
               <tr>
                 <th className="px-5 py-2.5">Task</th>
                 <th className="px-5 py-2.5">Champion</th>
@@ -84,18 +106,18 @@ export const ModelMonitoringPage: React.FC = () => {
                 <th className="px-5 py-2.5">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line-subtle">
               {Object.values(ml?.models ?? {}).map((m) => (
-                <tr key={m.task_key}>
-                  <td className="px-5 py-3 font-medium text-slate-900">{m.display_name}</td>
-                  <td className="px-5 py-3 font-mono text-indigo-700">{m.champion_model}</td>
-                  <td className="px-5 py-3 tabular-nums">
-                    {m.selection_metric}: <strong>{m.champion_score}</strong>
+                <tr key={m.task_key} className="hover:bg-white/[0.02]">
+                  <td className="px-5 py-3 font-medium text-ink-primary">{m.display_name}</td>
+                  <td className="px-5 py-3 font-mono text-violet-300">{m.champion_model}</td>
+                  <td className="px-5 py-3 font-mono text-ink-secondary tabular-nums">
+                    {m.selection_metric}: <strong className="text-ink-primary">{m.champion_score}</strong>
                   </td>
-                  <td className="px-5 py-3 text-slate-600">
+                  <td className="px-5 py-3 text-ink-muted">
                     {m.dataset.version} ({m.dataset.license})
                   </td>
-                  <td className="px-5 py-3 font-mono text-slate-500">
+                  <td className="px-5 py-3 font-mono text-ink-muted">
                     {m.mlflow_run_id.slice(0, 10)}
                   </td>
                   <td className="px-5 py-3">
@@ -109,13 +131,15 @@ export const ModelMonitoringPage: React.FC = () => {
       </section>
 
       {nlp && (
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-100 px-6 py-4">
-            <h3 className="text-sm font-semibold text-slate-900">NLP &amp; Customer Intelligence Models (Phase 5)</h3>
+        <section className="eip-panel overflow-hidden">
+          <div className="border-b border-line px-5 py-3.5">
+            <h3 className="text-sm font-semibold text-ink-primary">
+              NLP &amp; Customer Intelligence Models (Phase 5)
+            </h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-xs">
-              <thead className="bg-slate-50 text-left uppercase text-slate-500">
+            <table className="min-w-full divide-y divide-line-subtle text-xs">
+              <thead className="eip-table-head">
                 <tr>
                   <th className="px-5 py-2.5">Task</th>
                   <th className="px-5 py-2.5">Champion</th>
@@ -123,33 +147,39 @@ export const ModelMonitoringPage: React.FC = () => {
                   <th className="px-5 py-2.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr>
-                  <td className="px-5 py-3 font-medium">Sentiment (3-class)</td>
-                  <td className="px-5 py-3 font-mono">{nlp.sentiment.champion_model}</td>
-                  <td className="px-5 py-3 tabular-nums">
+              <tbody className="divide-y divide-line-subtle">
+                <tr className="hover:bg-white/[0.02]">
+                  <td className="px-5 py-3 font-medium text-ink-primary">Sentiment (3-class)</td>
+                  <td className="px-5 py-3 font-mono text-violet-300">{nlp.sentiment.champion_model}</td>
+                  <td className="px-5 py-3 font-mono text-ink-primary tabular-nums">
                     {nlp.sentiment.three_class_comparisons[0]?.metrics.macro_f1}
                   </td>
                   <td className="px-5 py-3"><StatusBadge status="ready" /></td>
                 </tr>
-                <tr>
-                  <td className="px-5 py-3 font-medium">Ticket Category (6-class)</td>
-                  <td className="px-5 py-3 font-mono">{nlp.ticket_category.champion_model}</td>
-                  <td className="px-5 py-3 tabular-nums">
+                <tr className="hover:bg-white/[0.02]">
+                  <td className="px-5 py-3 font-medium text-ink-primary">Ticket Category (6-class)</td>
+                  <td className="px-5 py-3 font-mono text-violet-300">{nlp.ticket_category.champion_model}</td>
+                  <td className="px-5 py-3 font-mono text-ink-primary tabular-nums">
                     {nlp.ticket_category.comparisons[0]?.metrics.macro_f1}
                   </td>
                   <td className="px-5 py-3"><StatusBadge status="ready" /></td>
                 </tr>
-                <tr>
-                  <td className="px-5 py-3 font-medium">Ticket Priority (3-class)</td>
-                  <td className="px-5 py-3 font-mono">{nlp.ticket_priority.champion_model}</td>
-                  <td className="px-5 py-3 tabular-nums">{nlp.ticket_priority.metrics.macro_f1}</td>
+                <tr className="hover:bg-white/[0.02]">
+                  <td className="px-5 py-3 font-medium text-ink-primary">Ticket Priority (3-class)</td>
+                  <td className="px-5 py-3 font-mono text-violet-300">{nlp.ticket_priority.champion_model}</td>
+                  <td className="px-5 py-3 font-mono text-ink-primary tabular-nums">
+                    {nlp.ticket_priority.metrics.macro_f1}
+                  </td>
                   <td className="px-5 py-3"><StatusBadge status="ready" /></td>
                 </tr>
-                <tr>
-                  <td className="px-5 py-3 font-medium">Intent Detection ({nlp.intent_detection.num_intents} intents)</td>
-                  <td className="px-5 py-3 font-mono">{nlp.intent_detection.champion_model}</td>
-                  <td className="px-5 py-3 tabular-nums">{nlp.intent_detection.macro_f1}</td>
+                <tr className="hover:bg-white/[0.02]">
+                  <td className="px-5 py-3 font-medium text-ink-primary">
+                    Intent Detection ({nlp.intent_detection.num_intents} intents)
+                  </td>
+                  <td className="px-5 py-3 font-mono text-violet-300">{nlp.intent_detection.champion_model}</td>
+                  <td className="px-5 py-3 font-mono text-ink-primary tabular-nums">
+                    {nlp.intent_detection.macro_f1}
+                  </td>
                   <td className="px-5 py-3"><StatusBadge status="ready" /></td>
                 </tr>
               </tbody>
@@ -159,13 +189,15 @@ export const ModelMonitoringPage: React.FC = () => {
       )}
 
       {anom && (
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-100 px-6 py-4">
-            <h3 className="text-sm font-semibold text-slate-900">Anomaly Detectors (Phase 6 — NAB)</h3>
+        <section className="eip-panel overflow-hidden">
+          <div className="border-b border-line px-5 py-3.5">
+            <h3 className="text-sm font-semibold text-ink-primary">
+              Anomaly Detectors (Phase 6 — NAB)
+            </h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-xs">
-              <thead className="bg-slate-50 text-left uppercase text-slate-500">
+            <table className="min-w-full divide-y divide-line-subtle text-xs">
+              <thead className="eip-table-head">
                 <tr>
                   <th className="px-5 py-2.5">Series</th>
                   <th className="px-5 py-2.5">Champion Algorithm</th>
@@ -174,13 +206,13 @@ export const ModelMonitoringPage: React.FC = () => {
                   <th className="px-5 py-2.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line-subtle">
                 {Object.values(anom.datasets).map((d) => (
-                  <tr key={d.dataset_key}>
-                    <td className="px-5 py-3 font-medium">{d.title}</td>
-                    <td className="px-5 py-3 font-mono text-indigo-700">{d.champion_algorithm}</td>
-                    <td className="px-5 py-3 tabular-nums">{d.threshold}</td>
-                    <td className="px-5 py-3 font-mono text-slate-500">{d.version}</td>
+                  <tr key={d.dataset_key} className="hover:bg-white/[0.02]">
+                    <td className="px-5 py-3 font-medium text-ink-primary">{d.title}</td>
+                    <td className="px-5 py-3 font-mono text-violet-300">{d.champion_algorithm}</td>
+                    <td className="px-5 py-3 font-mono text-ink-primary tabular-nums">{d.threshold}</td>
+                    <td className="px-5 py-3 font-mono text-ink-muted">{d.version}</td>
                     <td className="px-5 py-3"><StatusBadge status="ready" /></td>
                   </tr>
                 ))}

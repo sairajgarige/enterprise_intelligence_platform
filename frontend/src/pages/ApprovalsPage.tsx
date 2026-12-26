@@ -2,7 +2,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, RefreshCw, ShieldCheck, XCircle } from "lucide-react";
 import { apiClient } from "../api/client";
 import { StatusBadge } from "../components/StatusBadge";
+import { Button, EmptyState, PageHeader } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 
 interface ApprovalWorkflow {
   id: string;
@@ -29,6 +31,7 @@ interface ApprovalWorkflow {
 
 export const ApprovalsPage: React.FC = () => {
   const { hasPermission } = useAuth();
+  const { notify } = useToast();
   const canApprove = hasPermission("workflows:execute");
 
   const [workflows, setWorkflows] = useState<ApprovalWorkflow[]>([]);
@@ -59,6 +62,10 @@ export const ApprovalsPage: React.FC = () => {
         comment: comments[wfId] || undefined,
       });
       setMessage(`Workflow ${decision === "approve" ? "approved & executed" : "rejected"}.`);
+      notify({
+        title: decision === "approve" ? "Action approved" : "Action rejected",
+        variant: decision === "approve" ? "success" : "warning",
+      });
       await loadApprovals();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Approval action failed.");
@@ -70,64 +77,57 @@ export const ApprovalsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-            Workflow Approvals
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Human-in-the-loop gate for consequential AI agent actions (emails, record mutations,
-            exports, external workflows).
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => void loadApprovals()}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          <RefreshCw className="h-4 w-4" /> Refresh
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="Automation • Governance Gate"
+        title="Workflow Approvals"
+        description="Human-in-the-loop review queue for consequential AI agent actions including outbound emails, record mutations, and exports."
+        actions={
+          <Button
+            variant="secondary"
+            onClick={() => void loadApprovals()}
+            icon={<RefreshCw className="h-3.5 w-3.5" />}
+          >
+            Refresh
+          </Button>
+        }
+      />
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
-      {message && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          {message}
-        </div>
-      )}
+      {error && <div className="eip-alert-error">{error}</div>}
+      {message && <div className="eip-alert-success">{message}</div>}
 
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-slate-900">
+        <h3 className="text-sm font-semibold text-ink-primary">
           Pending Approval Queue ({pending.length})
         </h3>
         {pending.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-xs text-slate-500">
-            No workflow actions are currently waiting for approval.
-          </div>
+          <EmptyState
+            icon={ShieldCheck}
+            title="All caught up"
+            description="No AI agent actions are currently paused awaiting human approval."
+          />
         ) : (
           pending.map((wf) => (
             <div
               key={wf.id}
-              className="rounded-xl border border-amber-200 bg-white p-5 shadow-sm"
+              className="rounded-xl border border-amber-500/30 bg-surface-card p-5 shadow-panel"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-amber-600" />
-                    <span className="text-sm font-semibold text-slate-900">
+                    <ShieldCheck className="h-4 w-4 text-amber-400" />
+                    <span className="text-sm font-semibold text-ink-primary">
                       {wf.output_data?.report?.title ?? "Agent Action Request"}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-600">
+                  <p className="mt-1.5 text-xs text-ink-secondary">
                     Request: {wf.input_data.request}
                   </p>
-                  <p className="mt-1 text-xs text-amber-800">
-                    Action: <code>{wf.output_data?.proposed_action?.action_type}</code> →{" "}
-                    <strong>{wf.output_data?.proposed_action?.target}</strong>
+                  <p className="mt-1.5 text-xs text-amber-200">
+                    Action:{" "}
+                    <code className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-amber-200">
+                      {wf.output_data?.proposed_action?.action_type}
+                    </code>{" "}
+                    → <strong>{wf.output_data?.proposed_action?.target}</strong>
                   </p>
                 </div>
                 <StatusBadge status="pending" />
@@ -142,22 +142,25 @@ export const ApprovalsPage: React.FC = () => {
                       setComments((prev) => ({ ...prev, [wf.id]: e.target.value }))
                     }
                     placeholder="Add review comment…"
-                    className="min-w-[200px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                    className="eip-input min-w-[200px] flex-1 py-1.5 text-xs"
                   />
-                  <button
-                    type="button"
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    className="border-emerald-500/40 bg-emerald-600 hover:bg-emerald-500"
                     onClick={() => void handleDecision(wf.id, "approve")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
+                    icon={<CheckCircle2 className="h-3.5 w-3.5" />}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" /> Approve
-                  </button>
-                  <button
-                    type="button"
+                    Approve
+                  </Button>
+                  <Button
+                    variant="danger"
+                    size="sm"
                     onClick={() => void handleDecision(wf.id, "reject")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-rose-700"
+                    icon={<XCircle className="h-3.5 w-3.5" />}
                   >
-                    <XCircle className="h-3.5 w-3.5" /> Reject
-                  </button>
+                    Reject
+                  </Button>
                 </div>
               )}
             </div>
@@ -165,15 +168,15 @@ export const ApprovalsPage: React.FC = () => {
         )}
       </section>
 
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-100 px-6 py-4">
-          <h3 className="text-sm font-semibold text-slate-900">
+      <section className="eip-panel overflow-hidden">
+        <div className="border-b border-line px-5 py-3.5">
+          <h3 className="text-sm font-semibold text-ink-primary">
             Decision History ({history.length})
           </h3>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-xs">
-            <thead className="bg-slate-50 text-left uppercase text-slate-500">
+          <table className="min-w-full divide-y divide-line-subtle text-xs">
+            <thead className="eip-table-head">
               <tr>
                 <th className="px-5 py-2.5">Timestamp</th>
                 <th className="px-5 py-2.5">Action</th>
@@ -181,26 +184,26 @@ export const ApprovalsPage: React.FC = () => {
                 <th className="px-5 py-2.5">Reviewer</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line-subtle">
               {history.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="px-5 py-6 text-center text-slate-500">
+                  <td colSpan={4} className="px-5 py-8 text-center text-ink-muted">
                     No processed approvals yet.
                   </td>
                 </tr>
               ) : (
                 history.map((wf) => (
-                  <tr key={wf.id}>
-                    <td className="px-5 py-3 font-mono text-slate-600">
+                  <tr key={wf.id} className="hover:bg-white/[0.02]">
+                    <td className="px-5 py-3 font-mono text-ink-muted">
                       {new Date(wf.created_at).toLocaleString()}
                     </td>
-                    <td className="px-5 py-3 font-mono">
+                    <td className="px-5 py-3 font-mono text-violet-300">
                       {wf.output_data?.proposed_action?.action_type ?? "—"}
                     </td>
                     <td className="px-5 py-3">
                       <StatusBadge status={wf.output_data?.approval_status ?? wf.status} />
                     </td>
-                    <td className="px-5 py-3 text-slate-700">
+                    <td className="px-5 py-3 text-ink-secondary">
                       {wf.output_data?.approved_by ?? "—"}
                     </td>
                   </tr>

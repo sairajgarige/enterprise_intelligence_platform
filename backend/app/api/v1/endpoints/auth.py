@@ -49,7 +49,7 @@ def _set_refresh_cookie(response: Response, raw_token: str, settings: Settings) 
         value=raw_token,
         httponly=True,
         secure=settings.cookie_secure,
-        samesite="lax",
+        samesite=settings.cookie_samesite,
         max_age=settings.refresh_token_expire_days * 24 * 3600,
         path=f"{settings.api_v1_prefix}/auth",
     )
@@ -59,6 +59,9 @@ def _clear_refresh_cookie(response: Response, settings: Settings) -> None:
     """Clear the refresh token cookie on logout."""
     response.delete_cookie(
         key=settings.refresh_cookie_name,
+        httponly=True,
+        secure=settings.cookie_secure,
+        samesite=settings.cookie_samesite,
         path=f"{settings.api_v1_prefix}/auth",
     )
 
