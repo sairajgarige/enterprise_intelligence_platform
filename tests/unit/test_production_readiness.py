@@ -77,3 +77,10 @@ def test_demo_accounts_disabled_in_production(tmp_path: Path) -> None:
         assert data["enabled"] is False
         assert data["accounts"] == []
         assert "demo_password" not in data
+
+
+def test_database_url_normalizes_neon_schemes() -> None:
+    s1 = Settings(environment="test", database_url="postgres://u:p@ep-test.neon.tech/db?sslmode=require")
+    s2 = Settings(environment="test", database_url="postgresql://u:p@ep-test.neon.tech/db?sslmode=require")
+    assert s1.database_url == "postgresql+psycopg2://u:p@ep-test.neon.tech/db?sslmode=require"
+    assert s2.database_url == "postgresql+psycopg2://u:p@ep-test.neon.tech/db?sslmode=require"

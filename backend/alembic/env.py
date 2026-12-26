@@ -27,14 +27,14 @@ target_metadata = Base.metadata
 
 
 def get_database_url() -> str:
-    """Resolve database URL from Alembic config override, env var, or settings."""
+    """Resolve and normalize database URL from Alembic config override, env var, or settings."""
     configured_url = config.get_main_option("sqlalchemy.url")
-    if configured_url:
-        return configured_url
-    env_url = os.getenv("DATABASE_URL")
-    if env_url:
-        return env_url
-    return get_settings().database_url
+    raw_url = configured_url or os.getenv("DATABASE_URL") or get_settings().database_url
+    if raw_url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + raw_url[len("postgres://") :]
+    if raw_url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + raw_url[len("postgresql://") :]
+    return raw_url
 
 
 def run_migrations_offline() -> None:

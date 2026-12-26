@@ -202,6 +202,17 @@ class Settings(BaseSettings):
     llm_max_new_tokens: int = Field(default=256, ge=32, le=2048)
     llm_request_timeout_seconds: float = Field(default=30.0, gt=1.0, le=180.0)
 
+    @field_validator("database_url")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        """Normalize Neon/Render postgres:// or postgresql:// URLs to psycopg2 dialect."""
+        url = value.strip()
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg2://" + url[len("postgres://") :]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg2://" + url[len("postgresql://") :]
+        return url
+
     @field_validator("api_v1_prefix")
     @classmethod
     def validate_prefix(cls, value: str) -> str:
