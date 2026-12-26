@@ -93,13 +93,13 @@ class LocalObjectStorage:
 
 
 class S3ObjectStorage:
-    """Amazon S3 and Cloudflare R2 compatible persistent object storage backend."""
+    """Backblaze B2, Amazon S3, and S3-compatible persistent private object storage backend."""
 
     def __init__(
         self,
         *,
         bucket: str,
-        region: str = "auto",
+        region: str = "",
         endpoint_url: str = "",
         access_key_id: str = "",
         secret_access_key: str = "",
@@ -109,12 +109,20 @@ class S3ObjectStorage:
             raise ValueError("S3_BUCKET must be configured for S3ObjectStorage.")
         try:
             import boto3
+            from botocore.config import Config
         except ImportError as exc:  # pragma: no cover
             raise RuntimeError(
                 "boto3 is required when STORAGE_BACKEND='s3'. Install boto3."
             ) from exc
 
-        client_kwargs: dict[str, str] = {"region_name": region or "auto"}
+        client_kwargs: dict[str, object] = {
+            "config": Config(
+                signature_version="s3v4",
+                s3={"addressing_style": "path"},
+            )
+        }
+        if region:
+            client_kwargs["region_name"] = region
         if endpoint_url:
             client_kwargs["endpoint_url"] = endpoint_url
         if access_key_id and secret_access_key:

@@ -112,10 +112,10 @@ class Settings(BaseSettings):
     )
     redis_connect_timeout_seconds: float = Field(default=1.5, gt=0.1, le=30.0)
 
-    # Document Storage & Processing (Phase 3 + Production S3/R2)
+    # Document Storage & Processing (Phase 3 + Production Backblaze B2 / S3)
     storage_backend: Literal["local", "s3"] = Field(
         default="local",
-        description="Object storage backend: 'local' for dev/single-node, 's3' for Amazon S3 or Cloudflare R2.",
+        description="Object storage backend: 'local' for dev/single-node, 's3' for Backblaze B2 / Amazon S3.",
     )
     upload_storage_dir: str = Field(
         default="./storage/documents",
@@ -123,23 +123,23 @@ class Settings(BaseSettings):
     )
     s3_bucket: str = Field(
         default="",
-        description="S3 or Cloudflare R2 bucket name when storage_backend='s3'.",
+        description="Private Backblaze B2 or Amazon S3 bucket name when storage_backend='s3'.",
     )
     s3_region: str = Field(
-        default="auto",
-        description="S3 region (e.g. 'us-east-1') or 'auto' for Cloudflare R2.",
+        default="",
+        description="Exact region matching S3_ENDPOINT_URL (e.g. from s3.<region>.backblazeb2.com).",
     )
     s3_endpoint_url: str = Field(
         default="",
-        description="Custom S3-compatible endpoint URL (required for Cloudflare R2 / MinIO).",
+        description="Backblaze B2 S3-compatible endpoint URL (https://s3.<region>.backblazeb2.com).",
     )
     s3_access_key_id: str = Field(
         default="",
-        description="S3 / R2 access key ID (from environment; never hardcoded).",
+        description="Backblaze B2 Application Key ID / S3 access key ID (from env; never hardcoded).",
     )
     s3_secret_access_key: str = Field(
         default="",
-        description="S3 / R2 secret access key (from environment; never hardcoded).",
+        description="Backblaze B2 Application Key secret / S3 secret key (from env; never hardcoded).",
     )
     s3_prefix: str = Field(
         default="documents",

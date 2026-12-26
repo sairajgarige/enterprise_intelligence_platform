@@ -6,7 +6,7 @@ Target architecture for **Enterprise Intelligence & Autonomous AI Platform**:
 - **Backend**: Render (FastAPI + Docker, Blueprint in [render.yaml](../render.yaml))
 - **Database + Vector Store**: Neon PostgreSQL (with `pgvector` extension enabled)
 - **Redis**: Upstash Redis (rate limiting & caching; graceful fallback if omitted)
-- **Object Storage**: Cloudflare R2 or Amazon S3 (`STORAGE_BACKEND=s3`)
+- **Object Storage**: Backblaze B2 private bucket (`eip-documents-prod`, S3-compatible API, `STORAGE_BACKEND=s3`, 10 GB free tier with no payment card)
 
 > **Important:** Never commit `.env` files, API keys, database URLs, or private company files.
 
@@ -20,16 +20,18 @@ Target architecture for **Enterprise Intelligence & Autonomous AI Platform**:
    ```
 3. Copy the pooled/direct connection string and replace `postgres://` with `postgresql+psycopg2://` (preserving `?sslmode=require`).
 
-## 2. Cloudflare R2 (or Amazon S3) Document Storage
-1. Create a **private** bucket (e.g. `eip-documents-prod`).
-2. Create an API token with Object Read & Write access restricted to that bucket.
-3. Record:
+## 2. Backblaze B2 Private Document Storage
+1. Sign in to [Backblaze B2](https://www.backblaze.com/cloud-storage) (no payment card required for the 10 GB free tier).
+2. Create a **Private** bucket named `eip-documents-prod`.
+3. Create a bucket-scoped **Application Key** (Read & Write access restricted to `eip-documents-prod`).
+4. Extract your region directly from your bucket's S3-compatible endpoint (`https://s3.<BACKBLAZE_REGION>.backblazeb2.com`) and configure in Render:
    - `STORAGE_BACKEND=s3`
-   - `S3_BUCKET=<bucket-name>`
-   - `S3_REGION=auto` (for R2) or your AWS region (e.g. `us-east-1`)
-   - `S3_ENDPOINT_URL=https://<account_id>.r2.cloudflarestorage.com` (leave blank for AWS S3)
-   - `S3_ACCESS_KEY_ID=<key>`
-   - `S3_SECRET_ACCESS_KEY=<secret>`
+   - `S3_ENDPOINT_URL=<BACKBLAZE_S3_ENDPOINT>`
+   - `S3_REGION=<BACKBLAZE_REGION>`
+   - `S3_BUCKET=eip-documents-prod`
+   - `S3_ACCESS_KEY_ID=<BACKBLAZE_KEY_ID>`
+   - `S3_SECRET_ACCESS_KEY=<BACKBLAZE_APPLICATION_KEY>`
+   - `S3_PREFIX=documents`
 
 ## 3. Upstash Redis (Recommended)
 1. Create a Redis database in [Upstash](https://upstash.com).
@@ -42,7 +44,7 @@ Target architecture for **Enterprise Intelligence & Autonomous AI Platform**:
    - `DATABASE_URL` (Neon URL)
    - `REDIS_URL` (Upstash URL)
    - `BACKEND_CORS_ORIGINS` (your Vercel URL, e.g. `https://eip-platform.vercel.app`)
-   - `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT_URL`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`
+   - `S3_ENDPOINT_URL`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` (Backblaze B2)
    - Optional: `LLM_PROVIDER=openai_compatible`, `LLM_API_BASE_URL`, `LLM_API_KEY`
 4. Render builds `backend/Dockerfile` with repository-root context, runs `alembic upgrade head` automatically, and verifies `GET /health`.
 
