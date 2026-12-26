@@ -13,7 +13,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt .
-RUN pip wheel --wheel-dir=/wheels -r requirements.txt
+# Install CPU-only PyTorch wheels first so Render/Linux images avoid ~2.5GB of unused CUDA bloat.
+RUN pip wheel --wheel-dir=/wheels --index-url https://download.pytorch.org/whl/cpu "torch>=2.1.0" \
+    && pip wheel --wheel-dir=/wheels --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
 FROM python:3.11-slim AS runtime
 

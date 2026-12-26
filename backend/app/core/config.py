@@ -238,9 +238,9 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> list[str]:
-        """Parse comma-separated CORS origins into a clean list."""
+        """Parse comma-separated CORS origins into a clean list without trailing slashes."""
         return [
-            origin.strip()
+            origin.strip().rstrip("/")
             for origin in self.backend_cors_origins.split(",")
             if origin.strip()
         ]
